@@ -1553,35 +1553,11 @@ function renderTboxZone(resultsEl, selectedDevices) {
     ];
 
     const ir = (device.input_registers || []).map(mapIR);
-    // Gdy urządzenie ma holding_registers_zone — używaj dynamicznego adresowania ZAMIAST statycznego
+    // Gdy urządzenie ma holding_registers_zone — używaj tych rejestrów (zamiast single),
+    // ale adresuj je TĄ SAMĄ formułą statyczną co holding_registers_single
     const hasZoneRegs = (device.holding_registers_zone || []).length > 0;
+    const hrZone   = (device.holding_registers_zone || []).map(mapHR);
     const hrSingle = hasZoneRegs ? [] : (device.holding_registers_single || []).map(mapHR);
-
-    // Rejestry HR dostępne przez metodę dynamiczną (ZoneID 0x2300 + DeviceID 0x2301 + offset 0x2302+)
-    // Źródło: T-BOX Zone Modbus RTU V4.8, rozdz. 1.4 — How to Control DRV's in MODBUS
-    const hrZone = (device.holding_registers_zone || []).map(reg => ({
-      offset:  reg.offset,
-      addrDec: 8962 + reg.offset,
-      addrHex: Calculator.toHex(8962 + reg.offset),
-      name:    reg.name,
-      reg:     reg,
-    }));
-    const hrZoneDynHeader = [
-      {
-        offset:  null,
-        addrDec: 8960,
-        addrHex: Calculator.toHex(8960),
-        name:    'ZoneID',
-        reg:     { description: t('reg.zoneid') },
-      },
-      {
-        offset:  null,
-        addrDec: 8961,
-        addrHex: Calculator.toHex(8961),
-        name:    'DeviceID',
-        reg:     { description: t('reg.deviceid') },
-      },
-    ];
 
     const block = document.createElement('div');
     block.className = 'result-block';
@@ -1597,9 +1573,9 @@ function renderTboxZone(resultsEl, selectedDevices) {
     if (ir.length > 0) {
       block.appendChild(buildRegSection(t('section.ir'), [...irHeader, ...ir]));
     }
-    if (hasZoneRegs) {
-      // HR dynamiczne (ZoneID+DeviceID) zastępuje HR statyczne — nie są wyświetlane obok siebie
-      block.appendChild(buildRegSection(t('section.hr'), [...hrZoneDynHeader, ...hrZone]));
+    if (hasZoneRegs && hrZone.length > 0) {
+      // holding_registers_zone — te same rejestry co w dokumentacji zone, ale w przestrzeni statycznej (groupId)
+      block.appendChild(buildRegSection(t('section.hr'), [...hrHeader, ...hrZone]));
     } else if (hrSingle.length > 0) {
       block.appendChild(buildRegSection(t('section.hr'), [...hrHeader, ...hrSingle]));
     }
