@@ -1377,6 +1377,7 @@ function buildBacnetSection(objects) {
 
   const table = document.createElement('table');
   table.className = 'reg-table';
+  table.style.tableLayout = 'auto';   // nadpisuje fixed z CSS — pozwala kolumnie Opis dopasować szerokość do treści
   table.innerHTML = `
     <thead>
       <tr>
