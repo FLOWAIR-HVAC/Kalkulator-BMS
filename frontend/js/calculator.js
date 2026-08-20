@@ -767,6 +767,43 @@ const Calculator = {
         ],
       },
 
+      'OXEN EL (DRV OXEN EL)': {
+        ir: [
+          { n:1,  name:'Type',                  description:'Typ urządzenia (wartość: 666)', description_en:'Device type (value: 666)' },
+          { n:2,  name:'Zone',                  description:'Przypisana strefa (1–6)', description_en:'Assigned zone (1–6)' },
+          { n:3,  name:'T1',                    description:'Temperatura — czujnik T1 (x0.1 °C)', description_en:'Temperature — T1 sensor (x0.1 °C)' },
+          { n:4,  name:'T2',                    description:'Temperatura — czujnik T2 (x0.1 °C)', description_en:'Temperature — T2 sensor (x0.1 °C)' },
+          { n:5,  name:'T3',                    description:'Temperatura — czujnik T3 (x0.1 °C)', description_en:'Temperature — T3 sensor (x0.1 °C)' },
+          { n:6,  name:'T4',                    description:'Temperatura pomieszczenia — czujnik T4 (x0.1 °C)', description_en:'Room temperature — T4 sensor (x0.1 °C)' },
+          { n:7,  name:'T5',                    description:'Temperatura — czujnik T5 (x0.1 °C)', description_en:'Temperature — T5 sensor (x0.1 °C)' },
+          { n:8,  name:'FansEff1',              description:'Prędkość wentylatorów nawiewu (x0.1, 0–100)', description_en:'Supply fan speed (x0.1, 0–100)' },
+          { n:9,  name:'FansEff2',              description:'Prędkość wentylatorów wyciągu (0–100)', description_en:'Exhaust fan speed (0–100)' },
+          { n:10, name:'ValveStatus',           description:'Stan zaworu (0=stand-by, 1=otwarty, 2=zamknięty)', description_en:'Valve state (0=standby, 1=open, 2=closed)' },
+          { n:11, name:'AFStateWaterExch',      description:'Ochrona przed zamrożeniem wymiennika (0=normalna, 1=aktywna)', description_en:'Heat exchanger antifreeze protection (0=normal, 1=active)' },
+          { n:12, name:'ExternalGasDetectTH1',  description:'Detektor gazu — próg 1', description_en:'Gas detector — threshold 1' },
+          { n:13, name:'ExternalGasDetectTH2',  description:'Detektor gazu — próg 2', description_en:'Gas detector — threshold 2' },
+          { n:14, name:'FilterWorkTime',        description:'Czas pracy filtrów (x5 min)', description_en:'Filter operating time (x5 min)' },
+          { n:15, name:'OxenWorkMode',          description:'Tryb pracy (0=OFF, 1=auto, 2=zima, 3=lato)', description_en:'Operating mode (0=OFF, 1=auto, 2=winter, 3=summer)' },
+          { n:16, name:'OxenType',              description:'Typ OXEN (1=zimny, 2=elektryczny, 3=wodny)', description_en:'OXEN type (1=cold, 2=electric, 3=water)' },
+          { n:17, name:'AFCrossEx',             description:'Ochrona przed zamrożeniem — wymiennik krzyżowy (0=normalna, 1=aktywna)', description_en:'Cross exchanger antifreeze protection (0=normal, 1=active)' },
+          { n:18, name:'OxenDamper',            description:'Status przepustnicy (0=zamknięta, 1=otwarta)', description_en:'Damper status (0=closed, 1=open)' },
+          { n:19, name:'Bypass',                description:'Status przepustnicy By-pass (0=zamknięta, 1=otwarta)', description_en:'Bypass damper status (0=closed, 1=open)' },
+          { n:20, name:'PTCHeaterPowerState',   description:'Status nagrzewnicy PTC (0=wył, 1=stopień1, 2=stopień2, 3=stopień3)', description_en:'PTC heater power state (0=off, 1=stage1, 2=stage2, 3=stage3)' },
+          { n:21, name:'ThermalContactState',   description:'Status TK (0=normalna praca, 1=aktywne zabezpieczenie)', description_en:'Thermal contact state (0=normal, 1=protection active)' },
+        ],
+        hr: [
+          { n:1,  name:'WorkMode',          description:'Tryb pracy (0=OFF, 1=auto, 2=zima, 3=lato)', description_en:'Operating mode (0=OFF, 1=auto, 2=winter, 3=summer)' },
+          { n:2,  name:'Tref FanEffRef',    description:'Zadana prędkość wentylatora (0–100)', description_en:'Fan speed setpoint (0–100)' },
+          { n:3,  name:'TLeadVal',          description:'Wartość temperatury wiodącej (x0.1 °C)', description_en:'Lead temperature value (x0.1 °C)' },
+          { n:4,  name:'TLeadSensorSelect', description:'Wybór czujnika wiodącego (1=strefa, 2=nawiew, 3=pomieszczenie)', description_en:'Lead sensor selection (1=zone, 2=supply, 3=room)' },
+          { n:5,  name:'FilterTimeCntRst',  description:'Reset licznika filtra (0=brak, 1=reset)', description_en:'Filter counter reset (0=none, 1=reset)' },
+          { n:6,  name:'FanEffRef_1',       description:'Zadana prędkość wentylatorów nawiewu (0–100)', description_en:'Supply fan speed setpoint (0–100)' },
+          { n:7,  name:'FanEffRef_2',       description:'Zadana prędkość wentylatorów wyciągu (x0.1, 0–100)', description_en:'Exhaust fan speed setpoint (x0.1, 0–100)' },
+          { n:8,  name:'WorkState',         description:'Status pracy (0=OFF, 1/2/3=ON)', description_en:'Work state (0=OFF, 1/2/3=ON)' },
+          { n:9,  name:'ElectricWorkMode',  description:'Zadany tryb pracy nagrzewnicy', description_en:'Electric heater operating mode setpoint' },
+        ],
+      },
+
     }, // koniec devices
 
   }, // koniec MBOX

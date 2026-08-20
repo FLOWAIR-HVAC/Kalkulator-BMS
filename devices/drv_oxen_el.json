@@ -2,41 +2,339 @@
   "name": "OXEN EL (DRV OXEN EL)",
   "group_priority": 8,
   "input_registers": [
-    { "offset": 0,  "name": "SoftwareType",       "description": "Typ oprogramowania (identyfikator modelu urządzenia).", "description_en": "Software type (device model identifier)." },
-    { "offset": 2,  "name": "WorkMode",            "description": "Aktualny tryb pracy urządzenia.", "description_en": "Current device operating mode.", "values": { "0": "WM_DEF", "1": "WM_OFF", "2": "WM_HT_AUTO", "3": "WM_HT_MANUAL", "6": "WM_VENT" }, "values_en": { "0": "WM_DEF", "1": "WM_OFF", "2": "WM_HT_AUTO", "3": "WM_HT_MANUAL", "6": "WM_VENT" } },
-    { "offset": 3,  "name": "Alarm",               "description": "Stan alarmu urządzenia (0 = brak alarmu).", "description_en": "Device alarm status (0 = no alarm)." },
-    { "offset": 4,  "name": "FanEffFbk",           "description": "Aktualna wydajność wentylatora [%].", "description_en": "Current fan efficiency [%].", "unit": "%" },
-    { "offset": 5,  "name": "TempFbk",             "description": "Aktualna temperatura mierzona przez czujnik urządzenia [°C×0,1].", "description_en": "Current temperature measured by device sensor [°C×0.1].", "unit": "°C×0.1" },
-    { "offset": 6,  "name": "TrefFbk",             "description": "Aktualna temperatura zadana [°C×0,1].", "description_en": "Current temperature setpoint [°C×0.1].", "unit": "°C×0.1" },
-    { "offset": 7,  "name": "HeaterState",         "description": "Stan grzałki elektrycznej.", "description_en": "Electric heater state." },
-    { "offset": 8,  "name": "FanEffRef",           "description": "Zadana wydajność wentylatora [%].", "description_en": "Fan efficiency setpoint [%].", "unit": "%" },
-    { "offset": 9,  "name": "Tref",                "description": "Temperatura zadana [°C×0,1].", "description_en": "Temperature setpoint [°C×0.1].", "unit": "°C×0.1" },
-    { "offset": 10, "name": "TLeadVal",            "description": "Temperatura wiodąca z Modbus [°C×0,1].", "description_en": "Lead temperature from Modbus [°C×0.1].", "unit": "°C×0.1" },
-    { "offset": 11, "name": "TleadSensorSelect",   "description": "Wybór źródła temperatury wiodącej.", "description_en": "Lead temperature source selection." },
-    { "offset": 12, "name": "AntifreezeOn",        "description": "Stan ochrony przeciwzamrożeniowej.", "description_en": "Antifreeze protection state." },
-    { "offset": 13, "name": "AntifreezeTempRef",   "description": "Temperatura progowa ochrony przeciwzamrożeniowej [°C×0,1].", "description_en": "Antifreeze temperature threshold [°C×0.1].", "unit": "°C×0.1" }
+    {
+      "offset": 0,
+      "name": "Status1",
+      "description": "Rejestr statusu nr 1 (bitowy).",
+      "description_en": "Status register 1 (bitfield)."
+    },
+    {
+      "offset": 2,
+      "name": "T1",
+      "description": "Temperatura powietrza nawiewanego (czujnik T1).",
+      "description_en": "Supply air temperature (T1 sensor).",
+      "min": -500,
+      "max": 1000,
+      "unit": "x0.1 °C"
+    },
+    {
+      "offset": 3,
+      "name": "T2",
+      "description": "Temperatura powietrza przy wentylatorze wyciągowym (czujnik T2).",
+      "description_en": "Air temperature at exhaust fan (T2 sensor).",
+      "min": -500,
+      "max": 1000,
+      "unit": "x0.1 °C"
+    },
+    {
+      "offset": 4,
+      "name": "T3",
+      "description": "Temperatura powietrza za wymiennikiem wodnym (czujnik T3).",
+      "description_en": "Air temperature after water heat exchanger (T3 sensor).",
+      "min": -500,
+      "max": 1000,
+      "unit": "x0.1 °C"
+    },
+    {
+      "offset": 5,
+      "name": "T4",
+      "description": "Temperatura powietrza powrotnego / pomieszczenia (czujnik T4).",
+      "description_en": "Return air / room temperature (T4 sensor).",
+      "min": -500,
+      "max": 1000,
+      "unit": "x0.1 °C"
+    },
+    {
+      "offset": 6,
+      "name": "T5",
+      "description": "Temperatura wymiennika wodnego (czujnik T5).",
+      "description_en": "Heat exchanger water temperature (T5 sensor).",
+      "min": -500,
+      "max": 1000,
+      "unit": "x0.1 °C"
+    },
+    {
+      "offset": 7,
+      "name": "Outputs",
+      "description": "Stan wyjść sterownika.",
+      "description_en": "Controller output states."
+    },
+    {
+      "offset": 8,
+      "name": "Inputs",
+      "description": "Stan wejść sterownika (wejścia beznap. i przełączniki).",
+      "description_en": "Controller input states (volt-free inputs and switches)."
+    },
+    {
+      "offset": 9,
+      "name": "FilterWorkTime",
+      "description": "Czas pracy filtra.",
+      "description_en": "Filter operating time.",
+      "min": 0,
+      "max": 65534,
+      "unit": "x5 min"
+    },
+    {
+      "offset": 10,
+      "name": "FansEff_1",
+      "description": "Wydajność wentylatorów grupy I — nawiew [%].",
+      "description_en": "Supply fan group I capacity [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 11,
+      "name": "FansEff_2",
+      "description": "Wydajność wentylatorów grupy II — wyciąg [%].",
+      "description_en": "Exhaust fan group II capacity [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 12,
+      "name": "OxenElectricHeaterPTCPOwer",
+      "values": {
+        "1": "OFF",
+        "2": "EH_PTC_PWR_01",
+        "3": "EH_PTC_PWR_02",
+        "4": "EH_PTC_PWR_03"
+      },
+      "values_en": {
+        "1": "OFF",
+        "2": "EH_PTC_PWR_01",
+        "3": "EH_PTC_PWR_02",
+        "4": "EH_PTC_PWR_03"
+      },
+      "description": "Status mocy nagrzewnicy elektrycznej (odczyt aktualnego stopnia PTC).",
+      "description_en": "Electric heater power status (current PTC stage read)."
+    },
+    {
+      "offset": 13,
+      "name": "OxenThermalContactState",
+      "values": {
+        "1": "OFF",
+        "2": "ON"
+      },
+      "values_en": {
+        "1": "OFF",
+        "2": "ON"
+      },
+      "description": "Stan zabezpieczenia termicznego.",
+      "description_en": "Thermal protection contact state."
+    }
   ],
   "holding_registers_single": [
-    { "offset": 0,  "name": "WorkMode",            "description": "Tryb pracy urządzenia.", "description_en": "Device operating mode.", "values": { "1": "WM_OFF", "2": "WM_HT_AUTO", "3": "WM_HT_MANUAL", "6": "WM_VENT" }, "values_en": { "1": "WM_OFF", "2": "WM_HT_AUTO", "3": "WM_HT_MANUAL", "6": "WM_VENT" } },
-    { "offset": 1,  "name": "AntifreezeOn",        "description": "Włączenie/wyłączenie ochrony przeciwzamrożeniowej.", "description_en": "Enable/disable antifreeze protection.", "values": { "1": "Włączona", "2": "Wyłączona" }, "values_en": { "1": "Enabled", "2": "Disabled" } },
-    { "offset": 2,  "name": "AntifreezeTempRef",   "description": "Temperatura progowa ochrony przeciwzamrożeniowej [°C×0,1].", "description_en": "Antifreeze temperature threshold [°C×0.1].", "unit": "°C×0.1", "min": 50, "max": 150 },
-    { "offset": 3,  "name": "FanEffRef",           "description": "Wydajność wentylatora [%].", "description_en": "Fan efficiency [%].", "unit": "%", "min": 0, "max": 100 },
-    { "offset": 4,  "name": "Tref",                "description": "Temperatura zadana [°C×0,1].", "description_en": "Temperature setpoint [°C×0.1].", "unit": "°C×0.1", "min": 50, "max": 450 },
-    { "offset": 6,  "name": "TLeadVal",            "description": "Wartość temperatury wiodącej podawana przez BMS [°C×0,1].", "description_en": "Lead temperature value provided by BMS [°C×0.1].", "unit": "°C×0.1", "min": -600, "max": 600 },
-    { "offset": 7,  "name": "TleadSensorSelect",   "description": "Wybór źródła temperatury wiodącej.", "description_en": "Lead temperature source selection.", "values": { "0": "TSL_TNS", "1": "TSL_TLEAD", "3": "TSL_T4" }, "values_en": { "0": "TSL_TNS", "1": "TSL_TLEAD", "3": "TSL_T4" } },
-    { "offset": 8,  "name": "DestModeForce",       "description": "Wymuszenie trybu destratyfikacji.", "description_en": "Destratification mode force.", "values": { "1": "DEST_MDF_OFF", "2": "DEST_MDF_ON" }, "values_en": { "1": "DEST_MDF_OFF", "2": "DEST_MDF_ON" } },
-    { "offset": 9,  "name": "DestMode",            "description": "Tryb destratyfikacji.", "description_en": "Destratification mode.", "values": { "1": "Wyłączony", "2": "AUTO zależny", "3": "AUTO niezależny" }, "values_en": { "1": "Disabled", "2": "AUTO dependent", "3": "AUTO independent" } },
-    { "offset": 10, "name": "DestTempRef",         "description": "Różnica temperatur aktywująca destratyfikację [K×0,1].", "description_en": "Temperature difference activating destratification [K×0.1].", "unit": "K×0.1", "min": 0, "max": 100 },
-    { "offset": 11, "name": "DestStratTimeDelay",  "description": "Opóźnienie uruchomienia destratyfikacji [min].", "description_en": "Destratification start delay [min]." },
-    { "offset": 12, "name": "ModeAuto_FanEffRefMin", "description": "Minimalna wydajność wentylatora w trybie AUTO [%].", "description_en": "Minimum fan efficiency in AUTO mode [%].", "unit": "%", "min": 0, "max": 100 },
-    { "offset": 14, "name": "ModeAuto_FanEffRefMax", "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].", "description_en": "Maximum fan efficiency in AUTO mode [%].", "unit": "%", "min": 0, "max": 100 }
+    {
+      "offset": 0,
+      "name": "FanEffRef1",
+      "description": "Wydajność wentylatora grupy I — nawiew (0–100%).",
+      "description_en": "Supply fan group I efficiency (0–100%).",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 1,
+      "name": "FanEffRef2",
+      "description": "Wydajność wentylatora grupy II — wyciąg (0–100%).",
+      "description_en": "Exhaust fan group II efficiency (0–100%).",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 2,
+      "name": "OxenState",
+      "description": "Stan pracy centrali wentylacyjnej OXEN.",
+      "description_en": "OXEN air handling unit operating state."
+    },
+    {
+      "offset": 3,
+      "name": "OxenMode",
+      "description": "Tryb pracy centrali OXEN.",
+      "description_en": "OXEN operating mode.",
+      "values": {
+        "0": "OFF",
+        "1": "AUTO",
+        "2": "WINTER",
+        "3": "SUMMER"
+      },
+      "values_en": {
+        "0": "OFF",
+        "1": "AUTO",
+        "2": "WINTER",
+        "3": "SUMMER"
+      }
+    },
+    {
+      "offset": 4,
+      "name": "FilterMaxWorkTime",
+      "description": "Maksymalny czas pracy filtrów.",
+      "description_en": "Maximum filter operating time.",
+      "unit": "x5 min"
+    },
+    {
+      "offset": 6,
+      "name": "T3LeadSensorOffset",
+      "description": "Offset czujnika wiodącego (skalowanie x0.1: zakres –10.0°C do 10.0°C).",
+      "description_en": "Lead sensor offset (scaling x0.1: range –10.0°C to 10.0°C).",
+      "min": -100,
+      "max": 100,
+      "unit": "x0.1 °C"
+    },
+    {
+      "offset": 7,
+      "name": "WorkMode",
+      "description": "Tryb grzania.",
+      "description_en": "Heating mode.",
+      "values": {
+        "0": "OFF",
+        "1": "ON"
+      },
+      "values_en": {
+        "0": "OFF",
+        "1": "ON"
+      }
+    },
+    {
+      "offset": 8,
+      "name": "OxenElectricHeaterPTCPOwer",
+      "description": "Moc nagrzewnicy elektrycznej.",
+      "description_en": "Electric heater power.",
+      "values": {
+        "1": "OFF",
+        "2": "EH_PTC_PWR_01",
+        "3": "EH_PTC_PWR_02",
+        "4": "EH_PTC_PWR_03"
+      },
+      "values_en": {
+        "1": "OFF",
+        "2": "EH_PTC_PWR_01",
+        "3": "EH_PTC_PWR_02",
+        "4": "EH_PTC_PWR_03"
+      }
+    },
+    {
+      "offset": 9,
+      "name": "ExternalInputTH1FanRef1",
+      "description": "Wydajność wentylatora grupy I dla wejścia EXT TH1.",
+      "description_en": "Supply fan group I efficiency for EXT TH1 input.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 10,
+      "name": "ExternalInputTH2FanRef1",
+      "description": "Wydajność wentylatora grupy I dla wejścia EXT TH2.",
+      "description_en": "Supply fan group I efficiency for EXT TH2 input.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 11,
+      "name": "ExternalInputTH1FanRef2",
+      "description": "Wydajność wentylatora grupy II dla wejścia EXT TH1.",
+      "description_en": "Exhaust fan group II efficiency for EXT TH1 input.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 12,
+      "name": "ExternalInputTH2FanRef2",
+      "description": "Wydajność wentylatora grupy II dla wejścia EXT TH2.",
+      "description_en": "Exhaust fan group II efficiency for EXT TH2 input.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 14,
+      "name": "OxenElectricHeaterPTCPOwer_ref",
+      "description": "Moc nagrzewnicy elektrycznej (zapis setpoint).",
+      "description_en": "Electric heater power setpoint.",
+      "values": {
+        "1": "OFF",
+        "2": "EH_PTC_PWR_01",
+        "3": "EH_PTC_PWR_02",
+        "4": "EH_PTC_PWR_03"
+      },
+      "values_en": {
+        "1": "OFF",
+        "2": "EH_PTC_PWR_01",
+        "3": "EH_PTC_PWR_02",
+        "4": "EH_PTC_PWR_03"
+      }
+    }
   ],
   "holding_registers_group": [
-    { "offset": 2,  "name": "AntifreezeTempRef",   "description": "Grupowa temperatura przeciwzamrożeniowa [°C×0,1].", "description_en": "Group antifreeze temperature [°C×0.1].", "unit": "°C×0.1" },
-    { "offset": 3,  "name": "FanEffRef",           "description": "Grupowa wydajność wentylatora [%].", "description_en": "Group fan efficiency [%].", "unit": "%" },
-    { "offset": 5,  "name": "TLeadVal",            "description": "Grupowa temperatura wiodąca z BMS [°C×0,1].", "description_en": "Group lead temperature from BMS [°C×0.1].", "unit": "°C×0.1" },
-    { "offset": 6,  "name": "TleadSensorSelect",   "description": "Grupowy wybór źródła temperatury wiodącej.", "description_en": "Group lead temperature source selection." },
-    { "offset": 11, "name": "DestStratTimeDelay",  "description": "Grupowe opóźnienie destratyfikacji [min].", "description_en": "Group destratification delay [min]." }
+    {
+      "offset": 2,
+      "name": "FanEffRef_1",
+      "description": "Wentylator EC — wentylatory nawiewne (grupa I), płynna regulacja 0–100%.",
+      "description_en": "EC fan — supply fans (group I), continuous control 0–100%.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 3,
+      "name": "FanEffRef_2",
+      "description": "Wentylator EC — wentylatory wywiewne (grupa II), płynna regulacja 0–100%.",
+      "description_en": "EC fan — exhaust fans (group II), continuous control 0–100%.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 5,
+      "name": "OxenMode",
+      "description": "Tryb pracy centrali OXEN: AUTO (automatyczna regulacja bypass), WINTER (bypass wyłączony) lub SUMMER (bypass włączony).",
+      "description_en": "OXEN operating mode: AUTO (automatic bypass control), WINTER (bypass off) or SUMMER (bypass on).",
+      "values": {
+        "0": "OFF",
+        "1": "AUTO",
+        "2": "WINTER",
+        "3": "SUMMER"
+      },
+      "values_en": {
+        "0": "OFF",
+        "1": "AUTO",
+        "2": "WINTER",
+        "3": "SUMMER"
+      }
+    },
+    {
+      "offset": 6,
+      "name": "TempRef",
+      "description": "Temperatura zadana centrali OXEN (x0,1 degC). Sterownik dąży do utrzymania tej temperatury w trybie automatycznym.",
+      "description_en": "OXEN target temperature (x0.1 degC). The controller maintains this temperature in automatic mode.",
+      "min": 50,
+      "max": 450,
+      "unit": "x0.1 °C"
+    },
+    {
+      "offset": 11,
+      "name": "OxenElectricHeaterPTCPOwer",
+      "description": "Moc nagrzewnicy elektrycznej (sterowanie grupą).",
+      "description_en": "Electric heater power (group control).",
+      "values": {
+        "1": "OFF",
+        "2": "EH_PTC_PWR_01",
+        "3": "EH_PTC_PWR_02",
+        "4": "EH_PTC_PWR_03"
+      },
+      "values_en": {
+        "1": "OFF",
+        "2": "EH_PTC_PWR_01",
+        "3": "EH_PTC_PWR_02",
+        "4": "EH_PTC_PWR_03"
+      }
+    }
   ],
   "holding_registers_zone": []
 }

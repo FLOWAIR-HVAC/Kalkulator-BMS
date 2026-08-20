@@ -1399,8 +1399,8 @@ function buildBacnetSection(objects) {
     tr.innerHTML = `
       <td style="color:#aaa">${obj.no}</td>
       <td><span class="reg-name">${obj.name}</span></td>
-      <td>${desc}</td>
-      <td>${extra}</td>`;
+      <td style="white-space:nowrap">${desc}</td>
+      <td style="white-space:nowrap">${extra}</td>`;
     tbody.appendChild(tr);
   });
 
@@ -1551,8 +1551,10 @@ function renderTboxZone(resultsEl, selectedDevices) {
       },
     ];
 
-    const ir       = (device.input_registers          || []).map(mapIR);
-    const hrSingle = (device.holding_registers_single || []).map(mapHR);
+    const ir = (device.input_registers || []).map(mapIR);
+    // Gdy urządzenie ma holding_registers_zone — używaj dynamicznego adresowania ZAMIAST statycznego
+    const hasZoneRegs = (device.holding_registers_zone || []).length > 0;
+    const hrSingle = hasZoneRegs ? [] : (device.holding_registers_single || []).map(mapHR);
 
     // Rejestry HR dostępne przez metodę dynamiczną (ZoneID 0x2300 + DeviceID 0x2301 + offset 0x2302+)
     // Źródło: T-BOX Zone Modbus RTU V4.8, rozdz. 1.4 — How to Control DRV's in MODBUS
@@ -1594,14 +1596,11 @@ function renderTboxZone(resultsEl, selectedDevices) {
     if (ir.length > 0) {
       block.appendChild(buildRegSection(t('section.ir'), [...irHeader, ...ir]));
     }
-    if (hrSingle.length > 0) {
+    if (hasZoneRegs) {
+      // HR dynamiczne (ZoneID+DeviceID) zastępuje HR statyczne — nie są wyświetlane obok siebie
+      block.appendChild(buildRegSection(t('section.hr'), [...hrZoneDynHeader, ...hrZone]));
+    } else if (hrSingle.length > 0) {
       block.appendChild(buildRegSection(t('section.hr'), [...hrHeader, ...hrSingle]));
-    }
-    if (hrZone.length > 0) {
-      const hrZoneLabel = currentLang === 'en'
-        ? 'HR Dynamic (ZoneID + DeviceID)'
-        : 'HR Dynamiczne (ZoneID + DeviceID)';
-      block.appendChild(buildRegSection(hrZoneLabel, [...hrZoneDynHeader, ...hrZone]));
     }
     if (ir.length === 0 && hrSingle.length === 0 && hrZone.length === 0) {
       const empty = document.createElement('div');
