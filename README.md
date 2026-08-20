@@ -41,8 +41,8 @@ This tool encodes all formulas and device register maps, produces the full addre
 | LEO EL | Electric unit heater |
 | LEO KM | Unit heater with heat meter |
 | LEO COOL | Cooling unit |
-| ROBUR R NEXT | Radiant heater |
-| ROBUR R KM NEXT | Radiant heater with heat meter |
+| ROBUR NEXT-R | Radiant heater |
+| ROBUR NEXT-R KM | Radiant heater with heat meter |
 | SLIM | Slim unit heater |
 | LUNA | Ceiling cassette |
 | CUBE | Air handling unit |

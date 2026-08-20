@@ -77,6 +77,10 @@ const TRANSLATIONS = {
     'reg.zoneid':       'Identyfikator strefy przypisanej do tego urządzenia (1–31)',
     'reg.deviceid':     'Identyfikator typu urządzenia (software type, lista w rozdz. 2.1 dokumentacji)',
 
+    /* Nazwy sterowników w dropdown */
+    'ctrl.drv_direct':  'DRV (bezpośrednio)',
+    'ctrl.cube_direct': 'Cube (bezpośrednio)',
+
     /* Komunikaty błędów */
     'error.no_data':        'Brak danych urządzeń.',
     'error.no_devices':     'Dodaj co najmniej jedno urządzenie.',
@@ -164,6 +168,10 @@ const TRANSLATIONS = {
     'reg.softwaretype': 'Device firmware type (model identifier)',
     'reg.zoneid':       'Zone identifier assigned to this device (1–31)',
     'reg.deviceid':     'Device type identifier (software type, see chapter 2.1 of documentation)',
+
+    /* Controller dropdown names */
+    'ctrl.drv_direct':  'DRV (direct)',
+    'ctrl.cube_direct': 'Cube (direct)',
 
     /* Error messages */
     'error.no_data':        'No device data available.',

@@ -52,6 +52,7 @@ const TUTORIAL_DATA = {
         ['Parzystość',          'Even'],
         ['Bity stopu',          '1'],
         ['Typ danych',          'Unsigned Int16 (o ile nie zaznaczono inaczej)'],
+        ['Funkcje Modbus',      '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [
         ['Single mode', 'Indywidualne sterowanie każdym urządzeniem. Ustawienia T-boxa są zablokowane (brak możliwości sterowania lokalnego).'],
@@ -68,6 +69,7 @@ const TUTORIAL_DATA = {
         ['Parity',     'Even'],
         ['Stop bits',  '1'],
         ['Data type',  'Unsigned Int16 (if not stated otherwise)'],
+        ['Modbus functions', '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [
         ['Single mode', 'Individual control of each device. T-box settings are locked (no local control possible).'],
@@ -87,6 +89,7 @@ const TUTORIAL_DATA = {
         ['Parzystość',          'Even; None; Odd'],
         ['Bity stopu',          '1; 2'],
         ['Typ danych',          'Unsigned Int16 (o ile nie zaznaczono inaczej)'],
+        ['Funkcje Modbus',      '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -100,6 +103,7 @@ const TUTORIAL_DATA = {
         ['Parity',    'Even; None; Odd'],
         ['Stop bits', '1; 2'],
         ['Data type', 'Unsigned Int16 (if not stated otherwise)'],
+        ['Modbus functions', '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -112,6 +116,7 @@ const TUTORIAL_DATA = {
       params: [
         ['Protokół do BMS',      'Modbus TCP (Ethernet)'],
         ['Protokół do urządzeń', 'Modbus RTU (RS485)'],
+        ['Funkcje Modbus',       '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -121,6 +126,7 @@ const TUTORIAL_DATA = {
       params: [
         ['Protocol to BMS',     'Modbus TCP (Ethernet)'],
         ['Protocol to devices', 'Modbus RTU (RS485)'],
+        ['Modbus functions',    '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -137,6 +143,7 @@ const TUTORIAL_DATA = {
         ['Parzystość',          'None'],
         ['Bity danych',         '8'],
         ['Bity stopu',          '1'],
+        ['Funkcje Modbus',      '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -150,6 +157,7 @@ const TUTORIAL_DATA = {
         ['Parity',          'None'],
         ['Data bits',       '8'],
         ['Stop bits',       '1'],
+        ['Modbus functions', '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -165,6 +173,7 @@ const TUTORIAL_DATA = {
         ['Prędkość transmisji', '600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200 (domyślnie: 38400)'],
         ['Parzystość',          'None, Odd, Even (domyślnie: Even)'],
         ['Bity stopu',          '1, 2 (domyślnie: 2)'],
+        ['Funkcje Modbus',      '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
         ['Modbus TCP',          'Ethernet'],
         ['BACnet IP',           'Ethernet'],
       ],
@@ -179,6 +188,7 @@ const TUTORIAL_DATA = {
         ['Speed data',   '600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200 (default: 38400)'],
         ['Parity',       'None, Odd, Even (default: Even)'],
         ['Stop bits',    '1, 2 (default: 2)'],
+        ['Modbus functions', '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
         ['Modbus TCP',   'Ethernet'],
         ['BACnet IP',    'Ethernet'],
       ],
@@ -197,6 +207,7 @@ const TUTORIAL_DATA = {
         ['Parzystość',          'Even'],
         ['Bity danych',         '8'],
         ['Bity stopu',          '1'],
+        ['Funkcje Modbus',      '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -210,6 +221,7 @@ const TUTORIAL_DATA = {
         ['Parity',     'Even'],
         ['Data bits',  '8'],
         ['Stop bits',  '1'],
+        ['Modbus functions', '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -226,6 +238,7 @@ const TUTORIAL_DATA = {
         ['Parzystość',          'None'],
         ['Bity danych',         '8'],
         ['Bity stopu',          '1'],
+        ['Funkcje Modbus',      '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -239,6 +252,7 @@ const TUTORIAL_DATA = {
         ['Parity',          'None'],
         ['Data bits',       '8'],
         ['Stop bits',       '1'],
+        ['Modbus functions', '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
       ],
       modes: [],
     },
@@ -1218,6 +1232,65 @@ const CUBE_DIRECT = {
     { no: 28, name: 'StpDfsrStpt',     instance:  55450, en: 'Diffuser stpt',               pl: 'Nastawa nawiewnika wirowego',                          unit: '%' },
     { no: 29, name: 'DehumAbsHumStp',  instance:  16797, en: 'Drying Act.humidity setp.',   pl: 'Osuszanie — akt. nastawa wilgotności',                 unit: 'g/kg' },
     { no: 30, name: 'DehumHumCmfrt',   instance:   5178, en: 'Drying Comf. humidity',       pl: 'Osuszanie — nastawa wilgotności wzgl. tryb Komfort',   unit: '%rH' },
+    { no: 31,  name: 'CntrlSource',       instance: 0, en: 'Control source',            pl: 'Źródło sterowania' },
+    { no: 32,  name: 'FanRtn1Flow',        instance: 0, en: 'Return fan 1 flow',         pl: 'Przepływ went. wyciągowy 1', unit: 'm³/h' },
+    { no: 33,  name: 'FanSplyFlow',        instance: 0, en: 'Supply fan flow',            pl: 'Przepływ went. nawiewny', unit: 'm³/h' },
+    { no: 34,  name: 'SplyFanPrs',         instance: 0, en: 'Supply fan pressure',        pl: 'Ciśnienie went. nawiewny', unit: 'Pa' },
+    { no: 35,  name: 'SplyFlow',           instance: 0, en: 'Air flow',                  pl: 'Przepływ powietrza', unit: 'm³/h' },
+    { no: 36,  name: 'TmpDX',             instance: 0, en: 'DX inlet temp.',             pl: 'Temp. przed ukł. chłodz. (DX)', unit: '°C×0.1' },
+    { no: 37,  name: 'TmpMix',            instance: 0, en: 'Mix temperature',            pl: 'Temp. mieszania', unit: '°C×0.1' },
+    { no: 38,  name: 'TmpRoom',           instance: 0, en: 'Room temperature',           pl: 'Temperatura pomieszczenia', unit: '°C×0.1' },
+    { no: 39,  name: 'FanSply1Alarm',     instance: 0, en: 'Supply fan 1 alarm',         pl: 'Stan went. nawiewny 1' },
+    { no: 40,  name: 'FanRtn1ValCmd',     instance: 0, en: 'Return fan 1 signal',        pl: 'Went. wyciągowy 1 — wyjście', unit: '%' },
+    { no: 41,  name: 'FanSply1ValCmd',    instance: 0, en: 'Supply fan 1 signal',        pl: 'Went. nawiewny 1 — wyjście', unit: '%' },
+    { no: 42,  name: 'GasHtg1ValCmd',     instance: 0, en: 'Gas heating 1 signal',       pl: 'Nagrzewnica gazowa 1 — wyjście', unit: '%' },
+    { no: 43,  name: 'GasHtg2ValCmd',     instance: 0, en: 'Gas heating 2 signal',       pl: 'Nagrzewnica gazowa 2 — wyjście', unit: '%' },
+    { no: 44,  name: 'RotaryValCmd',      instance: 0, en: 'Rotary heat exch. signal',   pl: 'Wymiennik obrotowy — wyjście', unit: '%' },
+    { no: 45,  name: 'Htg1PosCmd',        instance: 0, en: 'Heating 1 signal',           pl: 'Nagrzewnica 1 — wyjście', unit: '%' },
+    { no: 46,  name: 'Htg2PosCmd',        instance: 0, en: 'Heating 2 signal',           pl: 'Nagrzewnica 2 — wyjście', unit: '%' },
+    { no: 47,  name: 'WtrCoilPosCmd',     instance: 0, en: 'Water coil signal',          pl: 'Wymiennik wodny — wyjście', unit: '%' },
+    { no: 48,  name: 'WtrClgPosCmd',      instance: 0, en: 'Cooling coil signal',        pl: 'Chłodnica — wyjście', unit: '%' },
+    { no: 49,  name: 'DehumDB',           instance: 0, en: 'Drying DB',                  pl: 'Osuszanie — strefa martwa' },
+    { no: 50,  name: 'DehumHumEco',       instance: 0, en: 'Drying Eco humidity',        pl: 'Osuszanie — wilgotność eko', unit: '%rH' },
+    { no: 51,  name: 'DehumTmpCmfrt',     instance: 0, en: 'Drying Comfort temp.',       pl: 'Osuszanie — temp. komfort', unit: '°C×0.1' },
+    { no: 52,  name: 'DehumTmpEco',       instance: 0, en: 'Drying Eco temp.',           pl: 'Osuszanie — temp. eko', unit: '°C×0.1' },
+    { no: 53,  name: 'StpFlowRem1Fctr',  instance: 0, en: 'Sply-Rtn flow factor 1',     pl: 'Mnożnik 1 wydajności naw.-wyw.' },
+    { no: 54,  name: 'StpFlowRem2Fctr',  instance: 0, en: 'Sply-Rtn flow factor 2',     pl: 'Mnożnik 2 wydajności naw.-wyw.' },
+    { no: 55,  name: 'StpFlowRem3Fctr',  instance: 0, en: 'Sply-Rtn flow factor 3',     pl: 'Mnożnik 3 wydajności naw.-wyw.' },
+    { no: 56,  name: 'StpTmpCmfrtDB',    instance: 0, en: 'Comfort DB setpoint',         pl: 'Komfort — nastawa strefy martwej' },
+    { no: 57,  name: 'StpTmpEcoDB',      instance: 0, en: 'Eco DB setpoint',             pl: 'Eko — nastawa strefy martwej' },
+    { no: 58,  name: 'CscdTmpCtrlHigh',  instance: 0, en: 'Max supply temp.',            pl: 'Maksymalna temp. nawiewu', unit: '°C×0.1' },
+    { no: 59,  name: 'CscdTmpCtrlLow',   instance: 0, en: 'Min supply temp.',            pl: 'Minimalna temp. nawiewu', unit: '°C×0.1' },
+    { no: 60,  name: 'DXAlmResetCount',  instance: 0, en: 'DX alarm counter reset',      pl: 'Kasowanie licznika alarmów DX' },
+    { no: 61,  name: 'SplyFlowFdbk',     instance: 0, en: 'Fan feedback status',          pl: 'Potwierdzenie pracy wentylatora' },
+    { no: 62,  name: 'StpRecMode',       instance: 0, en: 'Recirculation mode setpoint', pl: 'Nastawa trybu recyrkulacji' },
+    { no: 63,  name: 'DehumCtrl',        instance: 0, en: 'Drying PID',                  pl: 'Osuszanie — regulator PID' },
+    { no: 64,  name: 'DXAlmAlmCount',   instance: 0, en: 'DX alarm count',              pl: 'Liczba alarmów DX w okresie' },
+    { no: 65,  name: 'BMSWatchdog',      instance: 7128, en: 'BMS watchdog',             pl: 'Stan komunikacji BMS' },
+    { no: 66,  name: 'EmStop',           instance: 0, en: 'Emergency stop status',        pl: 'Awaryjne zatrzymanie — stan' },
+    { no: 67,  name: 'EmOff',            instance: 0, en: 'Emergency turn off status',    pl: 'Awaryjne wyłączenie — stan' },
+    { no: 68,  name: 'ClgWtr',           instance: 0, en: 'Cold water status',            pl: 'Stan zimnej wody' },
+    { no: 69,  name: 'BI1',              instance: 0, en: 'Control input 1',              pl: 'Wejście sterujące 1' },
+    { no: 70,  name: 'BI2',              instance: 0, en: 'Control input 2',              pl: 'Wejście sterujące 2' },
+    { no: 71,  name: 'ClgAlm',          instance: 0, en: 'Cooling alarm status',          pl: 'Stan alarmu chłodzenia' },
+    { no: 72,  name: 'HotWtr',          instance: 0, en: 'Hot water status',              pl: 'Stan wody grzewczej' },
+    { no: 73,  name: 'DXAlmVal',        instance: 0, en: 'DX alarm status',               pl: 'Status alarmu DX' },
+    { no: 74,  name: 'Defrost',         instance: 0, en: 'Defrost status',                pl: 'Stan rozmrażania' },
+    { no: 75,  name: 'DXStat',         instance: 0, en: 'DX state',                      pl: 'Stan DX' },
+    { no: 76,  name: 'Htg1St1',        instance: 0, en: 'Heating 1 stage 1',             pl: 'Grzanie 1 — bieg 1' },
+    { no: 77,  name: 'Htg1St2',        instance: 0, en: 'Heating 1 stage 2',             pl: 'Grzanie 1 — bieg 2' },
+    { no: 78,  name: 'Htg1St1Rdy',     instance: 0, en: 'Heating 1 stage 1 triac',       pl: 'Grzanie 1 — bieg 1 triak' },
+    { no: 79,  name: 'Htg1St2Rdy',     instance: 0, en: 'Heating 1 stage 2 triac',       pl: 'Grzanie 1 — bieg 2 triak' },
+    { no: 80,  name: 'Htg2St1',        instance: 0, en: 'Heating 2 stage 1',             pl: 'Grzanie 2 — bieg 1' },
+    { no: 81,  name: 'Htg2St2',        instance: 0, en: 'Heating 2 stage 2',             pl: 'Grzanie 2 — bieg 2' },
+    { no: 82,  name: 'Htg2St1Rdy',     instance: 0, en: 'Heating 2 stage 1 triac',       pl: 'Grzanie 2 — bieg 1 triak' },
+    { no: 83,  name: 'Htg2St2Rdy',     instance: 0, en: 'Heating 2 stage 2 triac',       pl: 'Grzanie 2 — bieg 2 triak' },
+    { no: 84,  name: 'ClgCmd',         instance: 0, en: 'Cooling start/stop signal',     pl: 'Stan załączenia chłodzenia' },
+    { no: 85,  name: 'AlmRst',         instance: 0, en: 'Gas heater alarm reset',        pl: 'Kasowanie alarmu nagrzewnicy gazowej' },
+    { no: 86,  name: 'DXHtg',          instance: 0, en: 'DX heating signal',             pl: 'Stan wyjścia DX — grzanie' },
+    { no: 87,  name: 'DXOn',           instance: 0, en: 'DX ON signal',                  pl: 'Stan wyjścia DX — zał.' },
+    { no: 88,  name: 'ClgXCmd',        instance: 0, en: 'Cooling signal',                pl: 'Stan wyjścia — chłodzenie' },
+    { no: 89,  name: 'HtgXCmd',        instance: 0, en: 'Heating signal',                pl: 'Stan wyjścia — grzanie' },
   ],
 };
 
@@ -1308,7 +1381,6 @@ function buildBacnetSection(objects) {
     <thead>
       <tr>
         <th>${currentLang === 'en' ? 'No.' : 'Nr'}</th>
-        <th>Instance</th>
         <th>Object Name</th>
         <th>${currentLang === 'en' ? 'Description' : 'Opis'}</th>
         <th>${currentLang === 'en' ? 'States / Unit' : 'Stany / Jednostka'}</th>
@@ -1326,7 +1398,6 @@ function buildBacnetSection(objects) {
     tr.className = 'reg-row';
     tr.innerHTML = `
       <td style="color:#aaa">${obj.no}</td>
-      <td><span class="addr-dec">${obj.instance}</span></td>
       <td><span class="reg-name">${obj.name}</span></td>
       <td>${desc}</td>
       <td>${extra}</td>`;
@@ -1483,6 +1554,32 @@ function renderTboxZone(resultsEl, selectedDevices) {
     const ir       = (device.input_registers          || []).map(mapIR);
     const hrSingle = (device.holding_registers_single || []).map(mapHR);
 
+    // Rejestry HR dostępne przez metodę dynamiczną (ZoneID 0x2300 + DeviceID 0x2301 + offset 0x2302+)
+    // Źródło: T-BOX Zone Modbus RTU V4.8, rozdz. 1.4 — How to Control DRV's in MODBUS
+    const hrZone = (device.holding_registers_zone || []).map(reg => ({
+      offset:  reg.offset,
+      addrDec: 8962 + reg.offset,
+      addrHex: Calculator.toHex(8962 + reg.offset),
+      name:    reg.name,
+      reg:     reg,
+    }));
+    const hrZoneDynHeader = [
+      {
+        offset:  null,
+        addrDec: 8960,
+        addrHex: Calculator.toHex(8960),
+        name:    'ZoneID',
+        reg:     { description: t('reg.zoneid') },
+      },
+      {
+        offset:  null,
+        addrDec: 8961,
+        addrHex: Calculator.toHex(8961),
+        name:    'DeviceID',
+        reg:     { description: t('reg.deviceid') },
+      },
+    ];
+
     const block = document.createElement('div');
     block.className = 'result-block';
 
@@ -1500,7 +1597,13 @@ function renderTboxZone(resultsEl, selectedDevices) {
     if (hrSingle.length > 0) {
       block.appendChild(buildRegSection(t('section.hr'), [...hrHeader, ...hrSingle]));
     }
-    if (ir.length === 0 && hrSingle.length === 0) {
+    if (hrZone.length > 0) {
+      const hrZoneLabel = currentLang === 'en'
+        ? 'HR Dynamic (ZoneID + DeviceID)'
+        : 'HR Dynamiczne (ZoneID + DeviceID)';
+      block.appendChild(buildRegSection(hrZoneLabel, [...hrZoneDynHeader, ...hrZone]));
+    }
+    if (ir.length === 0 && hrSingle.length === 0 && hrZone.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'empty-note';
       empty.textContent = t('misc.no_regs');

@@ -2091,6 +2091,139 @@ const DEVICES_DATA = {
         "description_en": "Fan efficiency in MANUAL mode (%). Fixed speed value applied when the controller operates in manual mode."
       }
     ],
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy urządzenia — sterowany przez BMS.",
+        "description_en": "Device operating mode — controlled by BMS.",
+        "values": {
+          "0": "WM_DEF — domyślny po resecie",
+          "1": "WM_OFF — urządzenie wyłączone",
+          "2": "WM_HT_AUTO — grzanie automatyczne",
+          "3": "WM_HT_MANUAL — grzanie ręczne",
+          "4": "WM_COOL_AUTO — chłodzenie automatyczne",
+          "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+          "6": "WM_VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "WM_DEF — default after reset",
+          "1": "WM_OFF — device off",
+          "2": "WM_HT_AUTO — automatic heating",
+          "3": "WM_HT_MANUAL — manual heating",
+          "4": "WM_COOL_AUTO — automatic cooling",
+          "5": "WM_COOL_MANUAL — manual cooling",
+          "6": "WM_VENT — ventilation"
+        }
+      },
+      {
+        "offset": 7,
+        "name": "FanEffRef",
+        "description": "Wydajność wentylatora: 0=wył., 1–33=bieg 1, 34–66=bieg 2, 67–100=bieg 3.",
+        "description_en": "Fan efficiency: 0=off, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3.",
+        "unit": "%"
+      },
+      {
+        "offset": 8,
+        "name": "Tref",
+        "description": "Temperatura zadana [°C×0,1].",
+        "description_en": "Temperature setpoint [°C×0.1].",
+        "unit": "°C×0.1",
+        "min": 50,
+        "max": 450
+      },
+      {
+        "offset": 9,
+        "name": "TLeadVal",
+        "description": "Wartość temperatury wiodącej podawana przez BMS [°C×0,1].",
+        "description_en": "Lead temperature value provided by BMS [°C×0.1].",
+        "unit": "°C×0.1",
+        "min": -600,
+        "max": 600
+      },
+      {
+        "offset": 10,
+        "name": "TleadSensorSelect",
+        "description": "Wybór źródła temperatury wiodącej.",
+        "description_en": "Lead temperature source selection.",
+        "values": {
+          "0": "TSL_TNS",
+          "1": "TSL_TLEAD",
+          "3": "TSL_T4"
+        },
+        "values_en": {
+          "0": "TSL_TNS",
+          "1": "TSL_TLEAD",
+          "3": "TSL_T4"
+        }
+      },
+      {
+        "offset": 11,
+        "name": "DestModeForce",
+        "description": "Wymuszenie trybu destratyfikacji.",
+        "description_en": "Destratification mode force.",
+        "values": {
+          "1": "DEST_MDF_OFF — wymuś wyłączenie",
+          "2": "DEST_MDF_ON — wymuś włączenie"
+        },
+        "values_en": {
+          "1": "DEST_MDF_OFF — force off",
+          "2": "DEST_MDF_ON — force on"
+        }
+      },
+      {
+        "offset": 12,
+        "name": "DestMode",
+        "description": "Tryb pracy destratyfikacji.",
+        "description_en": "Destratification operating mode.",
+        "values": {
+          "1": "DEST_MD_OFF",
+          "2": "DEST_MD_AUTO_DEPEND",
+          "3": "DEST_MD_AUTO_INDEPEND"
+        },
+        "values_en": {
+          "1": "DEST_MD_OFF",
+          "2": "DEST_MD_AUTO_DEPEND",
+          "3": "DEST_MD_AUTO_INDEPEND"
+        }
+      },
+      {
+        "offset": 13,
+        "name": "DestTempRef",
+        "description": "Różnica temperatur aktywująca destratyfikację [K×0,1].",
+        "description_en": "Temperature difference activating destratification [K×0.1].",
+        "unit": "K×0.1",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "offset": 14,
+        "name": "DestStratTimeDelay",
+        "description": "Opóźnienie uruchomienia destratyfikacji [min].",
+        "description_en": "Destratification start delay [min]."
+      },
+      {
+        "offset": 15,
+        "name": "ModeAuto_FanEffRefMin",
+        "description": "Minimalna wydajność wentylatora w trybie AUTO [%].",
+        "description_en": "Minimum fan efficiency in AUTO mode [%].",
+        "unit": "%"
+      },
+      {
+        "offset": 16,
+        "name": "ModeAuto_FanEffRefMax",
+        "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].",
+        "description_en": "Maximum fan efficiency in AUTO mode [%].",
+        "unit": "%"
+      },
+      {
+        "offset": 17,
+        "name": "ModeManual_FanEffRef",
+        "description": "Wydajność wentylatora w trybie MANUAL [%].",
+        "description_en": "Fan efficiency in MANUAL mode [%].",
+        "unit": "%"
+      }
+    ],
     "description_en": "Water heater with EC fan"
   },
   "LEO EC (DRV M)": {
@@ -2653,6 +2786,296 @@ const DEVICES_DATA = {
     ],
     "description_en": "Destratification fan (DRV D / LEO D)"
   },
+  "OXEN EL (DRV OXEN EL)": {
+    "name": "OXEN EL (DRV OXEN EL)",
+    "group_priority": 8,
+    "input_registers": [
+      {
+        "offset": 0,
+        "name": "SoftwareType",
+        "description": "Typ oprogramowania (identyfikator modelu urządzenia).",
+        "description_en": "Software type (device model identifier)."
+      },
+      {
+        "offset": 2,
+        "name": "WorkMode",
+        "description": "Aktualny tryb pracy urządzenia.",
+        "description_en": "Current device operating mode.",
+        "values": {
+          "0": "WM_DEF",
+          "1": "WM_OFF",
+          "2": "WM_HT_AUTO",
+          "3": "WM_HT_MANUAL",
+          "6": "WM_VENT"
+        },
+        "values_en": {
+          "0": "WM_DEF",
+          "1": "WM_OFF",
+          "2": "WM_HT_AUTO",
+          "3": "WM_HT_MANUAL",
+          "6": "WM_VENT"
+        }
+      },
+      {
+        "offset": 3,
+        "name": "Alarm",
+        "description": "Stan alarmu urządzenia (0 = brak alarmu).",
+        "description_en": "Device alarm status (0 = no alarm)."
+      },
+      {
+        "offset": 4,
+        "name": "FanEffFbk",
+        "description": "Aktualna wydajność wentylatora [%].",
+        "description_en": "Current fan efficiency [%].",
+        "unit": "%"
+      },
+      {
+        "offset": 5,
+        "name": "TempFbk",
+        "description": "Aktualna temperatura mierzona przez czujnik urządzenia [°C×0,1].",
+        "description_en": "Current temperature measured by device sensor [°C×0.1].",
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 6,
+        "name": "TrefFbk",
+        "description": "Aktualna temperatura zadana [°C×0,1].",
+        "description_en": "Current temperature setpoint [°C×0.1].",
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 7,
+        "name": "HeaterState",
+        "description": "Stan grzałki elektrycznej.",
+        "description_en": "Electric heater state."
+      },
+      {
+        "offset": 8,
+        "name": "FanEffRef",
+        "description": "Zadana wydajność wentylatora [%].",
+        "description_en": "Fan efficiency setpoint [%].",
+        "unit": "%"
+      },
+      {
+        "offset": 9,
+        "name": "Tref",
+        "description": "Temperatura zadana [°C×0,1].",
+        "description_en": "Temperature setpoint [°C×0.1].",
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 10,
+        "name": "TLeadVal",
+        "description": "Temperatura wiodąca z Modbus [°C×0,1].",
+        "description_en": "Lead temperature from Modbus [°C×0.1].",
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 11,
+        "name": "TleadSensorSelect",
+        "description": "Wybór źródła temperatury wiodącej.",
+        "description_en": "Lead temperature source selection."
+      },
+      {
+        "offset": 12,
+        "name": "AntifreezeOn",
+        "description": "Stan ochrony przeciwzamrożeniowej.",
+        "description_en": "Antifreeze protection state."
+      },
+      {
+        "offset": 13,
+        "name": "AntifreezeTempRef",
+        "description": "Temperatura progowa ochrony przeciwzamrożeniowej [°C×0,1].",
+        "description_en": "Antifreeze temperature threshold [°C×0.1].",
+        "unit": "°C×0.1"
+      }
+    ],
+    "holding_registers_single": [
+      {
+        "offset": 0,
+        "name": "WorkMode",
+        "description": "Tryb pracy urządzenia.",
+        "description_en": "Device operating mode.",
+        "values": {
+          "1": "WM_OFF",
+          "2": "WM_HT_AUTO",
+          "3": "WM_HT_MANUAL",
+          "6": "WM_VENT"
+        },
+        "values_en": {
+          "1": "WM_OFF",
+          "2": "WM_HT_AUTO",
+          "3": "WM_HT_MANUAL",
+          "6": "WM_VENT"
+        }
+      },
+      {
+        "offset": 1,
+        "name": "AntifreezeOn",
+        "description": "Włączenie/wyłączenie ochrony przeciwzamrożeniowej.",
+        "description_en": "Enable/disable antifreeze protection.",
+        "values": {
+          "1": "Włączona",
+          "2": "Wyłączona"
+        },
+        "values_en": {
+          "1": "Enabled",
+          "2": "Disabled"
+        }
+      },
+      {
+        "offset": 2,
+        "name": "AntifreezeTempRef",
+        "description": "Temperatura progowa ochrony przeciwzamrożeniowej [°C×0,1].",
+        "description_en": "Antifreeze temperature threshold [°C×0.1].",
+        "unit": "°C×0.1",
+        "min": 50,
+        "max": 150
+      },
+      {
+        "offset": 3,
+        "name": "FanEffRef",
+        "description": "Wydajność wentylatora [%].",
+        "description_en": "Fan efficiency [%].",
+        "unit": "%",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "offset": 4,
+        "name": "Tref",
+        "description": "Temperatura zadana [°C×0,1].",
+        "description_en": "Temperature setpoint [°C×0.1].",
+        "unit": "°C×0.1",
+        "min": 50,
+        "max": 450
+      },
+      {
+        "offset": 6,
+        "name": "TLeadVal",
+        "description": "Wartość temperatury wiodącej podawana przez BMS [°C×0,1].",
+        "description_en": "Lead temperature value provided by BMS [°C×0.1].",
+        "unit": "°C×0.1",
+        "min": -600,
+        "max": 600
+      },
+      {
+        "offset": 7,
+        "name": "TleadSensorSelect",
+        "description": "Wybór źródła temperatury wiodącej.",
+        "description_en": "Lead temperature source selection.",
+        "values": {
+          "0": "TSL_TNS",
+          "1": "TSL_TLEAD",
+          "3": "TSL_T4"
+        },
+        "values_en": {
+          "0": "TSL_TNS",
+          "1": "TSL_TLEAD",
+          "3": "TSL_T4"
+        }
+      },
+      {
+        "offset": 8,
+        "name": "DestModeForce",
+        "description": "Wymuszenie trybu destratyfikacji.",
+        "description_en": "Destratification mode force.",
+        "values": {
+          "1": "DEST_MDF_OFF",
+          "2": "DEST_MDF_ON"
+        },
+        "values_en": {
+          "1": "DEST_MDF_OFF",
+          "2": "DEST_MDF_ON"
+        }
+      },
+      {
+        "offset": 9,
+        "name": "DestMode",
+        "description": "Tryb destratyfikacji.",
+        "description_en": "Destratification mode.",
+        "values": {
+          "1": "Wyłączony",
+          "2": "AUTO zależny",
+          "3": "AUTO niezależny"
+        },
+        "values_en": {
+          "1": "Disabled",
+          "2": "AUTO dependent",
+          "3": "AUTO independent"
+        }
+      },
+      {
+        "offset": 10,
+        "name": "DestTempRef",
+        "description": "Różnica temperatur aktywująca destratyfikację [K×0,1].",
+        "description_en": "Temperature difference activating destratification [K×0.1].",
+        "unit": "K×0.1",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "offset": 11,
+        "name": "DestStratTimeDelay",
+        "description": "Opóźnienie uruchomienia destratyfikacji [min].",
+        "description_en": "Destratification start delay [min]."
+      },
+      {
+        "offset": 12,
+        "name": "ModeAuto_FanEffRefMin",
+        "description": "Minimalna wydajność wentylatora w trybie AUTO [%].",
+        "description_en": "Minimum fan efficiency in AUTO mode [%].",
+        "unit": "%",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "offset": 14,
+        "name": "ModeAuto_FanEffRefMax",
+        "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].",
+        "description_en": "Maximum fan efficiency in AUTO mode [%].",
+        "unit": "%",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "holding_registers_group": [
+      {
+        "offset": 2,
+        "name": "AntifreezeTempRef",
+        "description": "Grupowa temperatura przeciwzamrożeniowa [°C×0,1].",
+        "description_en": "Group antifreeze temperature [°C×0.1].",
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 3,
+        "name": "FanEffRef",
+        "description": "Grupowa wydajność wentylatora [%].",
+        "description_en": "Group fan efficiency [%].",
+        "unit": "%"
+      },
+      {
+        "offset": 5,
+        "name": "TLeadVal",
+        "description": "Grupowa temperatura wiodąca z BMS [°C×0,1].",
+        "description_en": "Group lead temperature from BMS [°C×0.1].",
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 6,
+        "name": "TleadSensorSelect",
+        "description": "Grupowy wybór źródła temperatury wiodącej.",
+        "description_en": "Group lead temperature source selection."
+      },
+      {
+        "offset": 11,
+        "name": "DestStratTimeDelay",
+        "description": "Grupowe opóźnienie destratyfikacji [min].",
+        "description_en": "Group destratification delay [min]."
+      }
+    ],
+    "holding_registers_zone": []
+  },
   "LEO EL (DRV EL)": {
     "name": "LEO EL (DRV EL)",
     "description": "Nagrzewnica elektryczna",
@@ -3028,8 +3451,8 @@ const DEVICES_DATA = {
     ],
     "description_en": "Electric heater"
   },
-  "ROBUR R NEXT (DRV R NEXT)": {
-    "name": "ROBUR R NEXT (DRV R NEXT)",
+  "ROBUR NEXT-R (DRV ROBUR)": {
+    "name": "ROBUR NEXT-R (DRV ROBUR)",
     "description": "Nagrzewnica gazowa ROBUR NEXT",
     "group_priority": 10,
     "input_registers": [
@@ -3401,8 +3824,8 @@ const DEVICES_DATA = {
     ],
     "description_en": "ROBUR NEXT gas heater"
   },
-  "ROBUR R KM NEXT (DRV R KM NEXT)": {
-    "name": "ROBUR R KM NEXT (DRV R KM NEXT)",
+  "ROBUR NEXT-R KM (DRV ROBUR KM)": {
+    "name": "ROBUR NEXT-R KM (DRV ROBUR KM)",
     "description": "Nagrzewnica gazowa ROBUR NEXT z klapą mieszającą",
     "group_priority": 11,
     "input_registers": [
