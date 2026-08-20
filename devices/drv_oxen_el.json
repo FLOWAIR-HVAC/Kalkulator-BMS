@@ -336,5 +336,123 @@
       }
     }
   ],
-  "holding_registers_zone": []
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "FansEffRef_1",
+      "description": "Wydajność wentylatorów grupy I (nawiew) [%]. Uwaga: FansEffRef_1 = FansEffRef_2.",
+      "description_en": "Fan efficiency setting group I (supply fans) [%]. Note: FansEffRef_1 = FansEffRef_2.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 5,
+      "name": "FansEffRef_2",
+      "description": "Wydajność wentylatorów grupy II (wywiew) [%].",
+      "description_en": "Fan efficiency setting group II (exhaust fans) [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 6,
+      "name": "OxenState",
+      "description": "Stan pracy rekuperatora.",
+      "description_en": "Work status.",
+      "values": {
+        "0": "OXEN_ST_OFF — wyłączony",
+        "1": "OXEN_ST_ECO — włączony (ECO)"
+      },
+      "values_en": {
+        "0": "OXEN_ST_OFF — disabled",
+        "1": "OXEN_ST_ECO — enabled"
+      }
+    },
+    {
+      "offset": 7,
+      "name": "OxenMode",
+      "description": "Tryb pracy (bypass).",
+      "description_en": "Work mode (bypass).",
+      "values": {
+        "0": "OXEN_MD_AUTO — regulacja automatyczna",
+        "1": "OXEN_MD_WINTER — tryb zimowy (bypass off)",
+        "2": "OXEN_MD_SUMMER — tryb letni (bypass on)"
+      },
+      "values_en": {
+        "0": "OXEN_MD_AUTO — automatic",
+        "1": "OXEN_MD_WINTER — winter (bypass off)",
+        "2": "OXEN_MD_SUMMER — summer (bypass on)"
+      }
+    },
+    {
+      "offset": 8,
+      "name": "FilterMaxWorkTime",
+      "description": "Czas pracy filtra do aktywacji alarmu [h].",
+      "description_en": "Time after which the filter alarm will activate [h].",
+      "min": 100,
+      "max": 4000,
+      "default": 4000,
+      "unit": "h"
+    },
+    {
+      "offset": 9,
+      "name": "TleadSensorSelectSupply",
+      "description": "Wybór czujnika wiodącego (zasilanie).",
+      "description_en": "Leading sensor select (supply).",
+      "values": {
+        "0": "TLST_ZONE — czujnik strefy",
+        "2": "TLST_T3 — czujnik T3 (tylko odczyt)"
+      },
+      "values_en": {
+        "0": "TLST_ZONE — zone sensor",
+        "2": "TLST_T3 — read only"
+      }
+    },
+    {
+      "offset": 10,
+      "name": "T3LeadSensorOffset",
+      "description": "Korekcja odczytu czujnika T3 [°C×0,1].",
+      "description_en": "Temperature sensor T3 offset [°C×0.1].",
+      "min": -100,
+      "max": 100,
+      "unit": "°C×0.1"
+    },
+    {
+      "offset": 11,
+      "name": "ExternalInputTH1FanRef1",
+      "description": "Wydajność wentylatorów grupy I dla sygnału EXT TH1 [%].",
+      "description_en": "Fan efficiency group I (supply fans) for EXT TH1 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 12,
+      "name": "ExternalInputTH2FanRef1",
+      "description": "Wydajność wentylatorów grupy I dla sygnału EXT TH2 [%].",
+      "description_en": "Fan efficiency group I (supply fans) for EXT TH2 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 13,
+      "name": "ExternalInputTH1FanRef2",
+      "description": "Wydajność wentylatorów grupy II dla sygnału EXT TH1 [%].",
+      "description_en": "Fan efficiency group II (exhaust fans) for EXT TH1 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 14,
+      "name": "ExternalInputTH2FanRef2",
+      "description": "Wydajność wentylatorów grupy II dla sygnału EXT TH2 [%].",
+      "description_en": "Fan efficiency group II (exhaust fans) for EXT TH2 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    }
+  ]
 }

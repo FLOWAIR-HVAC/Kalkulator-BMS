@@ -499,5 +499,126 @@
       "description_en": "Swirl diffuser opening level in cooling mode"
     }
   ],
-  "description_en": "CUBE ventilation unit with swirl diffuser and CO2 sensor"
+  "description_en": "CUBE ventilation unit with swirl diffuser and CO2 sensor",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy centrali dachowej.",
+      "description_en": "Work mode.",
+      "values": {
+        "1": "WM_OFF — wyłączone",
+        "2": "WM_ON — włączone",
+        "3": "WM_THERM — tryb THERM"
+      },
+      "values_en": {
+        "1": "WM_OFF — off",
+        "2": "WM_ON — on",
+        "3": "WM_THERM — therm mode"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "fan_eff",
+      "description": "Wydajność wentylatora [%].",
+      "description_en": "Fan efficiency setting [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 6,
+      "name": "fan_eff_CO2_I",
+      "description": "Wydajność wentylatora dla czujnika CO2 — próg 1 [%].",
+      "description_en": "Fan efficiency for CO2 sensor stage 1 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 7,
+      "name": "fan_eff_CO2_II",
+      "description": "Wydajność wentylatora dla czujnika CO2 — próg 2 [%].",
+      "description_en": "Fan efficiency for CO2 sensor stage 2 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 8,
+      "name": "recirculation_mode",
+      "description": "Tryb recyrkulacji.",
+      "description_en": "Recirculation mode.",
+      "values": {
+        "0": "RM_AUTO — tryb automatyczny",
+        "1": "RM_MANUAL — tryb ręczny"
+      },
+      "values_en": {
+        "0": "RM_AUTO — auto mode",
+        "1": "RM_MANUAL — manual mode"
+      }
+    },
+    {
+      "offset": 9,
+      "name": "recirculation_value",
+      "description": "Stopień recyrkulacji [%].",
+      "description_en": "Recirculation value [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 10,
+      "name": "recirculation_value_CO2_I",
+      "description": "Stopień recyrkulacji dla CO2 próg 1 [%].",
+      "description_en": "Recirculation value for CO2 stage 1 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 11,
+      "name": "recirculation_value_CO2_II",
+      "description": "Stopień recyrkulacji dla CO2 próg 2 [%].",
+      "description_en": "Recirculation value for CO2 stage 2 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 12,
+      "name": "work_mode_NW",
+      "description": "Tryb pracy NW (dysze wirowe).",
+      "description_en": "Work mode NW (swirl diffuser).",
+      "min": 0,
+      "max": 65535
+    },
+    {
+      "offset": 13,
+      "name": "swirl_diffuser_level",
+      "description": "Pozycja dyszy wirowej [%].",
+      "description_en": "Swirl diffuser level [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 14,
+      "name": "Clg_swirl_diffuser_level",
+      "description": "Pozycja dyszy wirowej w trybie chłodzenia [%].",
+      "description_en": "Swirl diffuser level in cooling mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 15,
+      "name": "Htg_swirl_diffuser_level",
+      "description": "Pozycja dyszy wirowej w trybie grzania [%].",
+      "description_en": "Swirl diffuser level in heating mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    }
+  ]
 }

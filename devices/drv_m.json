@@ -356,5 +356,91 @@
       "description_en": "Fan efficiency in MANUAL mode (%). Fixed speed value applied when the controller operates in manual mode."
     }
   ],
-  "description_en": "Water heater with EC fan (continuous regulation)"
+  "description_en": "Water heater with EC fan (continuous regulation)",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy nagrzewnicy EC.",
+      "description_en": "Work mode.",
+      "values": {
+        "0": "WM_DEF — domyślny po resecie",
+        "1": "WM_OFF — wyłączone",
+        "2": "WM_HT_AUTO — grzanie auto",
+        "3": "WM_HT_MANUAL — grzanie ręczne",
+        "4": "WM_COOL_AUTO — chłodzenie auto",
+        "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+        "6": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_DEF — default after reset",
+        "1": "WM_OFF — off",
+        "2": "WM_HT_AUTO — automatic heating",
+        "3": "WM_HT_MANUAL — manual heating",
+        "4": "WM_COOL_AUTO — automatic cooling",
+        "5": "WM_COOL_MANUAL — manual cooling",
+        "6": "WM_VENT — ventilation"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "FanEffRef",
+      "description": "Wydajność wentylatora EC [%].",
+      "description_en": "Fan efficiency setting [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 6,
+      "name": "DestEnable",
+      "description": "Wymuszenie trybu destratyfikacji.",
+      "description_en": "Forcing destratification mode.",
+      "values": {
+        "1": "Disabled — wyłączone",
+        "2": "Enabled — włączone"
+      },
+      "values_en": {
+        "1": "Disabled",
+        "2": "Enabled"
+      }
+    },
+    {
+      "offset": 7,
+      "name": "DestTempRef",
+      "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1].",
+      "description_en": "Target value for launching destratification [K×0.1].",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "K×0.1"
+    },
+    {
+      "offset": 9,
+      "name": "ModeAuto_FanEffRefMin",
+      "description": "Minimalna wydajność wentylatora w trybie AUTO [%].",
+      "description_en": "Minimal fan efficiency in AUTO mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 10,
+      "name": "ModeAuto_FanEffRefMax",
+      "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].",
+      "description_en": "Maximal fan efficiency in AUTO mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 11,
+      "name": "ModeManual_FanEffRef",
+      "description": "Wydajność wentylatora po osiągnięciu temp. zadanej w trybie MANUAL [%].",
+      "description_en": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    }
+  ]
 }

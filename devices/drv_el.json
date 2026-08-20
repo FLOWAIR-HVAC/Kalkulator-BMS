@@ -371,5 +371,100 @@
       "description_en": "SW3.5=K1 (3 stages): 1=Off, 2=1heat, 3=2heat, 4=3heat. SW3.5=K2 (2 stages): 1=Off, 2=1heat, 3=2heat, 4=2heat"
     }
   ],
-  "description_en": "Electric heater"
+  "description_en": "Electric heater",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy nagrzewnicy elektrycznej.",
+      "description_en": "Work mode.",
+      "values": {
+        "0": "WM_TS — lokalny regulator TS",
+        "1": "WM_OFF — wyłączone",
+        "2": "WM_AUTO — tryb automatyczny",
+        "3": "WM_HEAT — grzanie ręczne",
+        "4": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_TS — local TS regulator",
+        "1": "WM_OFF — off",
+        "2": "WM_AUTO — automatic mode",
+        "3": "WM_HEAT — manual heating",
+        "4": "WM_VENT — ventilation"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "FanSpeedRef",
+      "description": "Wydajność wentylatora AC 3-biegowego.",
+      "description_en": "Fan efficiency setting. AC Fan - 3 steps.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 6,
+      "name": "DestTempRef",
+      "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1].",
+      "description_en": "Target value for launching destratification [K×0.1].",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "K×0.1"
+    },
+    {
+      "offset": 9,
+      "name": "ElectricHeaterPTCPowerL",
+      "description": "Moc grzałki elektrycznej LEO EL L w trybie grzania ręcznego (SW3.5=K1).",
+      "description_en": "Electric heater power for LEO EL L in manual heating mode (SW3.5=K1).",
+      "values": {
+        "1": "OFF/OFF — wyłączone",
+        "2": "OFF/ON — 1 stopień grzania",
+        "3": "ON/OFF — 2 stopień grzania",
+        "4": "ON/ON — 3 stopień grzania"
+      },
+      "values_en": {
+        "1": "OFF/OFF — off",
+        "2": "OFF/ON — 1 heat setting",
+        "3": "ON/OFF — 2 heat setting",
+        "4": "ON/ON — 3 heat setting"
+      }
+    },
+    {
+      "offset": 10,
+      "name": "ElectricHeaterPTCPowerS",
+      "description": "Moc grzałki elektrycznej LEO EL S w trybie grzania ręcznego (SW3.5=K2).",
+      "description_en": "Electric heater power for LEO EL S in manual heating mode (SW3.5=K2).",
+      "values": {
+        "1": "OFF/OFF — wyłączone",
+        "2": "OFF/ON — 1 stopień grzania",
+        "3": "ON/ON — 2 stopień grzania",
+        "4": "ON/ON — 2 stopień grzania"
+      },
+      "values_en": {
+        "1": "OFF/OFF — off",
+        "2": "OFF/ON — 1 heat setting",
+        "3": "ON/ON — 2 heat setting",
+        "4": "ON/ON — 2 heat setting"
+      }
+    },
+    {
+      "offset": 11,
+      "name": "ModeAuto_FanEffRefMin",
+      "description": "Minimalna wydajność wentylatora po osiągnięciu temp. zadanej w trybie AUTO [%].",
+      "description_en": "Minimal fan efficiency after attaining target temperature in AUTO mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 12,
+      "name": "ModeManual_FanEffRef",
+      "description": "Wydajność wentylatora po osiągnięciu temp. zadanej w trybie MANUAL [%].",
+      "description_en": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    }
+  ]
 }

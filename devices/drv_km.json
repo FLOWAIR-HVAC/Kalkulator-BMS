@@ -524,5 +524,196 @@
       "description_en": "Fan speed in thermostat mode. EC: continuous 0–100%. 3-speed AC fan: 0=off, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3"
     }
   ],
-  "description_en": "Mixing chamber ventilation unit"
+  "description_en": "Mixing chamber ventilation unit",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy nagrzewnicy z komorą mieszania.",
+      "description_en": "Work mode.",
+      "values": {
+        "0": "WM_NS — tylko odczyt",
+        "1": "WM_OFF — wyłączone",
+        "2": "WM_HT — grzanie",
+        "3": "WM_COOL — chłodzenie",
+        "4": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_NS — read only",
+        "1": "WM_OFF — off",
+        "2": "WM_HT — heat",
+        "3": "WM_COOL — cool",
+        "4": "WM_VENT — ventilation"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "DamperForceMode",
+      "description": "Tryb wymuszenia klapy mieszania.",
+      "description_en": "Damper forcing mode.",
+      "values": {
+        "0": "DAMPER_FMD_NS — tylko odczyt",
+        "1": "DAMPER_FMD_OFF — wyłączone",
+        "2": "DAMPER_FMD_ON — zależnie od temp. T1"
+      },
+      "values_en": {
+        "0": "DAMPER_FMD_NS — read only",
+        "1": "DAMPER_FMD_OFF — off",
+        "2": "DAMPER_FMD_ON — depends on T1"
+      }
+    },
+    {
+      "offset": 6,
+      "name": "DamperForceTempRef",
+      "description": "Temperatura graniczna otwierania klapy w trybie wymuszenia [°C×0,1].",
+      "description_en": "Target temperature to open damper in forcing mode [°C×0.1].",
+      "min": -100,
+      "max": 150,
+      "unit": "°C×0.1"
+    },
+    {
+      "offset": 7,
+      "name": "DamperForceLevelRef",
+      "description": "Pozycja klapy w trybie wymuszenia [%].",
+      "description_en": "Damper position in forcing mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 8,
+      "name": "DamperLevelRef",
+      "description": "Pozycja klapy mieszania [%].",
+      "description_en": "Damper position [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 9,
+      "name": "FanEffRef",
+      "description": "Wydajność wentylatora [%].",
+      "description_en": "Fan efficiency setting [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 10,
+      "name": "FanRoofForceEffRef",
+      "description": "Wymuszenie wydajności wentylatora dachowego (dodawane do FanEffRef) [%].",
+      "description_en": "Forcing fan roof efficiency (added to FanEffRef) [%].",
+      "min": -100,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 11,
+      "name": "FanRoofMode",
+      "description": "Tryb pracy wentylatora dachowego.",
+      "description_en": "Fan roof work mode.",
+      "values": {
+        "0": "FR_MD_NS — tylko odczyt",
+        "1": "FR_MD_01 — zależnie od DamperLevelRef i FanEffRef",
+        "2": "FR_MD_02 — zależnie od DamperLevelRef"
+      },
+      "values_en": {
+        "0": "FR_MD_NS — read only",
+        "1": "FR_MD_01 — depends on DamperLevelRef and FanEffRef",
+        "2": "FR_MD_02 — depends on DamperLevelRef"
+      }
+    },
+    {
+      "offset": 12,
+      "name": "ThermostatModeState",
+      "description": "Tryb termostatyczny wentylatora.",
+      "description_en": "Thermostatic mode.",
+      "values": {
+        "0": "Wyłączony",
+        "1": "Włączony"
+      },
+      "values_en": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "offset": 13,
+      "name": "ThermostatModeFanEffRef",
+      "description": "Wydajność wentylatora w trybie termostatycznym [%].",
+      "description_en": "Fan efficiency in thermostatic mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 14,
+      "name": "TLeadSensorSelectSupply",
+      "description": "Wybór czujnika wiodącego (zasilanie).",
+      "description_en": "Leading sensor select (supply).",
+      "values": {
+        "0": "TLST_ZONE — czujnik strefy",
+        "2": "TLST_T3 — czujnik T3"
+      },
+      "values_en": {
+        "0": "TLST_ZONE — zone sensor",
+        "2": "TLST_T3 — T3 sensor"
+      }
+    },
+    {
+      "offset": 15,
+      "name": "T3LeadSensorOffset",
+      "description": "Korekcja odczytu czujnika T3 [°C×0,1].",
+      "description_en": "Temperature sensor T3 offset [°C×0.1].",
+      "min": -100,
+      "max": 100,
+      "unit": "°C×0.1"
+    },
+    {
+      "offset": 16,
+      "name": "FilterMaxWorkTime",
+      "description": "Czas pracy filtra do aktywacji alarmu [h].",
+      "description_en": "Time after which the filter alarm will activate [h].",
+      "min": 100,
+      "max": 4000,
+      "default": 4000,
+      "unit": "h"
+    },
+    {
+      "offset": 17,
+      "name": "ExternalInputTH1FanRef",
+      "description": "Wydajność wentylatora dla sygnału EXT TH1 [%].",
+      "description_en": "Fan efficiency for EXT TH1 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 18,
+      "name": "ExternalInputTH2FanRef",
+      "description": "Wydajność wentylatora dla sygnału EXT TH2 [%].",
+      "description_en": "Fan efficiency for EXT TH2 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 19,
+      "name": "ExternalInputTH1DamperRef",
+      "description": "Pozycja klapy dla sygnału EXT TH1 [%].",
+      "description_en": "Damper position for EXT TH1 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 20,
+      "name": "ExternalInputTH2DamperRef",
+      "description": "Pozycja klapy dla sygnału EXT TH2 [%].",
+      "description_en": "Damper position for EXT TH2 [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    }
+  ]
 }

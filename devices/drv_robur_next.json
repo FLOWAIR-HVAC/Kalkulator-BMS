@@ -369,5 +369,72 @@
       "description_en": "Gas combustion stage setting (active only in WM_HEAT_MANUAL mode)"
     }
   ],
-  "description_en": "ROBUR NEXT gas heater"
+  "description_en": "ROBUR NEXT gas heater",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy nagrzewnicy gazowej ROBUR.",
+      "description_en": "Work mode.",
+      "values": {
+        "0": "NS — tylko odczyt",
+        "1": "OFF — wyłączone",
+        "2": "HEAT_AUTO — grzanie automatyczne",
+        "3": "HEAT_MANUAL — grzanie ręczne",
+        "4": "VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "NS — read only",
+        "1": "OFF — off",
+        "2": "HEAT_AUTO — automatic heating",
+        "3": "HEAT_MANUAL — manual heating",
+        "4": "VENT — ventilation"
+      }
+    },
+    {
+      "offset": 12,
+      "name": "STBTemperatureAlarmOn",
+      "description": "Temperatura aktywacji alarmu STB (T3 ≥ próg → alarm). Domyślnie 90,0°C [K×0,1].",
+      "description_en": "Target temperature to invoke STB alarm state (T3 >= threshold). Default 90.0°C [K×0.1].",
+      "min": 810,
+      "max": 1200,
+      "default": 900,
+      "unit": "K×0.1"
+    },
+    {
+      "offset": 13,
+      "name": "STBTemperatureAlarmOff",
+      "description": "Temperatura kasowania alarmu STB [K×0,1]. Warunek: STB_T_OFF < STB_T_REF.",
+      "description_en": "Target temperature to reset STB alarm state [K×0.1]. Condition: STB_T_OFF < STB_T_REF.",
+      "min": 610,
+      "max": 800,
+      "unit": "K×0.1"
+    },
+    {
+      "offset": 14,
+      "name": "ContModeFanSpeedRef",
+      "description": "Prędkość wentylatora po osiągnięciu temperatury zadanej (0=wyłączony, 100=włączony).",
+      "description_en": "Fan speed after attaining target temperature (0=off, 100=on).",
+      "values": {
+        "0": "Fan off — wentylator wyłączony",
+        "100": "Fan on — wentylator włączony"
+      }
+    },
+    {
+      "offset": 15,
+      "name": "GasBurnerLvlRef",
+      "description": "Moc palnika gazowego w trybie grzania ręcznego.",
+      "description_en": "Gas heater power in manual heating work mode.",
+      "values": {
+        "0": "Read only — tylko odczyt",
+        "1": "Stopień 1 palnika",
+        "2": "Stopień 2 palnika"
+      },
+      "values_en": {
+        "0": "Read only",
+        "1": "Gas burner first step",
+        "2": "Gas burner second step"
+      }
+    }
+  ]
 }

@@ -602,5 +602,181 @@
       "description_en": "Damper position for EXT TH2 input. Step: 5."
     }
   ],
-  "description_en": "ROBUR NEXT gas heater with mixing damper"
+  "description_en": "ROBUR NEXT gas heater with mixing damper",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy nagrzewnicy gazowej ROBUR KM.",
+      "description_en": "Work mode.",
+      "values": {
+        "0": "NS — tylko odczyt",
+        "1": "OFF — wyłączone",
+        "2": "HEAT_AUTO — grzanie automatyczne",
+        "3": "HEAT_MANUAL — grzanie ręczne",
+        "4": "VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "NS — read only",
+        "1": "OFF — off",
+        "2": "HEAT_AUTO — automatic heating",
+        "3": "HEAT_MANUAL — manual heating",
+        "4": "VENT — ventilation"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "DamperForceMode",
+      "description": "Tryb wymuszenia klapy mieszania.",
+      "description_en": "Damper forcing mode.",
+      "values": {
+        "0": "DAMPER_FMD_NS — tylko odczyt",
+        "1": "DAMPER_FMD_OFF — wymuszenie wyłączone",
+        "2": "DAMPER_FMD_ON — zależnie od temperatury T1"
+      },
+      "values_en": {
+        "0": "DAMPER_FMD_NS — read only",
+        "1": "DAMPER_FMD_OFF — forcing off",
+        "2": "DAMPER_FMD_ON — depends on T1 temperature"
+      }
+    },
+    {
+      "offset": 6,
+      "name": "DamperForceTempRef",
+      "description": "Temperatura graniczna otwierania klapy w trybie wymuszenia [K×0,1].",
+      "description_en": "Target temperature to open damper in forcing mode [K×0.1].",
+      "min": -100,
+      "max": 150,
+      "unit": "K×0.1"
+    },
+    {
+      "offset": 7,
+      "name": "DamperForceLevelRef",
+      "description": "Pozycja klapy w trybie wymuszenia DAMPER_FMD_ON [%].",
+      "description_en": "Damper position in DAMPER_FMD_ON mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 8,
+      "name": "DamperLevelRef",
+      "description": "Pozycja klapy mieszania [%].",
+      "description_en": "Damper position [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 9,
+      "name": "DamperContLevelRef",
+      "description": "Pozycja klapy w trybie WM_WINTER_CONT [%]. Domyślnie 30%.",
+      "description_en": "Damper position in WM_WINTER_CONT mode [%]. Default 30%.",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "offset": 10,
+      "name": "FanRoofForceEffRef",
+      "description": "Wymuszenie zwiększenia prędkości wentylatora dachowego (dodawane do FanEffRef) [%].",
+      "description_en": "Forcing fan roof speed increase (added to FanEffRef) [%].",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "offset": 11,
+      "name": "FanRoofMode",
+      "description": "Tryb pracy wentylatora dachowego.",
+      "description_en": "Fan roof work mode.",
+      "values": {
+        "0": "FR_MD_NS — tylko odczyt",
+        "1": "FR_MD_01 — zależnie od DamperLevelRef i FanEffRef",
+        "2": "FR_MD_02 — zależnie od DamperLevelRef"
+      },
+      "values_en": {
+        "0": "FR_MD_NS — read only",
+        "1": "FR_MD_01 — depends on DamperLevelRef and FanEffRef",
+        "2": "FR_MD_02 — depends on DamperLevelRef"
+      }
+    },
+    {
+      "offset": 12,
+      "name": "STBTemperatureAlarmOn",
+      "description": "Temperatura aktywacji alarmu STB [K×0,1]. Domyślnie 90,0°C.",
+      "description_en": "Target temperature to invoke STB alarm state [K×0.1]. Default 90.0°C.",
+      "min": 810,
+      "max": 1200,
+      "default": 900,
+      "unit": "K×0.1"
+    },
+    {
+      "offset": 13,
+      "name": "STBTemperatureAlarmOff",
+      "description": "Temperatura kasowania alarmu STB [K×0,1].",
+      "description_en": "Target temperature to reset STB alarm state [K×0.1].",
+      "min": 610,
+      "max": 800,
+      "unit": "K×0.1"
+    },
+    {
+      "offset": 14,
+      "name": "ContModeFanSpeedRef",
+      "description": "Prędkość wentylatora po osiągnięciu temperatury zadanej (0=wyłączony, 100=włączony).",
+      "description_en": "Fan speed after attaining target temperature (0=off, 100=on).",
+      "values": {
+        "0": "Fan off — wentylator wyłączony",
+        "100": "Fan on — wentylator włączony"
+      }
+    },
+    {
+      "offset": 15,
+      "name": "GasBurnerLvlRef",
+      "description": "Moc palnika gazowego w trybie grzania ręcznego.",
+      "description_en": "Gas heater power in manual heating work mode.",
+      "values": {
+        "0": "Read only — tylko odczyt",
+        "1": "Stopień 1 palnika",
+        "2": "Stopień 2 palnika"
+      },
+      "values_en": {
+        "0": "Read only",
+        "1": "Gas burner first step",
+        "2": "Gas burner second step"
+      }
+    },
+    {
+      "offset": 16,
+      "name": "ExternalInputTH1DamperLevelRef",
+      "description": "Pozycja klapy dla sygnału zewnętrznego EXT TH1 [%].",
+      "description_en": "Damper position for EXT TH1 [%].",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 17,
+      "name": "FilterMaxWorkTime",
+      "description": "Czas pracy filtra do aktywacji alarmu filtra [h].",
+      "description_en": "Time after which the filter alarm will activate [h].",
+      "min": 100,
+      "max": 4000,
+      "default": 4000,
+      "unit": "h"
+    },
+    {
+      "offset": 18,
+      "name": "ExternalInputTH2DamperLevelRef",
+      "description": "Pozycja klapy dla sygnału zewnętrznego EXT TH2 [%].",
+      "description_en": "Damper position for EXT TH2 [%].",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "unit": "%"
+    }
+  ]
 }

@@ -196,5 +196,51 @@
       "description_en": "Target ceiling temperature in manual mode; condition: WorkModeTempRef > lead sensor"
     }
   ],
-  "description_en": "Destratification fan (DRV D / LEO D)"
+  "description_en": "Destratification fan (DRV D / LEO D)",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy destratyfikatora.",
+      "description_en": "Work mode.",
+      "values": {
+        "1": "WM_OFF — destratyfikacja wyłączona",
+        "3": "WM_AUTO — tryb AUTO",
+        "4": "WM_MANUAL — tryb MANUAL"
+      },
+      "values_en": {
+        "1": "WM_OFF — off",
+        "3": "WM_AUTO — automatic mode",
+        "4": "WM_MANUAL — manual mode"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "FanEffRef",
+      "description": "Wydajność wentylatora (3 biegi AC).",
+      "description_en": "Fan efficiency setting. AC Fan - 3 steps.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 6,
+      "name": "DestTempRef",
+      "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1]. Warunek: DestTempRef > T3 − Tm.",
+      "description_en": "Target value for launching destratification [K×0.1]. Condition: DestTempRef > Td − Tm.",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "K×0.1"
+    },
+    {
+      "offset": 7,
+      "name": "WorkModeTempRef",
+      "description": "Temperatura zadana destratyfikacji w trybie MANUAL [°C×0,1].",
+      "description_en": "Target temperature for destratification in MANUAL mode [°C×0.1].",
+      "min": 50,
+      "max": 450,
+      "unit": "°C×0.1"
+    }
+  ]
 }

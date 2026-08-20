@@ -408,5 +408,102 @@
       "description_en": "Fan stand-by delay in seconds; 65535 = infinite"
     }
   ],
-  "description_en": "ELIS air curtain"
+  "description_en": "ELIS air curtain",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy kurtyny powietrznej.",
+      "description_en": "Work mode.",
+      "values": {
+        "0": "WM_TS — lokalny regulator TS",
+        "1": "WM_OFF — wyłączone",
+        "2": "WM_HEAT — ogrzewanie",
+        "3": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_TS — local TS regulator",
+        "1": "WM_OFF — device off",
+        "2": "WM_HEAT — heat mode",
+        "3": "WM_VENT — ventilation mode"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "CurtainFanSpeedRef",
+      "description": "Wymuszenie prędkości wentylatora kurtyny (3 biegi AC).",
+      "description_en": "Forcing fan speed (S1, S2, S3). AC Fan - 3 steps.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 8,
+      "name": "CurtainProgram",
+      "description": "Program pracy kurtyny.",
+      "description_en": "Curtain program setting.",
+      "values": {
+        "0": "CURT_PRG_NS — brak wymuszenia",
+        "1": "CURT_PRG_K1 — SW3=K1 (temp. lub drzwi)",
+        "2": "CURT_PRG_K2 — SW3=K2 (drzwi, potem temp.)"
+      },
+      "values_en": {
+        "0": "CURT_PRG_NS — no forcing",
+        "1": "CURT_PRG_K1 — force SW3 to K1",
+        "2": "CURT_PRG_K2 — force SW3 to K2"
+      }
+    },
+    {
+      "offset": 9,
+      "name": "CurtainFanIdleRef",
+      "description": "Prędkość wentylatora kurtyny w trybie czuwania.",
+      "description_en": "Stand-by fan operation speed.",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "offset": 10,
+      "name": "FanIdleDelay",
+      "description": "Opóźnienie włączenia wentylatora w trybie czuwania [s]. 65535 = bez końca.",
+      "description_en": "Time delay of stand-by fan operation [s]. 65535 = infinite.",
+      "min": 0,
+      "max": 65535,
+      "unit": "s"
+    },
+    {
+      "offset": 11,
+      "name": "ValveIdleDelay",
+      "description": "Opóźnienie zamknięcia zaworu w trybie czuwania [s]. Warunek: ValveIdleDelay < FanIdleDelay.",
+      "description_en": "Time delay of valve in stand-by fan operation [s]. Condition: ValveIdleDelay < FanIdleDelay.",
+      "min": 0,
+      "max": 65535,
+      "unit": "s"
+    },
+    {
+      "offset": 12,
+      "name": "AntifreezeWaterExchanger",
+      "description": "Ochrona przeciwzamrożeniowa wymiennika wody.",
+      "description_en": "Water exchanger antifreeze state.",
+      "values": {
+        "0": "NOT_SET — nie ustawiono",
+        "1": "ON_1 — włączone",
+        "2": "OFF_2 — wyłączone"
+      },
+      "values_en": {
+        "0": "NOT_SET",
+        "1": "ON_1 — enabled",
+        "2": "OFF_2 — disabled"
+      }
+    },
+    {
+      "offset": 13,
+      "name": "AntifreezeWaterExchangerTempRef",
+      "description": "Temperatura docelowa aktywacji ochrony przeciwzamrożeniowej wymiennika [°C×0,1].",
+      "description_en": "Target temperature to enable water exchanger antifreeze [°C×0.1].",
+      "min": 50,
+      "max": 150,
+      "unit": "°C×0.1"
+    }
+  ]
 }

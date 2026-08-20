@@ -366,7 +366,7 @@
   ],
   "holding_registers_zone": [
     {
-      "offset": 0,
+      "offset": 4,
       "name": "WorkMode",
       "description": "Tryb pracy urządzenia sterowany przez BMS.",
       "description_en": "Device operating mode controlled by BMS.",
@@ -390,7 +390,7 @@
       }
     },
     {
-      "offset": 1,
+      "offset": 5,
       "name": "FanEffRef",
       "description": "Wydajność wentylatora AC 3-biegowego: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3).",
       "description_en": "3-speed AC fan efficiency: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3).",
@@ -399,7 +399,7 @@
       "unit": "%"
     },
     {
-      "offset": 2,
+      "offset": 6,
       "name": "DestEnable",
       "description": "Wymuszenie trybu destratyfikacji.",
       "description_en": "Forcing destratification mode.",
@@ -413,7 +413,7 @@
       }
     },
     {
-      "offset": 3,
+      "offset": 7,
       "name": "DestTempRef",
       "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1]. Warunek: DestTempRef > Td − Tm (Td=czujnik T3 pod sufitem, Tm=temperatura pomieszczenia wg TleadSensorSelect).",
       "description_en": "Temperature difference threshold activating destratification [K×0.1]. Condition: DestTempRef > Td − Tm (Td=T3 ceiling sensor, Tm=room temperature per TleadSensorSelect).",
@@ -423,7 +423,7 @@
       "unit": "K×0.1"
     },
     {
-      "offset": 5,
+      "offset": 9,
       "name": "ModeAuto_FanEffRefMin",
       "description": "Minimalna wydajność wentylatora AC po osiągnięciu temperatury zadanej w trybie AUTO: 0=FAN_SPEED0, 1–33=FAN_SPEED1, 34–66=FAN_SPEED2, 67–100=FAN_SPEED3.",
       "description_en": "Minimum AC fan efficiency after reaching target temperature in AUTO mode: 0=FAN_SPEED0, 1–33=FAN_SPEED1, 34–66=FAN_SPEED2, 67–100=FAN_SPEED3.",
@@ -432,7 +432,7 @@
       "unit": "%"
     },
     {
-      "offset": 6,
+      "offset": 10,
       "name": "ModeManual_FanEffRef",
       "description": "Wydajność wentylatora AC po osiągnięciu temperatury zadanej w trybie MANUAL: 0=FAN_SPEED0, 1–33=FAN_SPEED1, 34–66=FAN_SPEED2, 67–100=FAN_SPEED3.",
       "description_en": "AC fan efficiency after reaching target temperature in MANUAL mode: 0=FAN_SPEED0, 1–33=FAN_SPEED1, 34–66=FAN_SPEED2, 67–100=FAN_SPEED3.",

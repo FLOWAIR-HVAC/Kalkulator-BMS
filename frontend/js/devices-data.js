@@ -343,7 +343,126 @@ const DEVICES_DATA = {
         "description_en": "Electric heater power (group control)."
       }
     ],
-    "description_en": "OXEN heat recovery unit"
+    "description_en": "OXEN heat recovery unit",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "FansEffRef_1",
+        "description": "Wydajność wentylatorów grupy I (nawiew) [%]. Uwaga: FansEffRef_1 = FansEffRef_2.",
+        "description_en": "Fan efficiency setting group I (supply fans) [%]. Note: FansEffRef_1 = FansEffRef_2.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 5,
+        "name": "FansEffRef_2",
+        "description": "Wydajność wentylatorów grupy II (wywiew) [%].",
+        "description_en": "Fan efficiency setting group II (exhaust fans) [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 6,
+        "name": "OxenState",
+        "description": "Stan pracy rekuperatora.",
+        "description_en": "Work status.",
+        "values": {
+          "0": "OXEN_ST_OFF — wyłączony",
+          "1": "OXEN_ST_ECO — włączony (ECO)"
+        },
+        "values_en": {
+          "0": "OXEN_ST_OFF — disabled",
+          "1": "OXEN_ST_ECO — enabled"
+        }
+      },
+      {
+        "offset": 7,
+        "name": "OxenMode",
+        "description": "Tryb pracy (bypass).",
+        "description_en": "Work mode (bypass).",
+        "values": {
+          "0": "OXEN_MD_AUTO — regulacja automatyczna",
+          "1": "OXEN_MD_WINTER — tryb zimowy (bypass off)",
+          "2": "OXEN_MD_SUMMER — tryb letni (bypass on)"
+        },
+        "values_en": {
+          "0": "OXEN_MD_AUTO — automatic",
+          "1": "OXEN_MD_WINTER — winter (bypass off)",
+          "2": "OXEN_MD_SUMMER — summer (bypass on)"
+        }
+      },
+      {
+        "offset": 8,
+        "name": "FilterMaxWorkTime",
+        "description": "Czas pracy filtra do aktywacji alarmu [h].",
+        "description_en": "Time after which the filter alarm will activate [h].",
+        "min": 100,
+        "max": 4000,
+        "default": 4000,
+        "unit": "h"
+      },
+      {
+        "offset": 9,
+        "name": "TleadSensorSelectSupply",
+        "description": "Wybór czujnika wiodącego (zasilanie).",
+        "description_en": "Leading sensor select (supply).",
+        "values": {
+          "0": "TLST_ZONE — czujnik strefy",
+          "2": "TLST_T3 — czujnik T3 (tylko odczyt)"
+        },
+        "values_en": {
+          "0": "TLST_ZONE — zone sensor",
+          "2": "TLST_T3 — read only"
+        }
+      },
+      {
+        "offset": 10,
+        "name": "T3LeadSensorOffset",
+        "description": "Korekcja odczytu czujnika T3 [°C×0,1].",
+        "description_en": "Temperature sensor T3 offset [°C×0.1].",
+        "min": -100,
+        "max": 100,
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 11,
+        "name": "ExternalInputTH1FanRef1",
+        "description": "Wydajność wentylatorów grupy I dla sygnału EXT TH1 [%].",
+        "description_en": "Fan efficiency group I (supply fans) for EXT TH1 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 12,
+        "name": "ExternalInputTH2FanRef1",
+        "description": "Wydajność wentylatorów grupy I dla sygnału EXT TH2 [%].",
+        "description_en": "Fan efficiency group I (supply fans) for EXT TH2 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 13,
+        "name": "ExternalInputTH1FanRef2",
+        "description": "Wydajność wentylatorów grupy II dla sygnału EXT TH1 [%].",
+        "description_en": "Fan efficiency group II (exhaust fans) for EXT TH1 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 14,
+        "name": "ExternalInputTH2FanRef2",
+        "description": "Wydajność wentylatorów grupy II dla sygnału EXT TH2 [%].",
+        "description_en": "Fan efficiency group II (exhaust fans) for EXT TH2 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      }
+    ]
   },
   "LEO KM (DRV KM)": {
     "name": "LEO KM (DRV KM)",
@@ -871,7 +990,198 @@ const DEVICES_DATA = {
         "description_en": "Fan speed in thermostat mode. EC: continuous 0–100%. 3-speed AC fan: 0=off, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3"
       }
     ],
-    "description_en": "Mixing chamber ventilation unit"
+    "description_en": "Mixing chamber ventilation unit",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy nagrzewnicy z komorą mieszania.",
+        "description_en": "Work mode.",
+        "values": {
+          "0": "WM_NS — tylko odczyt",
+          "1": "WM_OFF — wyłączone",
+          "2": "WM_HT — grzanie",
+          "3": "WM_COOL — chłodzenie",
+          "4": "WM_VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "WM_NS — read only",
+          "1": "WM_OFF — off",
+          "2": "WM_HT — heat",
+          "3": "WM_COOL — cool",
+          "4": "WM_VENT — ventilation"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "DamperForceMode",
+        "description": "Tryb wymuszenia klapy mieszania.",
+        "description_en": "Damper forcing mode.",
+        "values": {
+          "0": "DAMPER_FMD_NS — tylko odczyt",
+          "1": "DAMPER_FMD_OFF — wyłączone",
+          "2": "DAMPER_FMD_ON — zależnie od temp. T1"
+        },
+        "values_en": {
+          "0": "DAMPER_FMD_NS — read only",
+          "1": "DAMPER_FMD_OFF — off",
+          "2": "DAMPER_FMD_ON — depends on T1"
+        }
+      },
+      {
+        "offset": 6,
+        "name": "DamperForceTempRef",
+        "description": "Temperatura graniczna otwierania klapy w trybie wymuszenia [°C×0,1].",
+        "description_en": "Target temperature to open damper in forcing mode [°C×0.1].",
+        "min": -100,
+        "max": 150,
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 7,
+        "name": "DamperForceLevelRef",
+        "description": "Pozycja klapy w trybie wymuszenia [%].",
+        "description_en": "Damper position in forcing mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 8,
+        "name": "DamperLevelRef",
+        "description": "Pozycja klapy mieszania [%].",
+        "description_en": "Damper position [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 9,
+        "name": "FanEffRef",
+        "description": "Wydajność wentylatora [%].",
+        "description_en": "Fan efficiency setting [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 10,
+        "name": "FanRoofForceEffRef",
+        "description": "Wymuszenie wydajności wentylatora dachowego (dodawane do FanEffRef) [%].",
+        "description_en": "Forcing fan roof efficiency (added to FanEffRef) [%].",
+        "min": -100,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 11,
+        "name": "FanRoofMode",
+        "description": "Tryb pracy wentylatora dachowego.",
+        "description_en": "Fan roof work mode.",
+        "values": {
+          "0": "FR_MD_NS — tylko odczyt",
+          "1": "FR_MD_01 — zależnie od DamperLevelRef i FanEffRef",
+          "2": "FR_MD_02 — zależnie od DamperLevelRef"
+        },
+        "values_en": {
+          "0": "FR_MD_NS — read only",
+          "1": "FR_MD_01 — depends on DamperLevelRef and FanEffRef",
+          "2": "FR_MD_02 — depends on DamperLevelRef"
+        }
+      },
+      {
+        "offset": 12,
+        "name": "ThermostatModeState",
+        "description": "Tryb termostatyczny wentylatora.",
+        "description_en": "Thermostatic mode.",
+        "values": {
+          "0": "Wyłączony",
+          "1": "Włączony"
+        },
+        "values_en": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      {
+        "offset": 13,
+        "name": "ThermostatModeFanEffRef",
+        "description": "Wydajność wentylatora w trybie termostatycznym [%].",
+        "description_en": "Fan efficiency in thermostatic mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 14,
+        "name": "TLeadSensorSelectSupply",
+        "description": "Wybór czujnika wiodącego (zasilanie).",
+        "description_en": "Leading sensor select (supply).",
+        "values": {
+          "0": "TLST_ZONE — czujnik strefy",
+          "2": "TLST_T3 — czujnik T3"
+        },
+        "values_en": {
+          "0": "TLST_ZONE — zone sensor",
+          "2": "TLST_T3 — T3 sensor"
+        }
+      },
+      {
+        "offset": 15,
+        "name": "T3LeadSensorOffset",
+        "description": "Korekcja odczytu czujnika T3 [°C×0,1].",
+        "description_en": "Temperature sensor T3 offset [°C×0.1].",
+        "min": -100,
+        "max": 100,
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 16,
+        "name": "FilterMaxWorkTime",
+        "description": "Czas pracy filtra do aktywacji alarmu [h].",
+        "description_en": "Time after which the filter alarm will activate [h].",
+        "min": 100,
+        "max": 4000,
+        "default": 4000,
+        "unit": "h"
+      },
+      {
+        "offset": 17,
+        "name": "ExternalInputTH1FanRef",
+        "description": "Wydajność wentylatora dla sygnału EXT TH1 [%].",
+        "description_en": "Fan efficiency for EXT TH1 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 18,
+        "name": "ExternalInputTH2FanRef",
+        "description": "Wydajność wentylatora dla sygnału EXT TH2 [%].",
+        "description_en": "Fan efficiency for EXT TH2 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 19,
+        "name": "ExternalInputTH1DamperRef",
+        "description": "Pozycja klapy dla sygnału EXT TH1 [%].",
+        "description_en": "Damper position for EXT TH1 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 20,
+        "name": "ExternalInputTH2DamperRef",
+        "description": "Pozycja klapy dla sygnału EXT TH2 [%].",
+        "description_en": "Damper position for EXT TH2 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      }
+    ]
   },
   "ELIS (DRV ELIS)": {
     "name": "ELIS (DRV ELIS)",
@@ -1283,7 +1593,104 @@ const DEVICES_DATA = {
         "description_en": "Fan stand-by delay in seconds; 65535 = infinite"
       }
     ],
-    "description_en": "ELIS air curtain"
+    "description_en": "ELIS air curtain",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy kurtyny powietrznej.",
+        "description_en": "Work mode.",
+        "values": {
+          "0": "WM_TS — lokalny regulator TS",
+          "1": "WM_OFF — wyłączone",
+          "2": "WM_HEAT — ogrzewanie",
+          "3": "WM_VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "WM_TS — local TS regulator",
+          "1": "WM_OFF — device off",
+          "2": "WM_HEAT — heat mode",
+          "3": "WM_VENT — ventilation mode"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "CurtainFanSpeedRef",
+        "description": "Wymuszenie prędkości wentylatora kurtyny (3 biegi AC).",
+        "description_en": "Forcing fan speed (S1, S2, S3). AC Fan - 3 steps.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 8,
+        "name": "CurtainProgram",
+        "description": "Program pracy kurtyny.",
+        "description_en": "Curtain program setting.",
+        "values": {
+          "0": "CURT_PRG_NS — brak wymuszenia",
+          "1": "CURT_PRG_K1 — SW3=K1 (temp. lub drzwi)",
+          "2": "CURT_PRG_K2 — SW3=K2 (drzwi, potem temp.)"
+        },
+        "values_en": {
+          "0": "CURT_PRG_NS — no forcing",
+          "1": "CURT_PRG_K1 — force SW3 to K1",
+          "2": "CURT_PRG_K2 — force SW3 to K2"
+        }
+      },
+      {
+        "offset": 9,
+        "name": "CurtainFanIdleRef",
+        "description": "Prędkość wentylatora kurtyny w trybie czuwania.",
+        "description_en": "Stand-by fan operation speed.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 10,
+        "name": "FanIdleDelay",
+        "description": "Opóźnienie włączenia wentylatora w trybie czuwania [s]. 65535 = bez końca.",
+        "description_en": "Time delay of stand-by fan operation [s]. 65535 = infinite.",
+        "min": 0,
+        "max": 65535,
+        "unit": "s"
+      },
+      {
+        "offset": 11,
+        "name": "ValveIdleDelay",
+        "description": "Opóźnienie zamknięcia zaworu w trybie czuwania [s]. Warunek: ValveIdleDelay < FanIdleDelay.",
+        "description_en": "Time delay of valve in stand-by fan operation [s]. Condition: ValveIdleDelay < FanIdleDelay.",
+        "min": 0,
+        "max": 65535,
+        "unit": "s"
+      },
+      {
+        "offset": 12,
+        "name": "AntifreezeWaterExchanger",
+        "description": "Ochrona przeciwzamrożeniowa wymiennika wody.",
+        "description_en": "Water exchanger antifreeze state.",
+        "values": {
+          "0": "NOT_SET — nie ustawiono",
+          "1": "ON_1 — włączone",
+          "2": "OFF_2 — wyłączone"
+        },
+        "values_en": {
+          "0": "NOT_SET",
+          "1": "ON_1 — enabled",
+          "2": "OFF_2 — disabled"
+        }
+      },
+      {
+        "offset": 13,
+        "name": "AntifreezeWaterExchangerTempRef",
+        "description": "Temperatura docelowa aktywacji ochrony przeciwzamrożeniowej wymiennika [°C×0,1].",
+        "description_en": "Target temperature to enable water exchanger antifreeze [°C×0.1].",
+        "min": 50,
+        "max": 150,
+        "unit": "°C×0.1"
+      }
+    ]
   },
   "ELIS AX (DRV AX)": {
     "name": "ELIS AX (DRV AX)",
@@ -2093,7 +2500,7 @@ const DEVICES_DATA = {
     ],
     "holding_registers_zone": [
       {
-        "offset": 0,
+        "offset": 4,
         "name": "WorkMode",
         "description": "Tryb pracy urządzenia sterowany przez BMS.",
         "description_en": "Device operating mode controlled by BMS.",
@@ -2117,7 +2524,7 @@ const DEVICES_DATA = {
         }
       },
       {
-        "offset": 1,
+        "offset": 5,
         "name": "FanEffRef",
         "description": "Wydajność wentylatora AC 3-biegowego: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3).",
         "description_en": "3-speed AC fan efficiency: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3).",
@@ -2126,7 +2533,7 @@ const DEVICES_DATA = {
         "unit": "%"
       },
       {
-        "offset": 2,
+        "offset": 6,
         "name": "DestEnable",
         "description": "Wymuszenie trybu destratyfikacji.",
         "description_en": "Forcing destratification mode.",
@@ -2140,7 +2547,7 @@ const DEVICES_DATA = {
         }
       },
       {
-        "offset": 3,
+        "offset": 7,
         "name": "DestTempRef",
         "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1]. Warunek: DestTempRef > Td − Tm (Td=czujnik T3 pod sufitem, Tm=temperatura pomieszczenia wg TleadSensorSelect).",
         "description_en": "Temperature difference threshold activating destratification [K×0.1]. Condition: DestTempRef > Td − Tm (Td=T3 ceiling sensor, Tm=room temperature per TleadSensorSelect).",
@@ -2150,7 +2557,7 @@ const DEVICES_DATA = {
         "unit": "K×0.1"
       },
       {
-        "offset": 5,
+        "offset": 9,
         "name": "ModeAuto_FanEffRefMin",
         "description": "Minimalna wydajność wentylatora AC po osiągnięciu temperatury zadanej w trybie AUTO: 0=FAN_SPEED0, 1–33=FAN_SPEED1, 34–66=FAN_SPEED2, 67–100=FAN_SPEED3.",
         "description_en": "Minimum AC fan efficiency after reaching target temperature in AUTO mode: 0=FAN_SPEED0, 1–33=FAN_SPEED1, 34–66=FAN_SPEED2, 67–100=FAN_SPEED3.",
@@ -2159,7 +2566,7 @@ const DEVICES_DATA = {
         "unit": "%"
       },
       {
-        "offset": 6,
+        "offset": 10,
         "name": "ModeManual_FanEffRef",
         "description": "Wydajność wentylatora AC po osiągnięciu temperatury zadanej w trybie MANUAL: 0=FAN_SPEED0, 1–33=FAN_SPEED1, 34–66=FAN_SPEED2, 67–100=FAN_SPEED3.",
         "description_en": "AC fan efficiency after reaching target temperature in MANUAL mode: 0=FAN_SPEED0, 1–33=FAN_SPEED1, 34–66=FAN_SPEED2, 67–100=FAN_SPEED3.",
@@ -2528,7 +2935,93 @@ const DEVICES_DATA = {
         "description_en": "Fan efficiency in MANUAL mode (%). Fixed speed value applied when the controller operates in manual mode."
       }
     ],
-    "description_en": "Water heater with EC fan (continuous regulation)"
+    "description_en": "Water heater with EC fan (continuous regulation)",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy nagrzewnicy EC.",
+        "description_en": "Work mode.",
+        "values": {
+          "0": "WM_DEF — domyślny po resecie",
+          "1": "WM_OFF — wyłączone",
+          "2": "WM_HT_AUTO — grzanie auto",
+          "3": "WM_HT_MANUAL — grzanie ręczne",
+          "4": "WM_COOL_AUTO — chłodzenie auto",
+          "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+          "6": "WM_VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "WM_DEF — default after reset",
+          "1": "WM_OFF — off",
+          "2": "WM_HT_AUTO — automatic heating",
+          "3": "WM_HT_MANUAL — manual heating",
+          "4": "WM_COOL_AUTO — automatic cooling",
+          "5": "WM_COOL_MANUAL — manual cooling",
+          "6": "WM_VENT — ventilation"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "FanEffRef",
+        "description": "Wydajność wentylatora EC [%].",
+        "description_en": "Fan efficiency setting [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 6,
+        "name": "DestEnable",
+        "description": "Wymuszenie trybu destratyfikacji.",
+        "description_en": "Forcing destratification mode.",
+        "values": {
+          "1": "Disabled — wyłączone",
+          "2": "Enabled — włączone"
+        },
+        "values_en": {
+          "1": "Disabled",
+          "2": "Enabled"
+        }
+      },
+      {
+        "offset": 7,
+        "name": "DestTempRef",
+        "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1].",
+        "description_en": "Target value for launching destratification [K×0.1].",
+        "min": 0,
+        "max": 100,
+        "default": 50,
+        "unit": "K×0.1"
+      },
+      {
+        "offset": 9,
+        "name": "ModeAuto_FanEffRefMin",
+        "description": "Minimalna wydajność wentylatora w trybie AUTO [%].",
+        "description_en": "Minimal fan efficiency in AUTO mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 10,
+        "name": "ModeAuto_FanEffRefMax",
+        "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].",
+        "description_en": "Maximal fan efficiency in AUTO mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 11,
+        "name": "ModeManual_FanEffRef",
+        "description": "Wydajność wentylatora po osiągnięciu temp. zadanej w trybie MANUAL [%].",
+        "description_en": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      }
+    ]
   },
   "LEO D (DRV D)": {
     "name": "LEO D (DRV D)",
@@ -2728,7 +3221,53 @@ const DEVICES_DATA = {
         "description_en": "Target ceiling temperature in manual mode; condition: WorkModeTempRef > lead sensor"
       }
     ],
-    "description_en": "Destratification fan (DRV D / LEO D)"
+    "description_en": "Destratification fan (DRV D / LEO D)",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy destratyfikatora.",
+        "description_en": "Work mode.",
+        "values": {
+          "1": "WM_OFF — destratyfikacja wyłączona",
+          "3": "WM_AUTO — tryb AUTO",
+          "4": "WM_MANUAL — tryb MANUAL"
+        },
+        "values_en": {
+          "1": "WM_OFF — off",
+          "3": "WM_AUTO — automatic mode",
+          "4": "WM_MANUAL — manual mode"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "FanEffRef",
+        "description": "Wydajność wentylatora (3 biegi AC).",
+        "description_en": "Fan efficiency setting. AC Fan - 3 steps.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 6,
+        "name": "DestTempRef",
+        "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1]. Warunek: DestTempRef > T3 − Tm.",
+        "description_en": "Target value for launching destratification [K×0.1]. Condition: DestTempRef > Td − Tm.",
+        "min": 0,
+        "max": 100,
+        "default": 50,
+        "unit": "K×0.1"
+      },
+      {
+        "offset": 7,
+        "name": "WorkModeTempRef",
+        "description": "Temperatura zadana destratyfikacji w trybie MANUAL [°C×0,1].",
+        "description_en": "Target temperature for destratification in MANUAL mode [°C×0.1].",
+        "min": 50,
+        "max": 450,
+        "unit": "°C×0.1"
+      }
+    ]
   },
   "OXEN EL (DRV OXEN EL)": {
     "name": "OXEN EL (DRV OXEN EL)",
@@ -3068,7 +3607,125 @@ const DEVICES_DATA = {
         }
       }
     ],
-    "holding_registers_zone": []
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "FansEffRef_1",
+        "description": "Wydajność wentylatorów grupy I (nawiew) [%]. Uwaga: FansEffRef_1 = FansEffRef_2.",
+        "description_en": "Fan efficiency setting group I (supply fans) [%]. Note: FansEffRef_1 = FansEffRef_2.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 5,
+        "name": "FansEffRef_2",
+        "description": "Wydajność wentylatorów grupy II (wywiew) [%].",
+        "description_en": "Fan efficiency setting group II (exhaust fans) [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 6,
+        "name": "OxenState",
+        "description": "Stan pracy rekuperatora.",
+        "description_en": "Work status.",
+        "values": {
+          "0": "OXEN_ST_OFF — wyłączony",
+          "1": "OXEN_ST_ECO — włączony (ECO)"
+        },
+        "values_en": {
+          "0": "OXEN_ST_OFF — disabled",
+          "1": "OXEN_ST_ECO — enabled"
+        }
+      },
+      {
+        "offset": 7,
+        "name": "OxenMode",
+        "description": "Tryb pracy (bypass).",
+        "description_en": "Work mode (bypass).",
+        "values": {
+          "0": "OXEN_MD_AUTO — regulacja automatyczna",
+          "1": "OXEN_MD_WINTER — tryb zimowy (bypass off)",
+          "2": "OXEN_MD_SUMMER — tryb letni (bypass on)"
+        },
+        "values_en": {
+          "0": "OXEN_MD_AUTO — automatic",
+          "1": "OXEN_MD_WINTER — winter (bypass off)",
+          "2": "OXEN_MD_SUMMER — summer (bypass on)"
+        }
+      },
+      {
+        "offset": 8,
+        "name": "FilterMaxWorkTime",
+        "description": "Czas pracy filtra do aktywacji alarmu [h].",
+        "description_en": "Time after which the filter alarm will activate [h].",
+        "min": 100,
+        "max": 4000,
+        "default": 4000,
+        "unit": "h"
+      },
+      {
+        "offset": 9,
+        "name": "TleadSensorSelectSupply",
+        "description": "Wybór czujnika wiodącego (zasilanie).",
+        "description_en": "Leading sensor select (supply).",
+        "values": {
+          "0": "TLST_ZONE — czujnik strefy",
+          "2": "TLST_T3 — czujnik T3 (tylko odczyt)"
+        },
+        "values_en": {
+          "0": "TLST_ZONE — zone sensor",
+          "2": "TLST_T3 — read only"
+        }
+      },
+      {
+        "offset": 10,
+        "name": "T3LeadSensorOffset",
+        "description": "Korekcja odczytu czujnika T3 [°C×0,1].",
+        "description_en": "Temperature sensor T3 offset [°C×0.1].",
+        "min": -100,
+        "max": 100,
+        "unit": "°C×0.1"
+      },
+      {
+        "offset": 11,
+        "name": "ExternalInputTH1FanRef1",
+        "description": "Wydajność wentylatorów grupy I dla sygnału EXT TH1 [%].",
+        "description_en": "Fan efficiency group I (supply fans) for EXT TH1 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 12,
+        "name": "ExternalInputTH2FanRef1",
+        "description": "Wydajność wentylatorów grupy I dla sygnału EXT TH2 [%].",
+        "description_en": "Fan efficiency group I (supply fans) for EXT TH2 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 13,
+        "name": "ExternalInputTH1FanRef2",
+        "description": "Wydajność wentylatorów grupy II dla sygnału EXT TH1 [%].",
+        "description_en": "Fan efficiency group II (exhaust fans) for EXT TH1 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 14,
+        "name": "ExternalInputTH2FanRef2",
+        "description": "Wydajność wentylatorów grupy II dla sygnału EXT TH2 [%].",
+        "description_en": "Fan efficiency group II (exhaust fans) for EXT TH2 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      }
+    ]
   },
   "LEO EL (DRV EL)": {
     "name": "LEO EL (DRV EL)",
@@ -3443,7 +4100,102 @@ const DEVICES_DATA = {
         "description_en": "SW3.5=K1 (3 stages): 1=Off, 2=1heat, 3=2heat, 4=3heat. SW3.5=K2 (2 stages): 1=Off, 2=1heat, 3=2heat, 4=2heat"
       }
     ],
-    "description_en": "Electric heater"
+    "description_en": "Electric heater",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy nagrzewnicy elektrycznej.",
+        "description_en": "Work mode.",
+        "values": {
+          "0": "WM_TS — lokalny regulator TS",
+          "1": "WM_OFF — wyłączone",
+          "2": "WM_AUTO — tryb automatyczny",
+          "3": "WM_HEAT — grzanie ręczne",
+          "4": "WM_VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "WM_TS — local TS regulator",
+          "1": "WM_OFF — off",
+          "2": "WM_AUTO — automatic mode",
+          "3": "WM_HEAT — manual heating",
+          "4": "WM_VENT — ventilation"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "FanSpeedRef",
+        "description": "Wydajność wentylatora AC 3-biegowego.",
+        "description_en": "Fan efficiency setting. AC Fan - 3 steps.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 6,
+        "name": "DestTempRef",
+        "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1].",
+        "description_en": "Target value for launching destratification [K×0.1].",
+        "min": 0,
+        "max": 100,
+        "default": 50,
+        "unit": "K×0.1"
+      },
+      {
+        "offset": 9,
+        "name": "ElectricHeaterPTCPowerL",
+        "description": "Moc grzałki elektrycznej LEO EL L w trybie grzania ręcznego (SW3.5=K1).",
+        "description_en": "Electric heater power for LEO EL L in manual heating mode (SW3.5=K1).",
+        "values": {
+          "1": "OFF/OFF — wyłączone",
+          "2": "OFF/ON — 1 stopień grzania",
+          "3": "ON/OFF — 2 stopień grzania",
+          "4": "ON/ON — 3 stopień grzania"
+        },
+        "values_en": {
+          "1": "OFF/OFF — off",
+          "2": "OFF/ON — 1 heat setting",
+          "3": "ON/OFF — 2 heat setting",
+          "4": "ON/ON — 3 heat setting"
+        }
+      },
+      {
+        "offset": 10,
+        "name": "ElectricHeaterPTCPowerS",
+        "description": "Moc grzałki elektrycznej LEO EL S w trybie grzania ręcznego (SW3.5=K2).",
+        "description_en": "Electric heater power for LEO EL S in manual heating mode (SW3.5=K2).",
+        "values": {
+          "1": "OFF/OFF — wyłączone",
+          "2": "OFF/ON — 1 stopień grzania",
+          "3": "ON/ON — 2 stopień grzania",
+          "4": "ON/ON — 2 stopień grzania"
+        },
+        "values_en": {
+          "1": "OFF/OFF — off",
+          "2": "OFF/ON — 1 heat setting",
+          "3": "ON/ON — 2 heat setting",
+          "4": "ON/ON — 2 heat setting"
+        }
+      },
+      {
+        "offset": 11,
+        "name": "ModeAuto_FanEffRefMin",
+        "description": "Minimalna wydajność wentylatora po osiągnięciu temp. zadanej w trybie AUTO [%].",
+        "description_en": "Minimal fan efficiency after attaining target temperature in AUTO mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 12,
+        "name": "ModeManual_FanEffRef",
+        "description": "Wydajność wentylatora po osiągnięciu temp. zadanej w trybie MANUAL [%].",
+        "description_en": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      }
+    ]
   },
   "ROBUR NEXT-R (DRV ROBUR)": {
     "name": "ROBUR NEXT-R (DRV ROBUR)",
@@ -3816,7 +4568,74 @@ const DEVICES_DATA = {
         "description_en": "Gas combustion stage setting (active only in WM_HEAT_MANUAL mode)"
       }
     ],
-    "description_en": "ROBUR NEXT gas heater"
+    "description_en": "ROBUR NEXT gas heater",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy nagrzewnicy gazowej ROBUR.",
+        "description_en": "Work mode.",
+        "values": {
+          "0": "NS — tylko odczyt",
+          "1": "OFF — wyłączone",
+          "2": "HEAT_AUTO — grzanie automatyczne",
+          "3": "HEAT_MANUAL — grzanie ręczne",
+          "4": "VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "NS — read only",
+          "1": "OFF — off",
+          "2": "HEAT_AUTO — automatic heating",
+          "3": "HEAT_MANUAL — manual heating",
+          "4": "VENT — ventilation"
+        }
+      },
+      {
+        "offset": 12,
+        "name": "STBTemperatureAlarmOn",
+        "description": "Temperatura aktywacji alarmu STB (T3 ≥ próg → alarm). Domyślnie 90,0°C [K×0,1].",
+        "description_en": "Target temperature to invoke STB alarm state (T3 >= threshold). Default 90.0°C [K×0.1].",
+        "min": 810,
+        "max": 1200,
+        "default": 900,
+        "unit": "K×0.1"
+      },
+      {
+        "offset": 13,
+        "name": "STBTemperatureAlarmOff",
+        "description": "Temperatura kasowania alarmu STB [K×0,1]. Warunek: STB_T_OFF < STB_T_REF.",
+        "description_en": "Target temperature to reset STB alarm state [K×0.1]. Condition: STB_T_OFF < STB_T_REF.",
+        "min": 610,
+        "max": 800,
+        "unit": "K×0.1"
+      },
+      {
+        "offset": 14,
+        "name": "ContModeFanSpeedRef",
+        "description": "Prędkość wentylatora po osiągnięciu temperatury zadanej (0=wyłączony, 100=włączony).",
+        "description_en": "Fan speed after attaining target temperature (0=off, 100=on).",
+        "values": {
+          "0": "Fan off — wentylator wyłączony",
+          "100": "Fan on — wentylator włączony"
+        }
+      },
+      {
+        "offset": 15,
+        "name": "GasBurnerLvlRef",
+        "description": "Moc palnika gazowego w trybie grzania ręcznego.",
+        "description_en": "Gas heater power in manual heating work mode.",
+        "values": {
+          "0": "Read only — tylko odczyt",
+          "1": "Stopień 1 palnika",
+          "2": "Stopień 2 palnika"
+        },
+        "values_en": {
+          "0": "Read only",
+          "1": "Gas burner first step",
+          "2": "Gas burner second step"
+        }
+      }
+    ]
   },
   "ROBUR NEXT-R KM (DRV ROBUR KM)": {
     "name": "ROBUR NEXT-R KM (DRV ROBUR KM)",
@@ -4422,7 +5241,183 @@ const DEVICES_DATA = {
         "description_en": "Damper position for EXT TH2 input. Step: 5."
       }
     ],
-    "description_en": "ROBUR NEXT gas heater with mixing damper"
+    "description_en": "ROBUR NEXT gas heater with mixing damper",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy nagrzewnicy gazowej ROBUR KM.",
+        "description_en": "Work mode.",
+        "values": {
+          "0": "NS — tylko odczyt",
+          "1": "OFF — wyłączone",
+          "2": "HEAT_AUTO — grzanie automatyczne",
+          "3": "HEAT_MANUAL — grzanie ręczne",
+          "4": "VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "NS — read only",
+          "1": "OFF — off",
+          "2": "HEAT_AUTO — automatic heating",
+          "3": "HEAT_MANUAL — manual heating",
+          "4": "VENT — ventilation"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "DamperForceMode",
+        "description": "Tryb wymuszenia klapy mieszania.",
+        "description_en": "Damper forcing mode.",
+        "values": {
+          "0": "DAMPER_FMD_NS — tylko odczyt",
+          "1": "DAMPER_FMD_OFF — wymuszenie wyłączone",
+          "2": "DAMPER_FMD_ON — zależnie od temperatury T1"
+        },
+        "values_en": {
+          "0": "DAMPER_FMD_NS — read only",
+          "1": "DAMPER_FMD_OFF — forcing off",
+          "2": "DAMPER_FMD_ON — depends on T1 temperature"
+        }
+      },
+      {
+        "offset": 6,
+        "name": "DamperForceTempRef",
+        "description": "Temperatura graniczna otwierania klapy w trybie wymuszenia [K×0,1].",
+        "description_en": "Target temperature to open damper in forcing mode [K×0.1].",
+        "min": -100,
+        "max": 150,
+        "unit": "K×0.1"
+      },
+      {
+        "offset": 7,
+        "name": "DamperForceLevelRef",
+        "description": "Pozycja klapy w trybie wymuszenia DAMPER_FMD_ON [%].",
+        "description_en": "Damper position in DAMPER_FMD_ON mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 8,
+        "name": "DamperLevelRef",
+        "description": "Pozycja klapy mieszania [%].",
+        "description_en": "Damper position [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 9,
+        "name": "DamperContLevelRef",
+        "description": "Pozycja klapy w trybie WM_WINTER_CONT [%]. Domyślnie 30%.",
+        "description_en": "Damper position in WM_WINTER_CONT mode [%]. Default 30%.",
+        "min": 0,
+        "max": 100,
+        "default": 30,
+        "unit": "%"
+      },
+      {
+        "offset": 10,
+        "name": "FanRoofForceEffRef",
+        "description": "Wymuszenie zwiększenia prędkości wentylatora dachowego (dodawane do FanEffRef) [%].",
+        "description_en": "Forcing fan roof speed increase (added to FanEffRef) [%].",
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "unit": "%"
+      },
+      {
+        "offset": 11,
+        "name": "FanRoofMode",
+        "description": "Tryb pracy wentylatora dachowego.",
+        "description_en": "Fan roof work mode.",
+        "values": {
+          "0": "FR_MD_NS — tylko odczyt",
+          "1": "FR_MD_01 — zależnie od DamperLevelRef i FanEffRef",
+          "2": "FR_MD_02 — zależnie od DamperLevelRef"
+        },
+        "values_en": {
+          "0": "FR_MD_NS — read only",
+          "1": "FR_MD_01 — depends on DamperLevelRef and FanEffRef",
+          "2": "FR_MD_02 — depends on DamperLevelRef"
+        }
+      },
+      {
+        "offset": 12,
+        "name": "STBTemperatureAlarmOn",
+        "description": "Temperatura aktywacji alarmu STB [K×0,1]. Domyślnie 90,0°C.",
+        "description_en": "Target temperature to invoke STB alarm state [K×0.1]. Default 90.0°C.",
+        "min": 810,
+        "max": 1200,
+        "default": 900,
+        "unit": "K×0.1"
+      },
+      {
+        "offset": 13,
+        "name": "STBTemperatureAlarmOff",
+        "description": "Temperatura kasowania alarmu STB [K×0,1].",
+        "description_en": "Target temperature to reset STB alarm state [K×0.1].",
+        "min": 610,
+        "max": 800,
+        "unit": "K×0.1"
+      },
+      {
+        "offset": 14,
+        "name": "ContModeFanSpeedRef",
+        "description": "Prędkość wentylatora po osiągnięciu temperatury zadanej (0=wyłączony, 100=włączony).",
+        "description_en": "Fan speed after attaining target temperature (0=off, 100=on).",
+        "values": {
+          "0": "Fan off — wentylator wyłączony",
+          "100": "Fan on — wentylator włączony"
+        }
+      },
+      {
+        "offset": 15,
+        "name": "GasBurnerLvlRef",
+        "description": "Moc palnika gazowego w trybie grzania ręcznego.",
+        "description_en": "Gas heater power in manual heating work mode.",
+        "values": {
+          "0": "Read only — tylko odczyt",
+          "1": "Stopień 1 palnika",
+          "2": "Stopień 2 palnika"
+        },
+        "values_en": {
+          "0": "Read only",
+          "1": "Gas burner first step",
+          "2": "Gas burner second step"
+        }
+      },
+      {
+        "offset": 16,
+        "name": "ExternalInputTH1DamperLevelRef",
+        "description": "Pozycja klapy dla sygnału zewnętrznego EXT TH1 [%].",
+        "description_en": "Damper position for EXT TH1 [%].",
+        "min": 0,
+        "max": 100,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 17,
+        "name": "FilterMaxWorkTime",
+        "description": "Czas pracy filtra do aktywacji alarmu filtra [h].",
+        "description_en": "Time after which the filter alarm will activate [h].",
+        "min": 100,
+        "max": 4000,
+        "default": 4000,
+        "unit": "h"
+      },
+      {
+        "offset": 18,
+        "name": "ExternalInputTH2DamperLevelRef",
+        "description": "Pozycja klapy dla sygnału zewnętrznego EXT TH2 [%].",
+        "description_en": "Damper position for EXT TH2 [%].",
+        "min": 0,
+        "max": 100,
+        "default": 100,
+        "unit": "%"
+      }
+    ]
   },
   "LEO COOL (DRV COOL)": {
     "name": "LEO COOL (DRV COOL)",
@@ -4698,7 +5693,60 @@ const DEVICES_DATA = {
         "description_en": "Fan capacity after reaching target temperature in MANUAL mode. 3-speed AC fan: 0=off, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3"
       }
     ],
-    "description_en": "Water heating/cooling unit"
+    "description_en": "Water heating/cooling unit",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy chłodnicy.",
+        "description_en": "Work mode.",
+        "values": {
+          "0": "WM_DEF — domyślny po resecie",
+          "1": "WM_OFF — wyłączone",
+          "2": "WM_HT_AUTO — grzanie auto",
+          "3": "WM_HT_MANUAL — grzanie ręczne",
+          "4": "WM_COOL_AUTO — chłodzenie auto",
+          "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+          "6": "WM_VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "WM_DEF — default after reset",
+          "1": "WM_OFF — off",
+          "2": "WM_HT_AUTO — automatic heating",
+          "3": "WM_HT_MANUAL — manual heating",
+          "4": "WM_COOL_AUTO — automatic cooling",
+          "5": "WM_COOL_MANUAL — manual cooling",
+          "6": "WM_VENT — ventilation"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "FanEffRef",
+        "description": "Wydajność wentylatora AC 3-biegowego.",
+        "description_en": "Fan efficiency setting. AC Fan - 3 steps.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 9,
+        "name": "ModeAuto_FanEffRefMin",
+        "description": "Minimalna wydajność wentylatora w trybie AUTO [%].",
+        "description_en": "Minimal fan efficiency after attaining target temperature in AUTO mode. AC Fan - 3 steps.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 10,
+        "name": "ModeManual_FanEffRef",
+        "description": "Wydajność wentylatora w trybie MANUAL [%].",
+        "description_en": "Fan efficiency after attaining target temperature in MANUAL mode. AC Fan - 3 steps.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      }
+    ]
   },
   "CUBE (DRV CUBE)": {
     "name": "CUBE (DRV CUBE)",
@@ -5201,7 +6249,128 @@ const DEVICES_DATA = {
         "description_en": "Swirl diffuser opening level in cooling mode"
       }
     ],
-    "description_en": "CUBE ventilation unit with swirl diffuser and CO2 sensor"
+    "description_en": "CUBE ventilation unit with swirl diffuser and CO2 sensor",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy centrali dachowej.",
+        "description_en": "Work mode.",
+        "values": {
+          "1": "WM_OFF — wyłączone",
+          "2": "WM_ON — włączone",
+          "3": "WM_THERM — tryb THERM"
+        },
+        "values_en": {
+          "1": "WM_OFF — off",
+          "2": "WM_ON — on",
+          "3": "WM_THERM — therm mode"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "fan_eff",
+        "description": "Wydajność wentylatora [%].",
+        "description_en": "Fan efficiency setting [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 6,
+        "name": "fan_eff_CO2_I",
+        "description": "Wydajność wentylatora dla czujnika CO2 — próg 1 [%].",
+        "description_en": "Fan efficiency for CO2 sensor stage 1 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 7,
+        "name": "fan_eff_CO2_II",
+        "description": "Wydajność wentylatora dla czujnika CO2 — próg 2 [%].",
+        "description_en": "Fan efficiency for CO2 sensor stage 2 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 8,
+        "name": "recirculation_mode",
+        "description": "Tryb recyrkulacji.",
+        "description_en": "Recirculation mode.",
+        "values": {
+          "0": "RM_AUTO — tryb automatyczny",
+          "1": "RM_MANUAL — tryb ręczny"
+        },
+        "values_en": {
+          "0": "RM_AUTO — auto mode",
+          "1": "RM_MANUAL — manual mode"
+        }
+      },
+      {
+        "offset": 9,
+        "name": "recirculation_value",
+        "description": "Stopień recyrkulacji [%].",
+        "description_en": "Recirculation value [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 10,
+        "name": "recirculation_value_CO2_I",
+        "description": "Stopień recyrkulacji dla CO2 próg 1 [%].",
+        "description_en": "Recirculation value for CO2 stage 1 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 11,
+        "name": "recirculation_value_CO2_II",
+        "description": "Stopień recyrkulacji dla CO2 próg 2 [%].",
+        "description_en": "Recirculation value for CO2 stage 2 [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 12,
+        "name": "work_mode_NW",
+        "description": "Tryb pracy NW (dysze wirowe).",
+        "description_en": "Work mode NW (swirl diffuser).",
+        "min": 0,
+        "max": 65535
+      },
+      {
+        "offset": 13,
+        "name": "swirl_diffuser_level",
+        "description": "Pozycja dyszy wirowej [%].",
+        "description_en": "Swirl diffuser level [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 14,
+        "name": "Clg_swirl_diffuser_level",
+        "description": "Pozycja dyszy wirowej w trybie chłodzenia [%].",
+        "description_en": "Swirl diffuser level in cooling mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 15,
+        "name": "Htg_swirl_diffuser_level",
+        "description": "Pozycja dyszy wirowej w trybie grzania [%].",
+        "description_en": "Swirl diffuser level in heating mode [%].",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      }
+    ]
   },
   "LUNA (DRV LUNA)": {
     "name": "LUNA (DRV LUNA)",
@@ -6111,6 +7280,103 @@ const DEVICES_DATA = {
         "description_en": "Valve stand-by delay in seconds; 65535 = infinite. Constraint: ValveIdleDelay < FanIdleDelay"
       }
     ],
-    "description_en": "SLIM air curtain"
+    "description_en": "SLIM air curtain",
+    "holding_registers_zone": [
+      {
+        "offset": 4,
+        "name": "WorkMode",
+        "description": "Tryb pracy kurtyny powietrznej.",
+        "description_en": "Work mode.",
+        "values": {
+          "0": "WM_TS — lokalny regulator TS",
+          "1": "WM_OFF — wyłączone",
+          "2": "WM_HEAT — ogrzewanie",
+          "3": "WM_VENT — wentylacja"
+        },
+        "values_en": {
+          "0": "WM_TS — local TS regulator",
+          "1": "WM_OFF — device off",
+          "2": "WM_HEAT — heat mode",
+          "3": "WM_VENT — ventilation mode"
+        }
+      },
+      {
+        "offset": 5,
+        "name": "CurtainFanSpeedRef",
+        "description": "Wymuszenie prędkości wentylatora kurtyny (3 biegi AC).",
+        "description_en": "Forcing fan speed (S1, S2, S3). AC Fan - 3 steps.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 8,
+        "name": "CurtainProgram",
+        "description": "Program pracy kurtyny.",
+        "description_en": "Curtain program setting.",
+        "values": {
+          "0": "CURT_PRG_NS — brak wymuszenia",
+          "1": "CURT_PRG_K1 — SW3=K1 (temp. lub drzwi)",
+          "2": "CURT_PRG_K2 — SW3=K2 (drzwi, potem temp.)"
+        },
+        "values_en": {
+          "0": "CURT_PRG_NS — no forcing",
+          "1": "CURT_PRG_K1 — force SW3 to K1",
+          "2": "CURT_PRG_K2 — force SW3 to K2"
+        }
+      },
+      {
+        "offset": 9,
+        "name": "CurtainFanIdleRef",
+        "description": "Prędkość wentylatora kurtyny w trybie czuwania.",
+        "description_en": "Stand-by fan operation speed.",
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      {
+        "offset": 10,
+        "name": "FanIdleDelay",
+        "description": "Opóźnienie włączenia wentylatora w trybie czuwania [s]. 65535 = bez końca.",
+        "description_en": "Time delay of stand-by fan operation [s]. 65535 = infinite.",
+        "min": 0,
+        "max": 65535,
+        "unit": "s"
+      },
+      {
+        "offset": 11,
+        "name": "ValveIdleDelay",
+        "description": "Opóźnienie zamknięcia zaworu w trybie czuwania [s]. Warunek: ValveIdleDelay < FanIdleDelay.",
+        "description_en": "Time delay of valve in stand-by fan operation [s]. Condition: ValveIdleDelay < FanIdleDelay.",
+        "min": 0,
+        "max": 65535,
+        "unit": "s"
+      },
+      {
+        "offset": 12,
+        "name": "AntifreezeWaterExchanger",
+        "description": "Ochrona przeciwzamrożeniowa wymiennika wody.",
+        "description_en": "Water exchanger antifreeze state.",
+        "values": {
+          "0": "NOT_SET — nie ustawiono",
+          "1": "ON_1 — włączone",
+          "2": "OFF_2 — wyłączone"
+        },
+        "values_en": {
+          "0": "NOT_SET",
+          "1": "ON_1 — enabled",
+          "2": "OFF_2 — disabled"
+        }
+      },
+      {
+        "offset": 13,
+        "name": "AntifreezeWaterExchangerTempRef",
+        "description": "Temperatura docelowa aktywacji ochrony przeciwzamrożeniowej wymiennika [°C×0,1].",
+        "description_en": "Target temperature to enable water exchanger antifreeze [°C×0.1].",
+        "min": 50,
+        "max": 150,
+        "unit": "°C×0.1"
+      }
+    ]
   }
 };
