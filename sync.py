@@ -7,6 +7,8 @@ import shutil, os
 
 BRANDS = ['flowair', 'luvaq']
 SHARED = ['app.js', 'calculator.js']
+# brand.js i devices-data.js są brand-specific — NIE kopiuj ich z shared/
+# Synchronizowane są tylko: app.js, calculator.js
 
 for brand in BRANDS:
     brand_js = f'brands/{brand}/js'

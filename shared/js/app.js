@@ -7,6 +7,83 @@ let deviceRowCount = 0;
 let mboxRowCount = 0;
 
 // ============================================================
+// BRAND_CONFIG — filtrowanie sterowników i urządzeń per marka
+// ============================================================
+
+// Zwraca aktywną konfigurację marki.
+// Jeśli brand.js nie został załadowany, zwraca domyślną konfigurację Flowair.
+function getBrand() {
+  return window.BRAND_CONFIG || {
+    brandName: 'Flowair BMS',
+    controllers: null,
+    controllerLabels: null,
+    devices: null,
+    deviceAliases: {},
+    languages: ['pl', 'en'],
+    defaultLang: 'pl',
+  };
+}
+
+// Zwraca wyświetlaną nazwę urządzenia (alias lub oryginalną).
+function deviceDisplayName(originalName) {
+  const aliases = getBrand().deviceAliases || {};
+  return aliases[originalName] || originalName;
+}
+
+// Sprawdza czy urządzenie jest dostępne dla aktywnej marki.
+function isBrandDevice(originalName) {
+  const whitelist = getBrand().devices;
+  if (!whitelist) return true; // brak filtrowania
+  return whitelist.includes(originalName);
+}
+
+// Stosuje niestandardowe etykiety sterowników z BRAND_CONFIG.
+// Etykieta może być stringiem albo obiektem tłumaczeń { pl, en, de }.
+function applyBrandControllerLabels() {
+  const select = document.getElementById('controllerType');
+  if (!select) return;
+  const labels = getBrand().controllerLabels || {};
+  Array.from(select.options).forEach(opt => {
+    const lbl = labels[opt.value];
+    if (!lbl) return;
+    opt.textContent = typeof lbl === 'string' ? lbl : (lbl[currentLang] || lbl.en || Object.values(lbl)[0]);
+    opt.removeAttribute('data-i18n'); // etykieta marki nadpisuje domyślne tłumaczenie — nie pozwól applyStaticTranslations() jej zastąpić
+  });
+}
+
+// Stosuje konfigurację marki: filtruje sterowniki i języki, ustawia język domyślny.
+// Wywoływane raz przy starcie, przed resztą inicjalizacji (loadDevices, listenery).
+function initBrand() {
+  const brand = getBrand();
+
+  // --- Domyślny język (localStorage klucz zgodny z translations.js: 'bms_lang') ---
+  // Ustalany PRZED etykietami sterowników, bo etykiety obiektowe {pl,en,de} zależą od currentLang.
+  const allowedLangs = brand.languages || ['pl', 'en'];
+  const savedLang = localStorage.getItem('bms_lang');
+  if (savedLang && allowedLangs.includes(savedLang)) {
+    currentLang = savedLang;
+  } else {
+    currentLang = allowedLangs.includes(brand.defaultLang) ? brand.defaultLang : allowedLangs[0];
+    localStorage.setItem('bms_lang', currentLang);
+  }
+
+  // --- Filtrowanie przycisków języka w UI ---
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    if (!allowedLangs.includes(btn.dataset.lang)) btn.remove();
+  });
+
+  // --- Filtrowanie sterowników ---
+  const select = document.getElementById('controllerType');
+  if (select) {
+    const allowedControllers = brand.controllers; // null = wszystkie
+    Array.from(select.options).forEach(opt => {
+      if (allowedControllers && !allowedControllers.includes(opt.value)) opt.remove();
+    });
+  }
+  applyBrandControllerLabels();
+}
+
+// ============================================================
 // Tłumaczenia — aktualizacja statycznych elementów DOM
 // ============================================================
 function applyStaticTranslations() {
@@ -502,10 +579,10 @@ function updateFormForControllerType() {
     if (drvSel) {
       const current = drvSel.value;
       const names = Object.keys(devices)
-        .filter(name => !devices[name].tbox_zone_only && !name.includes('CUBE'))
+        .filter(name => !devices[name].tbox_zone_only && !name.includes('CUBE') && isBrandDevice(name))
         .sort();
       drvSel.innerHTML = names.map(n =>
-        `<option value="${n}"${n === current ? ' selected' : ''}>${n}</option>`
+        `<option value="${n}"${n === current ? ' selected' : ''}>${deviceDisplayName(n)}</option>`
       ).join('');
       if (!names.includes(current) && names.length > 0) drvSel.value = names[0];
     }
@@ -514,13 +591,13 @@ function updateFormForControllerType() {
   // Przebuduj opcje w selektach urządzeń T-box (tylko gdy nie M-box, nie HMI, nie DRV, nie Cube)
   if (!isMbox && !isHmiWifi && !isDrv && !isCubeDirect) {
     const names = Object.keys(devices)
-      .filter(name => isTboxZone || !devices[name].tbox_zone_only)
+      .filter(name => (isTboxZone || !devices[name].tbox_zone_only) && isBrandDevice(name))
       .sort();
 
     document.querySelectorAll('#devices-container .device-row select[id^="device-"]').forEach(sel => {
       const current = sel.value;
       sel.innerHTML = names.map(n =>
-        `<option value="${n}"${n === current ? ' selected' : ''}>${n}</option>`
+        `<option value="${n}"${n === current ? ' selected' : ''}>${deviceDisplayName(n)}</option>`
       ).join('');
       if (!names.includes(current) && names.length > 0) sel.value = names[0];
     });
@@ -537,7 +614,7 @@ function addDeviceRow() {
   const id = ++deviceRowCount;
   const isTboxZone = document.getElementById('controllerType').value === 'tbox_zone';
   const names = Object.keys(devices)
-    .filter(name => isTboxZone || !devices[name].tbox_zone_only)
+    .filter(name => (isTboxZone || !devices[name].tbox_zone_only) && isBrandDevice(name))
     .sort();
 
   const row = document.createElement('div');
@@ -549,7 +626,7 @@ function addDeviceRow() {
   names.forEach(name => {
     const opt = document.createElement('option');
     opt.value = name;
-    opt.textContent = name;
+    opt.textContent = deviceDisplayName(name);
     select.appendChild(opt);
   });
 
@@ -1926,6 +2003,11 @@ function calculateMbox() {
 }
 
 // ============================================================
+// Inicjalizacja marki — przed resztą inicjalizacji (filtrowanie sterowników/języków)
+// ============================================================
+initBrand();
+
+// ============================================================
 // Zdarzenia
 // ============================================================
 document.getElementById('controllerType').addEventListener('change', updateFormForControllerType);
@@ -1951,6 +2033,7 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.add('active');
     setLang(btn.dataset.lang);
     applyStaticTranslations();
+    applyBrandControllerLabels(); // odśwież etykiety sterowników marki dla nowego języka
     // Karta samouczka — przerenderuj z nowym językiem
     const tutCard = document.getElementById('tutorial-card');
     if (tutCard && tutCard.style.display !== 'none') {

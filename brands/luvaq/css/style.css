@@ -1,0 +1,764 @@
+/* ============================================================
+   Kalkulator BMS — Style (Flowair Brand)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  background: #f2f2f2;
+  color: #000;
+}
+
+/* ---- Header ---- */
+header {
+  background: #fff;
+  border-bottom: 3px solid #afd2db;
+  padding: 10px 24px 8px 24px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 58px;
+}
+
+.header-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.flowair-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+.header-title {
+  border-left: 1px solid #e0e0e0;
+  padding-left: 14px;
+  margin-left: 4px;
+}
+
+header h1 { font-size: 14px; font-weight: 600; color: #000; }
+header p  { font-size: 10px; color: #878787; margin-top: 1px; font-weight: 300; }
+
+/* ---- Przełącznik języka — dwa przyciski, prawy dolny róg ---- */
+.lang-switcher {
+  position: absolute;
+  bottom: 8px;
+  right: 24px;
+  display: flex;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  border-right: 1px solid #aaa;
+  padding: 4px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.lang-btn:last-child { border-right: none; }
+
+.lang-btn.active {
+  background: #afd2db;
+  color: #000;
+}
+
+/* ---- Main layout ---- */
+main {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+/* ---- Form section ---- */
+.form-section {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 32px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-group label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #878787;
+  letter-spacing: 0.5px;
+}
+
+select, input[type="number"] {
+  padding: 6px 10px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font-size: 13px;
+  background: #fff;
+  color: #000;
+  min-width: 160px;
+  font-family: inherit;
+  outline: none;
+}
+
+select:focus, input[type="number"]:focus {
+  border-color: #000;
+  outline: none;
+  box-shadow: none;
+}
+
+.radio-group {
+  display: flex;
+  gap: 16px;
+  padding: 7px 0;
+}
+.radio-group label {
+  font-size: 13px;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Dymek pomocy dla przycisków Single / Group */
+.radio-group label.mode-tip {
+  position: relative;
+}
+.radio-group label.mode-tip::before {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a4a6b;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 8px 12px;
+  border-radius: 10px;
+  width: 210px;
+  text-align: center;
+  pointer-events: none;
+  white-space: normal;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  z-index: 20;
+}
+.radio-group label.mode-tip::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #1a4a6b;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  z-index: 20;
+}
+.radio-group label.mode-tip:hover::before,
+.radio-group label.mode-tip:hover::after {
+  opacity: 1;
+}
+
+/* ---- Devices table in form ---- */
+.devices-header {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #878787;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  border-left: 3px solid #afd2db;
+  padding-left: 8px;
+}
+
+.device-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.device-row select {
+  min-width: 160px;
+  width: auto;
+}
+
+.device-row input[type="number"] { width: 70px; min-width: unset; }
+
+.device-row label {
+  font-size: 12px;
+  color: #878787;
+  white-space: nowrap;
+}
+
+.btn-remove {
+  background: #fff5f5;
+  border: 1px solid #e8b0b0;
+  border-radius: 4px;
+  color: #c00000;
+  cursor: pointer;
+  padding: 4px 10px;
+  font-size: 16px;
+  line-height: 1;
+  font-family: inherit;
+}
+.btn-remove:hover { background: #ffe0e0; }
+
+/* ---- Form actions ---- */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: 1px solid #aaa;
+  cursor: pointer;
+  font-size: 13px;
+  background: #f2f2f2;
+  color: #444;
+  white-space: nowrap;
+  font-family: inherit;
+}
+button:hover { background: #e8e8e8; }
+
+.btn-primary {
+  background: #afd2db;
+  color: #000;
+  border-color: #8dbdc8;
+  font-weight: 600;
+}
+.btn-primary:hover { background: #9dc4ce; }
+
+.btn-secondary {
+  background: #f2f2f2;
+  border-color: #aaa;
+  color: #444;
+}
+
+/* ---- Form error ---- */
+.form-error {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #fff3f3;
+  border: 1px solid #f5c0c0;
+  border-radius: 4px;
+  color: #c00;
+  font-size: 13px;
+}
+
+/* ---- Results section ---- */
+.results-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.results-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  text-align: center;
+}
+.results-actions-right {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---- Device result block ---- */
+.result-block {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-left: 4px solid #afd2db;
+  border-radius: 0;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.result-block-header {
+  background: #f2f2f2;
+  color: #000;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+.result-block-header h3 { font-size: 13px; font-weight: 600; color: #000; }
+.result-block-header .badge {
+  font-size: 10px;
+  background: #e4eef1;
+  color: #3a7a8a;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* ---- Sub-section (IR / HR) ---- */
+.reg-section { padding: 12px 16px 0; }
+
+.reg-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #878787;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reg-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 12px;
+  background: #afd2db;
+  flex-shrink: 0;
+}
+
+/* ---- Register table ---- */
+.reg-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 12px;
+  table-layout: fixed;
+}
+
+.reg-table th:nth-child(1),
+.reg-table td:nth-child(1) { width: 38px; }
+
+.reg-table th:nth-child(2),
+.reg-table td:nth-child(2) { width: 120px; }
+
+.reg-table th:nth-child(3),
+.reg-table td:nth-child(3) { width: 100px; }
+
+.reg-table th {
+  background: #f2f2f2;
+  padding: 6px 10px;
+  text-align: left;
+  font-weight: 600;
+  color: #878787;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.reg-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: top;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reg-table tr:last-child td { border-bottom: none; }
+.reg-table tr:hover td { background: #fafafa; }
+
+.addr-hex { font-family: 'Consolas', monospace; color: #878787; font-weight: 600; }
+.addr-dec { font-family: 'Consolas', monospace; color: #878787; }
+.reg-name { font-weight: 600; color: #000; }
+
+/* ---- Values display ---- */
+.values-list { display: flex; flex-direction: column; gap: 1px; }
+.val-item { color: #445; }
+.val-item b { color: #000; margin-right: 3px; }
+.range-info { color: #556; }
+.val-desc { color: #888; font-style: italic; font-size: 11px; margin-top: 2px; }
+
+/* ---- Mode badges ---- */
+.mode-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+.mode-single { background: #e4eef1; color: #3a7a8a; }
+.mode-group  { background: #ede8e2; color: #7a6a55; }
+
+/* ---- Empty state ---- */
+.empty-note {
+  padding: 12px 16px;
+  color: #999;
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* ---- Loading ---- */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #878787;
+}
+
+/* ---- Sekcja rejestrów sterownika ---- */
+.controller-section {
+  margin-bottom: 16px;
+}
+
+.btn-controller-toggle {
+  background: #f2f2f2;
+  border: 1px solid #aaa;
+  color: #000;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  font-family: inherit;
+}
+.btn-controller-toggle:hover { background: #e4eef1; }
+
+.controller-block-header {
+  background: #f2f2f2;
+}
+
+/* ---- Sekcja rejestrów strefy ---- */
+.zone-block {
+  border-left: 4px solid #a3c1a3;
+}
+
+.zone-block-header {
+  background: #dceadc;
+}
+
+.zone-block .result-block-header .badge {
+  background: #c2d9c2;
+  color: #2a5a2a;
+}
+
+.zone-block .reg-section-title::before {
+  background: #a3c1a3;
+}
+
+/* ---- Blok Holding Registers Group (T-box Group mode) ---- */
+.group-hr-block {
+  border-left: 4px solid #d1c8ba;
+}
+
+.group-hr-header {
+  background: #ede8e2;
+}
+
+.group-hr-block .result-block-header .badge {
+  background: #d1c8ba;
+  color: #5a4a35;
+}
+
+.group-hr-block .reg-section-title::before {
+  background: #d1c8ba;
+}
+
+/* ---- Pole Strefa w wierszu urządzenia ---- */
+.zone-field input[type="number"] {
+  width: 70px;
+  min-width: unset;
+}
+
+/* ---- Rozwijane wiersze rejestrów ---- */
+.reg-row-expandable {
+  cursor: pointer;
+  user-select: none;
+}
+.reg-row-expandable:hover td {
+  background: #f0f8fa;
+}
+.reg-row-open td {
+  background: #e4eef1;
+}
+
+/* Dymek "Kliknij aby rozwinąć" */
+.reg-table td:last-child {
+  overflow: visible;
+}
+.reg-row-expandable .reg-name {
+  position: relative;
+}
+.reg-row-expandable:not(.reg-row-open) .reg-name::after {
+  content: 'Kliknij aby rozwinąć';
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: normal;
+  padding: 3px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 50;
+}
+.reg-row-expandable:not(.reg-row-open):hover .reg-name::after {
+  opacity: 1;
+}
+
+.expand-icon {
+  display: inline-block;
+  font-size: 9px;
+  color: #878787;
+  margin-right: 6px;
+  line-height: 1;
+}
+.expand-spacer {
+  display: inline-block;
+  width: 15px;
+}
+
+.reg-detail-row {
+  display: none;
+}
+.reg-detail-row.reg-detail-open {
+  display: table-row;
+}
+.reg-detail-cell {
+  padding: 8px 16px 12px 36px;
+  background: #f0f8fa;
+  border-bottom: 1px solid #d0e4e8;
+  border-left: 3px solid #afd2db;
+}
+
+/* ---- Przycisk eksportu Excel ---- */
+#btn-export-xlsx {
+  background: #eaf5eb;
+  border-color: #8fca9a;
+  color: #1e6b37;
+  font-weight: 600;
+}
+#btn-export-xlsx:hover { background: #d4ecd6; }
+
+/* ============================================================
+   PRINT / PDF
+   ============================================================ */
+@media print {
+
+  header .lang-switcher,
+  #form-section,
+  #btn-reset,
+  #btn-print,
+  #btn-export-xlsx,
+  .btn-toggle-ctrl,
+  .btn-toggle-sys {
+    display: none !important;
+  }
+
+  #results {
+    display: block !important;
+  }
+
+  .reg-detail-row {
+    display: table-row !important;
+  }
+
+  .reg-expand-icon {
+    display: none !important;
+  }
+
+  @page {
+    margin: 1.5cm 1.5cm 2cm 1.5cm;
+  }
+
+  .result-block {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .result-block,
+  table {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  table {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   Tutorial card — karta samouczka pod dropdownem sterownika
+   ============================================================ */
+
+.tutorial-card {
+  margin-top: 14px;
+  margin-bottom: 20px;
+  border: 1px solid #afd2db;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tutorial-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #f7fbfc;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid #e0eef2;
+}
+
+.tutorial-header:hover { background: #eef6f8; }
+
+.tutorial-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tut-icon {
+  width: 16px;
+  height: 16px;
+  stroke: #3a7a8a;
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.tut-label-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a7a8a;
+}
+
+.tut-ctrl-badge {
+  background: #e8f4f7;
+  border: 1px solid #afd2db;
+  color: #2a6a7a;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.tutorial-toggle {
+  font-size: 12px;
+  color: #3a7a8a;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.tut-chevron { display: inline-block; transition: transform 0.2s; }
+.tut-chevron.open { transform: rotate(180deg); }
+
+.tutorial-body { padding: 16px 20px; }
+
+.tut-body-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.tut-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.tut-diagram-wrap { width: 200px; }
+
+.tut-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #878787;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-left: 3px solid #afd2db;
+  padding-left: 7px;
+}
+
+.tut-params-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 16px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.tut-param-label { color: #878787; font-weight: 600; white-space: nowrap; }
+.tut-param-val   { color: #000; }
+
+.tut-modes-list { display: flex; flex-direction: column; gap: 6px; }
+
+.tut-mode-item {
+  font-size: 12px;
+  line-height: 1.55;
+  padding-left: 12px;
+  position: relative;
+}
+
+.tut-mode-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #afd2db;
+}
+
+.tut-mode-name { font-weight: 600; }
