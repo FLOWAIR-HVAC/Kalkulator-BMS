@@ -1,116 +1,111 @@
 /**
- * translations.js — Słownik tłumaczeń interfejsu (PL / EN)
+ * translations.js — LUVAQ GLT (DE / EN)
  *
- * Użycie:  t('klucz')            → tekst w aktualnym języku
+ * Użycie:  t('klucz')             → tekst w aktywnym języku
  *          t('klucz', val1, val2) → tekst z podstawionymi {0}, {1}
- *
- * Zmiana języka: setLang('en') lub setLang('pl')
- * Język jest zapamiętywany w localStorage pod kluczem 'bms_lang'.
  */
 
 const TRANSLATIONS = {
 
-  // ===========================================================
-  // POLSKI
-  // ===========================================================
-  pl: {
+  // =========================================================
+  // DEUTSCH
+  // =========================================================
+  de: {
+    /* Seite */
+    'page.title':    'LUVAQ GLT — Modbus-Registerrechner',
+    'page.h1':       'LUVAQ GLT Registerrechner',
+    'page.subtitle': 'Berechnung von Modbus-Registeradressen für Geräte an LUVAQ-GLT-Steuerungen',
 
-    /* Strona */
-    'page.title':    'Kalkulator BMS — Rejestry Modbus',
-    'page.h1':       'Kalkulator BMS',
-    'page.subtitle': 'Obliczanie adresów rejestrów Modbus dla urządzeń podłączonych do sterowników SYSTEMU FLOWAIR',
+    /* Formular */
+    'form.controller':      'Steuerung',
+    'form.mode':            'Betriebsmodus',
+    'form.devices':         'Geräte',
+    'form.address':         'Adresse:',
+    'form.zone':            'Zone:',
+    'form.remove_title':    'Gerät entfernen',
+    'form.mode.single_tip': 'In diesem Modus wird jedes Gerät einzeln gesteuert. Der Bildschirm der Steuerung ist gesperrt.',
+    'form.mode.group_tip':  'In diesem Modus werden Gruppen gleicher Geräte gesteuert. Der Bildschirm der Steuerung ist entsperrt.',
 
-    /* Formularz */
-    'form.controller':      'Sterownik',
-    'form.mode':            'Tryb pracy',
-    'form.devices':         'Urządzenia',
-    'form.address':         'Adres:',
-    'form.zone':            'Strefa:',
-    'form.remove_title':    'Usuń urządzenie',
-    'form.mode.single_tip': 'W tym trybie sterujemy każdym urządzeniem indywidualnie, ekran sterownika T-box jest zablokowany',
-    'form.mode.group_tip':  'W tym trybie sterujemy grupami tych samych urządzeń, ekran sterownika T-box jest odblokowany',
+    /* Schaltflächen */
+    'btn.add_device':  '+ Gerät hinzufügen',
+    'btn.calculate':   'Berechnen',
+    'btn.back':        '← Zurück',
+    'btn.reset':       'Neue Berechnung',
+    'btn.print':       'Drucken',
+    'btn.export_xlsx': 'Excel exportieren',
+    'btn.show_ctrl':   'Steuerungsregister anzeigen',
+    'btn.hide_ctrl':   'Steuerungsregister ausblenden',
+    'btn.show_sys':    'Systemregister anzeigen',
+    'btn.hide_sys':    'Systemregister ausblenden',
 
-    /* Przyciski */
-    'btn.add_device':  '+ Dodaj urządzenie',
-    'btn.calculate':   'Oblicz',
-    'btn.back':        '← Wstecz',
-    'btn.reset':       'Nowe obliczenie',
-    'btn.print':       'Drukuj',
-    'btn.export_xlsx': 'Eksportuj Excel',
-    'btn.show_ctrl':   'Pokaż rejestry sterownika',
-    'btn.hide_ctrl':   'Ukryj rejestry sterownika',
-    'btn.show_sys':    'Pokaż rejestry systemowe',
-    'btn.hide_sys':    'Ukryj rejestry systemowe',
+    /* Ergebnisse */
+    'result.h2':          'Ergebnisse',
+    'result.mode_tzone':  'Modus: SMART CONTROL 2.1',
+    'result.mode_single': 'Single (einzelnes Gerät)',
+    'result.mode_group':  'Group (Gruppenmodus)',
+    'result.mode_tbox':   'Modus: {0} — Steuerung: SMART CONTROL 2.1',
 
-    /* Wyniki — pasek górny */
-    'result.h2':          'Wyniki',
-    'result.mode_tzone':  'Tryb: T-box Zone',
-    'result.mode_single': 'Single (jedno urządzenie)',
-    'result.mode_group':  'Group (grupowy)',
-    'result.mode_tbox':   'Tryb: {0} — Sterownik: T-box',
+    /* Registerabschnitte (Tabellenüberschriften) */
+    'section.ir':    'Input Register (IR) — nur lesen',
+    'section.hr':    'Holding Register (HR) — Einstellungen',
+    'section.hr_rw': 'Holding Register (HR) — lesen/schreiben',
 
-    /* Sekcje rejestrów (tytuły tabel) */
-    'section.ir':     'Input Registers (IR) — tylko odczyt',
-    'section.hr':     'Holding Registers (HR) — Nastawy',
-    'section.hr_rw':  'Holding Registers (HR) — odczyt/zapis',
+    /* Ergebnisblöcke */
+    'block.ctrl':            'Steuerungsregister',
+    'block.zone':            'Zone {0}',
+    'block.zone_badge':      'Zonenregister',
+    'block.sys':             'Systemregister',
+    'block.sys_badge':       'M-box',
+    'block.group_badge':     'Holding Register — Gruppe {0}',
+    'block.addr_modbus':     'Modbus-Adresse: {0}',
+    'block.addr_modbus_grp': 'Modbus-Adresse: {0} | Gruppe: {1}',
+    'block.addr_zone':       'Adresse: {0} | Zone: {1}',
+    'block.addr_only':       'Adresse: {0}',
 
-    /* Nagłówki bloków wynikowych */
-    'block.ctrl':             'Rejestry sterownika',
-    'block.zone':             'Strefa {0}',
-    'block.zone_badge':       'Rejestry strefy',
-    'block.sys':              'Rejestry systemowe',
-    'block.sys_badge':        'M-box',
-    'block.group_badge':      'Holding Registers — Grupa {0}',
-    'block.addr_modbus':      'Adres Modbus: {0}',
-    'block.addr_modbus_grp':  'Adres Modbus: {0} | Grupa: {1}',
-    'block.addr_zone':        'Adres: {0} | Strefa: {1}',
-    'block.addr_only':        'Adres: {0}',
+    /* Tabellenkopfzeilen */
+    'table.num':  '#',
+    'table.hex':  'HEX-Adresse',
+    'table.dec':  'DEC-Adresse',
+    'table.name': 'Registername',
 
-    /* Tabela rejestrów — nagłówki kolumn */
-    'table.num':      '#',
-    'table.hex':      'Adres HEX',
-    'table.dec':      'Adres DEC',
-    'table.name':     'Nazwa rejestru',
+    /* Kopfregister (SMART CONTROL 2.1 Zone) */
+    'reg.softwaretype': 'Firmware-Typ des Geräts (Modellkennung)',
+    'reg.zoneid':       'Zonenkennung des Geräts (1–31)',
+    'reg.deviceid':     'Gerätetyp-Kennung (Software-Typ, siehe Kap. 2.1 der Dokumentation)',
 
-    /* Opisy rejestrów nagłówkowych (T-box Zone) */
-    'reg.softwaretype': 'Typ oprogramowania urządzenia (identyfikator modelu)',
-    'reg.zoneid':       'Identyfikator strefy przypisanej do tego urządzenia (1–31)',
-    'reg.deviceid':     'Identyfikator typu urządzenia (software type, lista w rozdz. 2.1 dokumentacji)',
+    /* Steuerungs-Dropdown */
+    'ctrl.drv_direct':  'SCVM (direkt)',
+    'ctrl.cube_direct': 'Cube (direkt)',
 
-    /* Nazwy sterowników w dropdown */
-    'ctrl.drv_direct':  'DRV (bezpośrednio)',
-    'ctrl.cube_direct': 'Cube (bezpośrednio)',
+    /* Fehlermeldungen */
+    'error.no_data':       'Keine Gerätedaten verfügbar.',
+    'error.no_devices':    'Mindestens ein Gerät hinzufügen.',
+    'error.bad_addr':      'Ungültige Modbus-Adresse (muss 1–31 sein).',
+    'error.dup_addr':      'Modbus-Adresse {0} wird mehrfach verwendet. Jedes Gerät muss eine eindeutige Adresse haben.',
+    'error.bad_zone':      'Ungültige Zonennummer (muss 1–31 sein).',
+    'error.bad_device_id': 'Die Geräte-ID muss eine Zahl von 1 bis 32 sein.',
+    'error.bad_zone_mbox': 'Die Zonennummer muss zwischen 1 und 6 liegen.',
 
-    /* Komunikaty błędów */
-    'error.no_data':        'Brak danych urządzeń.',
-    'error.no_devices':     'Dodaj co najmniej jedno urządzenie.',
-    'error.bad_addr':       'Nieprawidłowy adres Modbus (musi być 1–31).',
-    'error.dup_addr':       'Adres Modbus {0} jest użyty więcej niż raz. Każde urządzenie musi mieć unikalny adres.',
-    'error.bad_zone':       'Nieprawidłowy numer strefy (musi być 1–31).',
-    'error.bad_device_id':  'DeviceID musi być liczbą od 1 do 32.',
-    'error.bad_zone_mbox':  'Numer strefy musi być od 1 do 6.',
+    /* Verschiedenes */
+    'misc.no_regs':  'Keine Register für dieses Gerät.',
+    'misc.lang_btn': 'DE',
 
-    /* Różne */
-    'misc.no_regs':    'Brak rejestrów dla tego urządzenia.',
-    'misc.lang_btn':   'PL',
-
-    /* Samouczek */
-    'tutorial.label':    'Co to jest?',
-    'tutorial.collapse': 'zwiń',
-    'tutorial.expand':   'rozwiń',
-    'tutorial.params':   'Parametry transmisji',
-    'tutorial.modes':    'Tryby pracy',
+    /* Tutorial */
+    'tutorial.label':    'Was ist das?',
+    'tutorial.collapse': 'einklappen',
+    'tutorial.expand':   'ausklappen',
+    'tutorial.params':   'Übertragungsparameter',
+    'tutorial.modes':    'Betriebsmodi',
   },
 
-  // ===========================================================
+  // =========================================================
   // ENGLISH
-  // ===========================================================
+  // =========================================================
   en: {
-
     /* Page */
-    'page.title':    'BMS Calculator — Modbus Registers',
-    'page.h1':       'BMS Calculator',
-    'page.subtitle': 'Modbus register address calculator for devices connected to FLOWAIR SYSTEM controllers',
+    'page.title':    'LUVAQ GLT — Modbus Register Calculator',
+    'page.h1':       'LUVAQ GLT Register Calculator',
+    'page.subtitle': 'Modbus register address calculator for devices connected to LUVAQ GLT controllers',
 
     /* Form */
     'form.controller':      'Controller',
@@ -119,8 +114,8 @@ const TRANSLATIONS = {
     'form.address':         'Address:',
     'form.zone':            'Zone:',
     'form.remove_title':    'Remove device',
-    'form.mode.single_tip': 'In this mode each device is controlled individually; the T-box controller screen is locked',
-    'form.mode.group_tip':  'In this mode devices of the same type are controlled as groups; the T-box controller screen is unlocked',
+    'form.mode.single_tip': 'In this mode each device is controlled individually. The controller display is locked.',
+    'form.mode.group_tip':  'In this mode groups of identical devices are controlled. The controller display is unlocked.',
 
     /* Buttons */
     'btn.add_device':  '+ Add device',
@@ -134,53 +129,57 @@ const TRANSLATIONS = {
     'btn.show_sys':    'Show system registers',
     'btn.hide_sys':    'Hide system registers',
 
-    /* Results — top bar */
+    /* Results */
     'result.h2':          'Results',
-    'result.mode_tzone':  'Mode: T-box Zone',
+    'result.mode_tzone':  'Mode: SMART CONTROL 2.1',
     'result.mode_single': 'Single (individual device)',
     'result.mode_group':  'Group (group mode)',
-    'result.mode_tbox':   'Mode: {0} — Controller: T-box',
+    'result.mode_tbox':   'Mode: {0} — Controller: SMART CONTROL 2.1',
 
-    /* Register section titles */
+    /* Register sections */
     'section.ir':    'Input Registers (IR) — read only',
     'section.hr':    'Holding Registers (HR) — Settings',
     'section.hr_rw': 'Holding Registers (HR) — read/write',
 
-    /* Result block headers */
-    'block.ctrl':             'Controller registers',
-    'block.zone':             'Zone {0}',
-    'block.zone_badge':       'Zone registers',
-    'block.sys':              'System registers',
-    'block.sys_badge':        'M-box',
-    'block.group_badge':      'Holding Registers — Group {0}',
-    'block.addr_modbus':      'Modbus address: {0}',
-    'block.addr_modbus_grp':  'Modbus address: {0} | Group: {1}',
-    'block.addr_zone':        'Address: {0} | Zone: {1}',
-    'block.addr_only':        'Address: {0}',
+    /* Result blocks */
+    'block.ctrl':            'Controller registers',
+    'block.zone':            'Zone {0}',
+    'block.zone_badge':      'Zone registers',
+    'block.sys':             'System registers',
+    'block.sys_badge':       'M-box',
+    'block.group_badge':     'Holding Registers — Group {0}',
+    'block.addr_modbus':     'Modbus address: {0}',
+    'block.addr_modbus_grp': 'Modbus address: {0} | Group: {1}',
+    'block.addr_zone':       'Address: {0} | Zone: {1}',
+    'block.addr_only':       'Address: {0}',
 
-    /* Register table column headers */
-    'table.num':   '#',
-    'table.hex':   'HEX Address',
-    'table.dec':   'DEC Address',
-    'table.name':  'Register name',
+    /* Table headers */
+    'table.num':  '#',
+    'table.hex':  'HEX Address',
+    'table.dec':  'DEC Address',
+    'table.name': 'Register name',
 
-    /* Header register descriptions (T-box Zone) */
+    /* Header registers */
     'reg.softwaretype': 'Device firmware type (model identifier)',
     'reg.zoneid':       'Zone identifier assigned to this device (1–31)',
     'reg.deviceid':     'Device type identifier (software type, see chapter 2.1 of documentation)',
 
-    /* Controller dropdown names */
-    'ctrl.drv_direct':  'DRV (direct)',
+    /* Controller dropdown */
+    'ctrl.drv_direct':  'SCVM (directly)',
     'ctrl.cube_direct': 'Cube (direct)',
 
     /* Error messages */
-    'error.no_data':        'No device data available.',
-    'error.no_devices':     'Add at least one device.',
-    'error.bad_addr':       'Invalid Modbus address (must be 1–31).',
-    'error.dup_addr':       'Modbus address {0} is used more than once. Each device must have a unique address.',
-    'error.bad_zone':       'Invalid zone number (must be 1–31).',
-    'error.bad_device_id':  'Device ID must be a number from 1 to 32.',
-    'error.bad_zone_mbox':  'Zone number must be between 1 and 6.',
+    'error.no_data':       'No device data available.',
+    'error.no_devices':    'Add at least one device.',
+    'error.bad_addr':      'Invalid Modbus address (must be 1–31).',
+    'error.dup_addr':      'Modbus address {0} is used more than once. Each device must have a unique address.',
+    'error.bad_zone':      'Invalid zone number (must be 1–31).',
+    'error.bad_device_id': 'Device ID must be a number from 1 to 32.',
+    'error.bad_zone_mbox': 'Zone number must be between 1 and 6.',
+
+    /* Misc */
+    'misc.no_regs':  'No registers for this device.',
+    'misc.lang_btn': 'EN',
 
     /* Tutorial */
     'tutorial.label':    'What is this?',
@@ -188,36 +187,33 @@ const TRANSLATIONS = {
     'tutorial.expand':   'expand',
     'tutorial.params':   'Transmission parameters',
     'tutorial.modes':    'Operating modes',
-
-    /* Misc */
-    'misc.no_regs':   'No registers for this device.',
-    'misc.lang_btn':  'EN',
   },
 };
 
-// ===========================================================
-// Aktualny język — z localStorage lub domyślnie PL
-// ===========================================================
-let currentLang = localStorage.getItem('bms_lang') || 'pl';
+// =========================================================
+// Aktywny język — domyślnie DE dla LUVAQ
+// =========================================================
+let currentLang = localStorage.getItem('bms_lang') || 'de';
+// Zabezpieczenie: jeśli zapisany język nie istnieje w tym pliku, wróć do DE
+if (!TRANSLATIONS[currentLang]) currentLang = 'de';
 
 /**
- * Zwraca przetłumaczony tekst dla podanego klucza.
- * Parametry {0}, {1}, ... są zastępowane kolejnymi argumentami.
- * Jeśli klucz nie istnieje — zwraca sam klucz (failsafe).
+ * Zwraca przetłumaczony tekst.
+ * Fallback: EN → klucz (nigdy PL — nie istnieje w LUVAQ).
  */
 function t(key, ...params) {
-  let str = (TRANSLATIONS[currentLang] || TRANSLATIONS.pl)[key];
-  if (str === undefined) return key;
+  let str = (TRANSLATIONS[currentLang] || TRANSLATIONS.en)[key]
+         ?? TRANSLATIONS.en[key]
+         ?? key;
   params.forEach((val, i) => { str = str.replace(`{${i}}`, val); });
   return str;
 }
 
 /**
- * Zmienia język, zapisuje w localStorage i przeładowuje stronę.
- * Przeładowanie gwarantuje spójność wszystkich elementów UI.
+ * Zmienia język i zapisuje w localStorage.
  */
 function setLang(lang) {
+  if (!TRANSLATIONS[lang]) return; // ignoruj nieznane języki
   currentLang = lang;
   localStorage.setItem('bms_lang', lang);
-  // UI aktualizuje wywołujący kod (app.js)
 }
