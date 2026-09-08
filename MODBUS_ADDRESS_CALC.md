@@ -81,4 +81,4 @@ Pełna lista w `calculator.js` w sekcji `CONTROLLER.tbox_zone`.
 ## Źródło
 
 Dokumentacja: T-BOX Zone Modbus RTU V4.8 (Flowair, wewnętrzna)
-Implementacja: `frontend/js/calculator.js`
+Implementacja: `shared/js/calculator.js`

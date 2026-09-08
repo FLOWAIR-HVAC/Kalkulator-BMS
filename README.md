@@ -82,15 +82,22 @@ T-box Zone:
 ## Project structure
 
 ```
-├── index.html                  # Root entry point (synced from frontend/)
-├── frontend/
-│   ├── index.html              # Main HTML
-│   ├── css/style.css           # All styles
+├── index.html                  # Root entry point (synced from brands/flowair/)
+├── shared/
 │   └── js/
-│       ├── app.js              # UI logic, form handling, results rendering
-│       ├── calculator.js       # Address calculation formulas
-│       ├── devices-data.js     # Compiled device register data (generated)
-│       └── translations.js     # PL/EN string table
+│       ├── app.js              # UI logic, form handling, results rendering (shared across brands)
+│       └── calculator.js       # Address calculation formulas (shared across brands)
+├── brands/
+│   ├── flowair/
+│   │   ├── index.html          # Main HTML
+│   │   ├── css/style.css       # All styles
+│   │   └── js/
+│   │       ├── app.js          # copy of shared/js/app.js (via sync.py)
+│   │       ├── calculator.js   # copy of shared/js/calculator.js (via sync.py)
+│   │       ├── devices-data.js # Compiled device register data (generated)
+│   │       └── translations.js # PL/EN string table
+│   └── luvaq/                  # second brand (empty scaffold)
+├── sync.py                     # Copies shared/js/ into each brands/*/js/
 ├── devices/
 │   ├── _schema.json            # Device JSON schema reference
 │   └── drv_*.json              # One file per device type
@@ -98,7 +105,7 @@ T-box Zone:
 └── tasks/                      # Implementation task files (dev history)
 ```
 
-> **Two `index.html` files:** `frontend/index.html` uses relative paths; the root `index.html` is a copy with `frontend/` prefixed paths for GitHub Pages hosting. Always edit `frontend/index.html` and sync using the script in [`CLAUDE.md`](CLAUDE.md).
+> **Two `index.html` files:** `brands/flowair/index.html` uses relative paths; the root `index.html` is a copy with `brands/flowair/` prefixed paths for GitHub Pages hosting. Always edit `brands/flowair/index.html` and sync using the script in [`CLAUDE.md`](CLAUDE.md). Run `python3 sync.py` before local development so `shared/js/` is mirrored into `brands/flowair/js/`.
 
 ---
 
@@ -109,17 +116,18 @@ No build step, no dependencies.
 ```bash
 git clone https://github.com/orfiel004/kalkulator-bms.git
 cd kalkulator-bms
+python3 sync.py                 # copies shared/js/ into brands/flowair/js/
 # Open in browser:
-open frontend/index.html        # macOS
-start frontend/index.html       # Windows
-xdg-open frontend/index.html    # Linux
+open brands/flowair/index.html        # macOS
+start brands/flowair/index.html       # Windows
+xdg-open brands/flowair/index.html    # Linux
 ```
 
 Or serve with any static server:
 
 ```bash
 python3 -m http.server 8080
-# then open http://localhost:8080/frontend/
+# then open http://localhost:8080/brands/flowair/
 ```
 
 ---
@@ -139,7 +147,7 @@ python3 -m http.server 8080
    "
    ```
 
-3. Rebuild `frontend/js/devices-data.js`:
+3. Rebuild `brands/flowair/js/devices-data.js`:
    ```bash
    python3 -c "
    import json, os
@@ -151,7 +159,7 @@ python3 -m http.server 8080
        devices[d['name']] = d
    devices_sorted = dict(sorted(devices.items(), key=lambda x: x[1].get('group_priority', 99)))
    output = 'const DEVICES_DATA = ' + json.dumps(devices_sorted, ensure_ascii=False, indent=2) + ';\n'
-   open('frontend/js/devices-data.js', 'w', encoding='utf-8').write(output)
+   open('brands/flowair/js/devices-data.js', 'w', encoding='utf-8').write(output)
    print('devices-data.js rebuilt OK')
    "
    ```

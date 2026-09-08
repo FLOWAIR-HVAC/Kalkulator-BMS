@@ -1,4 +1,4 @@
-name: Deploy to FTP
+name: Deploy Flowair to FTP
 
 on:
   workflow_dispatch:
@@ -10,11 +10,14 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Deploy frontend/ to FTP
+      - name: Sync shared JS to brands
+        run: python3 sync.py
+
+      - name: Deploy brands/flowair/ to FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: flowair.home.pl
           username: kalkulatorbms@flowair.pl
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./frontend/
+          local-dir: ./brands/flowair/
           server-dir: /
