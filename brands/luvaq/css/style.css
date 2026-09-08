@@ -1,152 +1,152 @@
 /* ============================================================
-   Kalkulator BMS — Style (Flowair Brand)
+   Kalkulator BMS — Style (LUVAQ Brand)
+   Kolory: Dunkelgrau #373A3B | Türkis #38B6AC | Weiß #FFFFFF
+   Font: Saira (Google Fonts)
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  font-family: 'Saira', 'Segoe UI', Arial, sans-serif;
   font-size: 14px;
-  background: #f2f2f2;
-  color: #000;
+  background: #f0f2f3;
+  color: #1a1a1a;
 }
 
 /* ---- Header ---- */
 header {
-  background: #fff;
-  border-bottom: 3px solid #afd2db;
-  padding: 10px 24px 8px 24px;
+  background: #373A3B;
+  border-bottom: 3px solid #38B6AC;
+  padding: 12px 24px 10px 24px;
   position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  min-height: 58px;
+  min-height: 64px;
 }
 
 .header-logo-area {
   display: flex;
   align-items: center;
-  gap: 14px;
 }
 
-.flowair-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.luvaq-logo {
+  height: 42px;
+  width: auto;
 }
 
-
-.header-title {
-  border-left: 1px solid #e0e0e0;
-  padding-left: 14px;
-  margin-left: 4px;
-}
-
-header h1 { font-size: 14px; font-weight: 600; color: #000; }
-header p  { font-size: 10px; color: #878787; margin-top: 1px; font-weight: 300; }
-
-/* ---- Przełącznik języka — dwa przyciski, prawy dolny róg ---- */
+/* ---- Przełącznik języka ---- */
 .lang-switcher {
   position: absolute;
-  bottom: 8px;
+  bottom: 10px;
   right: 24px;
   display: flex;
-  border: 1px solid #aaa;
-  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.35);
   overflow: hidden;
 }
 
 .lang-btn {
-  background: #fff;
-  color: #000;
+  background: transparent;
+  color: #ffffff;
   border: none;
-  border-right: 1px solid #aaa;
+  border-right: 1px solid rgba(255,255,255,0.35);
   padding: 4px 14px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   font-family: inherit;
   cursor: pointer;
   line-height: 1.6;
+  letter-spacing: 0.04em;
+  transition: background 0.15s;
 }
 
 .lang-btn:last-child { border-right: none; }
 
+.lang-btn:hover { background: rgba(56,182,172,0.25); }
+
 .lang-btn.active {
-  background: #afd2db;
-  color: #000;
+  background: #38B6AC;
+  color: #ffffff;
 }
 
 /* ---- Main layout ---- */
 main {
   max-width: 1100px;
-  margin: 20px auto;
+  margin: 24px auto;
   padding: 0 16px;
 }
 
-/* ---- Form section ---- */
+/* ---- Sekcja formularza ---- */
 .form-section {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 0;
-  padding: 20px;
-  margin-bottom: 20px;
+  background: #ffffff;
+  border-top: 3px solid #38B6AC;
+  padding: 20px 24px 24px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
 }
 
 .form-row {
   display: flex;
-  gap: 32px;
+  gap: 24px;
+  flex-wrap: wrap;
   align-items: flex-end;
   margin-bottom: 20px;
-  flex-wrap: wrap;
 }
 
 .field-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .field-group label {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
   text-transform: uppercase;
-  color: #878787;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
 }
 
 select, input[type="number"] {
-  padding: 6px 10px;
-  border: 1px solid #aaa;
-  border-radius: 4px;
+  border: 1px solid #d0d4d6;
+  padding: 7px 10px;
   font-size: 13px;
-  background: #fff;
-  color: #000;
-  min-width: 160px;
   font-family: inherit;
+  background: #fff;
+  color: #1a1a1a;
+  min-width: 160px;
   outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s;
 }
 
 select:focus, input[type="number"]:focus {
-  border-color: #000;
-  outline: none;
-  box-shadow: none;
+  border-color: #38B6AC;
+  box-shadow: 0 0 0 2px rgba(56,182,172,0.15);
 }
 
+/* ---- Radio group (Single/Group) ---- */
 .radio-group {
   display: flex;
   gap: 16px;
   padding: 7px 0;
 }
+
 .radio-group label {
   font-size: 13px;
-  font-weight: normal;
+  font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
-  cursor: pointer;
-  color: #000;
+  color: #1a1a1a;
   display: flex;
   align-items: center;
   gap: 5px;
+  cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+  accent-color: #38B6AC;
 }
 
 /* Dymek pomocy dla przycisków Single / Group */
@@ -159,12 +159,11 @@ select:focus, input[type="number"]:focus {
   bottom: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%);
-  background: #1a4a6b;
+  background: #373A3B;
   color: #fff;
   font-size: 12px;
   line-height: 1.45;
   padding: 8px 12px;
-  border-radius: 10px;
   width: 210px;
   text-align: center;
   pointer-events: none;
@@ -180,7 +179,7 @@ select:focus, input[type="number"]:focus {
   left: 50%;
   transform: translateX(-50%);
   border: 6px solid transparent;
-  border-top-color: #1a4a6b;
+  border-top-color: #373A3B;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.18s ease;
@@ -191,23 +190,23 @@ select:focus, input[type="number"]:focus {
   opacity: 1;
 }
 
-/* ---- Devices table in form ---- */
+/* ---- Sekcja urządzeń w formularzu ---- */
 .devices-header {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   text-transform: uppercase;
-  color: #878787;
-  letter-spacing: 0.5px;
+  color: #666;
+  letter-spacing: 0.06em;
   margin-bottom: 8px;
-  border-left: 3px solid #afd2db;
+  border-left: 3px solid #38B6AC;
   padding-left: 8px;
 }
 
 .device-row {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
 }
 
@@ -220,70 +219,78 @@ select:focus, input[type="number"]:focus {
 
 .device-row label {
   font-size: 12px;
-  color: #878787;
+  color: #666;
   white-space: nowrap;
 }
 
+.zone-field input[type="number"] {
+  width: 70px;
+  min-width: unset;
+}
+
 .btn-remove {
-  background: #fff5f5;
-  border: 1px solid #e8b0b0;
-  border-radius: 4px;
-  color: #c00000;
+  background: transparent;
+  border: 1px solid #ccc;
+  color: #888;
+  padding: 7px 10px;
   cursor: pointer;
-  padding: 4px 10px;
   font-size: 16px;
   line-height: 1;
   font-family: inherit;
+  transition: border-color 0.15s, color 0.15s;
 }
-.btn-remove:hover { background: #ffe0e0; }
+.btn-remove:hover { border-color: #c0392b; color: #c0392b; }
 
-/* ---- Form actions ---- */
+/* ---- Przyciski ---- */
 .form-actions {
   display: flex;
   gap: 12px;
   margin-top: 16px;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 button {
   padding: 8px 18px;
-  border-radius: 4px;
-  border: 1px solid #aaa;
+  border: 1px solid #d0d4d6;
   cursor: pointer;
   font-size: 13px;
-  background: #f2f2f2;
-  color: #444;
-  white-space: nowrap;
   font-family: inherit;
+  background: #f0f2f3;
+  color: #373A3B;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
-button:hover { background: #e8e8e8; }
+button:hover { border-color: #38B6AC; color: #38B6AC; }
 
 .btn-primary {
-  background: #afd2db;
-  color: #000;
-  border-color: #8dbdc8;
+  background: #38B6AC;
+  color: #ffffff;
+  border: none;
   font-weight: 600;
+  letter-spacing: 0.04em;
 }
-.btn-primary:hover { background: #9dc4ce; }
+.btn-primary:hover { background: #2ea49a; color: #fff; }
 
 .btn-secondary {
-  background: #f2f2f2;
-  border-color: #aaa;
-  color: #444;
+  background: transparent;
+  color: #373A3B;
+  border: 1px solid #c0c4c6;
+  font-weight: 500;
 }
+.btn-secondary:hover { border-color: #38B6AC; color: #38B6AC; background: transparent; }
 
-/* ---- Form error ---- */
+/* ---- Komunikat błędu formularza ---- */
 .form-error {
   margin-top: 12px;
   padding: 8px 12px;
-  background: #fff3f3;
-  border: 1px solid #f5c0c0;
-  border-radius: 4px;
-  color: #c00;
+  background: #fdf2f1;
+  border: 1px solid #e8b0a8;
+  color: #c0392b;
   font-size: 13px;
 }
 
-/* ---- Results section ---- */
+/* ---- Nagłówek wyników ---- */
 .results-header {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -292,57 +299,57 @@ button:hover { background: #e8e8e8; }
   margin-bottom: 16px;
 }
 .results-header h2 {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
-  color: #000;
+  color: #373A3B;
   text-align: center;
+  letter-spacing: 0.02em;
 }
 .results-actions-right {
   display: flex;
   gap: 6px;
 }
 
-/* ---- Device result block ---- */
+/* ---- Blok wyniku urządzenia / sterownika / strefy ---- */
 .result-block {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-left: 4px solid #afd2db;
-  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid #e0e3e5;
+  border-left: 4px solid #38B6AC;
   margin-bottom: 16px;
   overflow: hidden;
 }
 
 .result-block-header {
-  background: #f2f2f2;
-  color: #000;
+  background: #f7f9fa;
+  color: #373A3B;
   padding: 10px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e3e5;
 }
-.result-block-header h3 { font-size: 13px; font-weight: 600; color: #000; }
+.result-block-header h3 { font-size: 13px; font-weight: 600; color: #373A3B; }
 .result-block-header .badge {
   font-size: 10px;
-  background: #e4eef1;
-  color: #3a7a8a;
+  background: #38B6AC;
+  color: #ffffff;
   padding: 3px 10px;
-  border-radius: 10px;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.03em;
 }
 
-/* ---- Sub-section (IR / HR) ---- */
+/* ---- Sekcja rejestrów (IR / HR) ---- */
 .reg-section { padding: 12px 16px 0; }
 
 .reg-section-title {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: #878787;
+  letter-spacing: 0.06em;
+  color: #666;
   margin-bottom: 6px;
   padding-bottom: 4px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e3e5;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -353,12 +360,12 @@ button:hover { background: #e8e8e8; }
   display: inline-block;
   width: 3px;
   height: 12px;
-  background: #afd2db;
+  background: #38B6AC;
   flex-shrink: 0;
 }
 
-/* ---- Register table ---- */
-.reg-table {
+/* ---- Tabela rejestrów ---- */
+.reg-table, table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 16px;
@@ -375,55 +382,58 @@ button:hover { background: #e8e8e8; }
 .reg-table th:nth-child(3),
 .reg-table td:nth-child(3) { width: 100px; }
 
-.reg-table th {
-  background: #f2f2f2;
-  padding: 6px 10px;
+thead th {
+  background: #38B6AC;
+  color: #ffffff;
   text-align: left;
-  font-weight: 600;
-  color: #878787;
-  border-bottom: 1px solid #e0e0e0;
-  font-size: 10px;
+  padding: 6px 10px;
+  font-weight: 500;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
   white-space: nowrap;
   overflow: hidden;
 }
 
-.reg-table td {
+thead th:first-child { width: 36px; text-align: center; }
+
+tbody td {
   padding: 5px 10px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #eceef0;
+  color: #1a1a1a;
   vertical-align: top;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.reg-table tr:last-child td { border-bottom: none; }
-.reg-table tr:hover td { background: #fafafa; }
+tbody td:first-child { text-align: center; color: #999; font-size: 11px; }
 
-.addr-hex { font-family: 'Consolas', monospace; color: #878787; font-weight: 600; }
-.addr-dec { font-family: 'Consolas', monospace; color: #878787; }
-.reg-name { font-weight: 600; color: #000; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f0faf9; }
 
-/* ---- Values display ---- */
+.addr-hex { font-family: 'Consolas', monospace; color: #38B6AC; font-weight: 600; }
+.addr-dec { font-family: 'Consolas', monospace; color: #666; }
+.reg-name { font-weight: 600; color: #373A3B; }
+
+/* ---- Wyświetlanie wartości (values enum) ---- */
 .values-list { display: flex; flex-direction: column; gap: 1px; }
 .val-item { color: #445; }
-.val-item b { color: #000; margin-right: 3px; }
+.val-item b { color: #373A3B; margin-right: 3px; }
 .range-info { color: #556; }
 .val-desc { color: #888; font-style: italic; font-size: 11px; margin-top: 2px; }
 
-/* ---- Mode badges ---- */
+/* ---- Znaczniki trybu (Single / Group) ---- */
 .mode-tag {
   display: inline-block;
   font-size: 10px;
   padding: 1px 6px;
-  border-radius: 3px;
   font-weight: 600;
   margin-left: 6px;
 }
-.mode-single { background: #e4eef1; color: #3a7a8a; }
-.mode-group  { background: #ede8e2; color: #7a6a55; }
+.mode-single { background: rgba(56,182,172,0.15); color: #1f6e66; }
+.mode-group  { background: rgba(55,58,59,0.10);   color: #373A3B; }
 
-/* ---- Empty state ---- */
+/* ---- Stan pusty ---- */
 .empty-note {
   padding: 12px 16px;
   color: #999;
@@ -431,91 +441,54 @@ button:hover { background: #e8e8e8; }
   font-size: 12px;
 }
 
-/* ---- Loading ---- */
 .loading {
   text-align: center;
   padding: 40px;
-  color: #878787;
+  color: #666;
 }
 
-/* ---- Sekcja rejestrów sterownika ---- */
-.controller-section {
-  margin-bottom: 16px;
-}
-
-.btn-controller-toggle {
-  background: #f2f2f2;
-  border: 1px solid #aaa;
-  color: #000;
-  font-weight: 600;
-  font-size: 13px;
-  padding: 8px 18px;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-bottom: 8px;
-  font-family: inherit;
-}
-.btn-controller-toggle:hover { background: #e4eef1; }
-
-.controller-block-header {
-  background: #f2f2f2;
-}
-
-/* ---- Sekcja rejestrów strefy ---- */
+/* ---- Sekcja rejestrów strefy (T-box Zone) ---- */
 .zone-block {
-  border-left: 4px solid #a3c1a3;
+  border-left: 4px solid #38B6AC;
 }
-
 .zone-block-header {
-  background: #dceadc;
+  background: #e3f5f3;
 }
-
 .zone-block .result-block-header .badge {
-  background: #c2d9c2;
-  color: #2a5a2a;
+  background: #38B6AC;
+  color: #ffffff;
 }
-
 .zone-block .reg-section-title::before {
-  background: #a3c1a3;
+  background: #38B6AC;
 }
 
 /* ---- Blok Holding Registers Group (T-box Group mode) ---- */
 .group-hr-block {
-  border-left: 4px solid #d1c8ba;
+  border-left: 4px solid #373A3B;
 }
-
 .group-hr-header {
-  background: #ede8e2;
+  background: #ececec;
 }
-
 .group-hr-block .result-block-header .badge {
-  background: #d1c8ba;
-  color: #5a4a35;
+  background: #373A3B;
+  color: #ffffff;
 }
-
 .group-hr-block .reg-section-title::before {
-  background: #d1c8ba;
+  background: #373A3B;
 }
 
-/* ---- Pole Strefa w wierszu urządzenia ---- */
-.zone-field input[type="number"] {
-  width: 70px;
-  min-width: unset;
-}
-
-/* ---- Rozwijane wiersze rejestrów ---- */
+/* ---- Rozwijane wiersze rejestrów (z opisem wartości) ---- */
 .reg-row-expandable {
   cursor: pointer;
   user-select: none;
 }
 .reg-row-expandable:hover td {
-  background: #f0f8fa;
+  background: #f0faf9;
 }
 .reg-row-open td {
-  background: #e4eef1;
+  background: rgba(56,182,172,0.12);
 }
 
-/* Dymek "Kliknij aby rozwinąć" */
 .reg-table td:last-child {
   overflow: visible;
 }
@@ -527,12 +500,11 @@ button:hover { background: #e8e8e8; }
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
-  background: #2a2a2a;
+  background: #373A3B;
   color: #fff;
   font-size: 11px;
   font-weight: normal;
   padding: 3px 8px;
-  border-radius: 5px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -546,7 +518,7 @@ button:hover { background: #e8e8e8; }
 .expand-icon {
   display: inline-block;
   font-size: 9px;
-  color: #878787;
+  color: #666;
   margin-right: 6px;
   line-height: 1;
 }
@@ -563,19 +535,10 @@ button:hover { background: #e8e8e8; }
 }
 .reg-detail-cell {
   padding: 8px 16px 12px 36px;
-  background: #f0f8fa;
-  border-bottom: 1px solid #d0e4e8;
-  border-left: 3px solid #afd2db;
+  background: #f0faf9;
+  border-bottom: 1px solid #d5ede9;
+  border-left: 3px solid #38B6AC;
 }
-
-/* ---- Przycisk eksportu Excel ---- */
-#btn-export-xlsx {
-  background: #eaf5eb;
-  border-color: #8fca9a;
-  color: #1e6b37;
-  font-weight: 600;
-}
-#btn-export-xlsx:hover { background: #d4ecd6; }
 
 /* ============================================================
    PRINT / PDF
@@ -583,12 +546,10 @@ button:hover { background: #e8e8e8; }
 @media print {
 
   header .lang-switcher,
-  #form-section,
+  .form-section,
   #btn-reset,
   #btn-print,
-  #btn-export-xlsx,
-  .btn-toggle-ctrl,
-  .btn-toggle-sys {
+  #btn-export-xlsx {
     display: none !important;
   }
 
@@ -600,7 +561,7 @@ button:hover { background: #e8e8e8; }
     display: table-row !important;
   }
 
-  .reg-expand-icon {
+  .expand-icon {
     display: none !important;
   }
 
@@ -623,86 +584,79 @@ button:hover { background: #e8e8e8; }
     print-color-adjust: exact;
   }
 
-  .result-block,
-  table {
-    box-shadow: none !important;
-    border-radius: 0 !important;
-  }
-
-  table {
-    width: 100%;
-  }
+  header { background: #373A3B !important; }
+  thead th { background: #38B6AC !important; }
 }
 
 /* ============================================================
-   Tutorial card — karta samouczka pod dropdownem sterownika
+   Karta samouczka — pod dropdownem sterownika
    ============================================================ */
 
 .tutorial-card {
-  margin-top: 14px;
-  margin-bottom: 20px;
-  border: 1px solid #afd2db;
-  border-radius: 8px;
-  overflow: hidden;
+  background: #f7f9fa;
+  border-left: 3px solid #38B6AC;
+  margin-top: 16px;
+  padding: 12px 16px;
 }
 
 .tutorial-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
-  background: #f7fbfc;
+  align-items: center;
   cursor: pointer;
   user-select: none;
-  border-bottom: 1px solid #e0eef2;
 }
-
-.tutorial-header:hover { background: #eef6f8; }
 
 .tutorial-title {
   display: flex;
   align-items: center;
   gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #373A3B;
 }
 
 .tut-icon {
   width: 16px;
   height: 16px;
-  stroke: #3a7a8a;
+  stroke: #38B6AC;
   stroke-width: 2;
   fill: none;
   flex-shrink: 0;
 }
 
 .tut-label-text {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  color: #3a7a8a;
+  color: #373A3B;
 }
 
 .tut-ctrl-badge {
-  background: #e8f4f7;
-  border: 1px solid #afd2db;
-  color: #2a6a7a;
-  font-size: 12px;
+  background: rgba(56,182,172,0.15);
+  border: 1px solid #38B6AC;
+  color: #1f6e66;
+  font-size: 11px;
   padding: 2px 10px;
-  border-radius: 4px;
   font-weight: 600;
 }
 
 .tutorial-toggle {
-  font-size: 12px;
-  color: #3a7a8a;
+  font-size: 11px;
+  color: #38B6AC;
+  font-weight: 500;
   display: flex;
   align-items: center;
   gap: 4px;
-  font-weight: 600;
 }
 
 .tut-chevron { display: inline-block; transition: transform 0.2s; }
 .tut-chevron.open { transform: rotate(180deg); }
 
-.tutorial-body { padding: 16px 20px; }
+.tutorial-body { margin-top: 10px; }
+.tutorial-body p { font-size: 13px; color: #444; line-height: 1.5; margin-bottom: 6px; }
+.tutorial-body strong { color: #373A3B; }
 
 .tut-body-top {
   display: flex;
@@ -723,10 +677,10 @@ button:hover { background: #e8e8e8; }
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  color: #878787;
-  letter-spacing: 0.5px;
+  color: #666;
+  letter-spacing: 0.06em;
   margin-bottom: 6px;
-  border-left: 3px solid #afd2db;
+  border-left: 3px solid #38B6AC;
   padding-left: 7px;
 }
 
@@ -738,8 +692,8 @@ button:hover { background: #e8e8e8; }
   margin-bottom: 14px;
 }
 
-.tut-param-label { color: #878787; font-weight: 600; white-space: nowrap; }
-.tut-param-val   { color: #000; }
+.tut-param-label { color: #666; font-weight: 600; white-space: nowrap; }
+.tut-param-val   { color: #1a1a1a; }
 
 .tut-modes-list { display: flex; flex-direction: column; gap: 6px; }
 
@@ -757,8 +711,19 @@ button:hover { background: #e8e8e8; }
   top: 7px;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
-  background: #afd2db;
+  background: #38B6AC;
 }
 
-.tut-mode-name { font-weight: 600; }
+.tut-mode-name { font-weight: 600; color: #373A3B; }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  main { margin: 12px auto; }
+  header { padding: 10px 14px 10px 14px; min-height: 56px; }
+  .luvaq-logo { height: 34px; }
+  .lang-switcher { right: 14px; bottom: 8px; }
+  .form-section { padding: 14px 14px 18px 14px; }
+  .form-row { flex-direction: column; gap: 12px; }
+  table { font-size: 11px; }
+  thead th, tbody td { padding: 6px 8px; }
+}
