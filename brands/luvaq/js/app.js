@@ -1921,7 +1921,11 @@ function resetForm() {
   document.querySelector('.form-section').style.display = 'block';
 
   // Reset wyboru sterownika i trybu pracy
-  document.getElementById('controllerType').value = 'tbox';
+  const _brand = getBrand();
+  const _firstCtrl = (_brand.controllers && _brand.controllers.length > 0)
+    ? _brand.controllers[0]
+    : 'tbox';
+  document.getElementById('controllerType').value = _firstCtrl;
   const singleRadio = document.querySelector('input[name="mode"][value="single"]');
   if (singleRadio) singleRadio.checked = true;
 
