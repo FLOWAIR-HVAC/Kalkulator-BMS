@@ -447,10 +447,18 @@ function renderTutorialCard(controllerType) {
   const data  = TUTORIAL_DATA[controllerType];
   if (!data) { card.style.display = 'none'; return; }
 
-  const d = data[currentLang] || data['pl'];
+  const d = data[currentLang] || data['en'] || data['pl'];
 
-  /* Nagłówek */
-  document.getElementById('tut-ctrl-name').textContent = d.name;
+  /* Nagłówek — użyj etykiety z BRAND_CONFIG jeśli dostępna */
+  const _brandLabels = getBrand().controllerLabels || {};
+  const _rawLabel = _brandLabels[controllerType];
+  let _ctrlName = d.name;
+  if (_rawLabel) {
+    _ctrlName = (typeof _rawLabel === 'string')
+      ? _rawLabel
+      : (_rawLabel[currentLang] || _rawLabel['en'] || d.name);
+  }
+  document.getElementById('tut-ctrl-name').textContent = _ctrlName;
   document.getElementById('tut-label').textContent     = t('tutorial.label');
   document.getElementById('tut-toggle-txt').textContent =
     t(tutCardOpen ? 'tutorial.collapse' : 'tutorial.expand');
@@ -906,8 +914,10 @@ function showDrvResults() {
 
   const header = document.createElement('div');
   header.className = 'result-block-header';
-  const headerLabel = currentLang === 'en' ? 'Direct connection' : 'Połączenie bezpośrednie';
-  header.innerHTML = `<h3>${name}</h3><span class="badge">${headerLabel} — Modbus RTU</span>`;
+  const headerLabel = currentLang === 'en' ? 'Direct connection'
+    : currentLang === 'de' ? 'Direktverbindung'
+    : 'Połączenie bezpośrednie';
+  header.innerHTML = `<h3>${deviceDisplayName(name)}</h3><span class="badge">${headerLabel} — Modbus RTU</span>`;
   block.appendChild(header);
 
   if (!device) {

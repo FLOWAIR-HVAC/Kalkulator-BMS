@@ -67,7 +67,7 @@ const Calculator = {
 
   renderValueInfo(reg) {
     const parts = [];
-    const regValues = (currentLang === 'en' && reg.values_en) ? reg.values_en : reg.values;
+    const regValues = (currentLang !== 'pl' && reg.values_en) ? reg.values_en : reg.values;
     if (regValues && Object.keys(regValues).length > 0) {
       const items = Object.entries(regValues)
         .map(([k, v]) => `<span class="val-item"><b>${k}</b> ${v}</span>`)
@@ -80,7 +80,7 @@ const Calculator = {
       if (reg.unit)              r.push(`<i>${reg.unit}</i>`);
       parts.push(`<span class="range-info">${r.join(' &nbsp;|&nbsp; ')}</span>`);
     }
-    const desc = (currentLang === 'en' && reg.description_en) ? reg.description_en : reg.description;
+    const desc = (currentLang !== 'pl' && reg.description_en) ? reg.description_en : reg.description;
     if (desc) {
       parts.push(`<div class="val-desc">${desc}</div>`);
     }

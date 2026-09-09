@@ -198,8 +198,9 @@ select:focus, input[type="number"]:focus {
   color: #666;
   letter-spacing: 0.06em;
   margin-bottom: 8px;
-  border-left: 3px solid #38B6AC;
-  padding-left: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e3e5;
 }
 
 .device-row {
