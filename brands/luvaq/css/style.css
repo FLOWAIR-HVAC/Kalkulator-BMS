@@ -560,6 +560,7 @@ tbody tr:hover td { background: #f0faf9; }
   background: #f0faf9;
   border-bottom: 1px solid #d5ede9;
   border-left: 3px solid #38B6AC;
+  text-align: left;
 }
 
 /* ============================================================
