@@ -184,6 +184,20 @@ const TUTORIAL_DATA = {
       ],
       modes: [],
     },
+    de: {
+      name: 'SMART CONTROL 2.1',
+      desc: 'SMART CONTROL 2.1 Steuerung für zonale Steuerung von Gerätegruppen. Kommunikation mit dem GLT-System über Modbus RTU (RS485).',
+      params: [
+        ['Standard',            'RS485'],
+        ['Übertragungsrate',    '9600, 19200, 38400, 57600, 76800, 115200, 230400'],
+        ['Datenbits',           '8'],
+        ['Parität',             'Even; None; Odd'],
+        ['Stoppbits',           '1; 2'],
+        ['Datentyp',            'Unsigned Int16 (sofern nicht anders angegeben)'],
+        ['Modbus-Funktionen',   '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
+      ],
+      modes: [],
+    },
   },
 
   mbox: {
@@ -302,6 +316,20 @@ const TUTORIAL_DATA = {
       ],
       modes: [],
     },
+    de: {
+      name: 'SCVM (direkt)',
+      desc: 'Direkte Verbindung des SCVM-Reglers mit dem GLT-System über Modbus RTU (RS485). Kein Zwischensteuergerät erforderlich. Jedes SCVM-Gerät hat eine eigene Modbus-Registerkarte.',
+      params: [
+        ['Standard',          'RS485'],
+        ['Protokoll',         'Modbus RTU'],
+        ['Übertragungsrate',  '38400'],
+        ['Parität',           'Even'],
+        ['Datenbits',         '8'],
+        ['Stoppbits',         '1'],
+        ['Modbus-Funktionen', '0x03 (Read HR), 0x04 (Read IR), 0x06 (Write Single), 0x10 (Write Multiple)'],
+      ],
+      modes: [],
+    },
   },
 
   hmi_wifi_ec: {
@@ -342,9 +370,31 @@ const TUTORIAL_DATA = {
  * @returns {string} łańcuch SVG
  */
 function buildTutorialDiagram(type) {
+  const isLuvaq = !!getBrand().controllers; // Flowair ma null, LUVAQ ma tablicę
+
+  // Etykiety lokalizowane
+  const masterLabel = isLuvaq ? 'GLT MASTER' : 'BMS MASTER';
+  const device1 = currentLang === 'de' ? 'Gerät 1' : currentLang === 'en' ? 'Device 1' : 'Urządz. 1';
+  const device2 = currentLang === 'de' ? 'Gerät 2' : currentLang === 'en' ? 'Device 2' : 'Urządz. 2';
+  const directConn = currentLang === 'de' ? 'Direktverbindung'
+    : currentLang === 'en' ? 'Direct connection'
+    : 'połączenie bezpośrednie';
+
+  // Etykieta DRV — dla LUVAQ użyj nazwy z brand.js (np. "SCVM"), dla Flowair "DRV"
+  const drvLbl = (() => {
+    const lbl = (getBrand().controllerLabels || {})['drv'];
+    if (!lbl) return 'DRV';
+    return (typeof lbl === 'string') ? lbl : (lbl[currentLang] || lbl['en'] || 'DRV');
+  })();
+
   if (type === 'tbox' || type === 'tbox_zone') {
     const zone     = type === 'tbox_zone';
-    const label    = zone ? 'T-box Zone' : 'T-box';
+    const ctrlLbl  = zone
+      ? (() => {
+          const lbl = (getBrand().controllerLabels || {})['tbox_zone'];
+          return lbl ? (typeof lbl === 'string' ? lbl : 'T-box Zone') : 'T-box Zone';
+        })()
+      : 'T-box';
     const mainY    = zone ? 58 : 52;
     const mainSize = zone ? 7.5 : 9;
     const modeSpan = zone
@@ -352,56 +402,56 @@ function buildTutorialDiagram(type) {
       : `<tspan x="92" dy="11" font-size="6.5" fill="#1a5a6a">Single/Group</tspan>`;
     return `<svg viewBox="0 0 200 120" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
       <rect x="1" y="41" width="44" height="34" fill="#f7fbfc" stroke="#afd2db" stroke-width="1"/>
-      <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="23" y="49" font-size="8">BMS</tspan><tspan x="23" dy="11" font-size="8">MASTER</tspan></text>
-      <text x="23" y="71" text-anchor="middle" font-size="6.5" font-family="Poppins,sans-serif" fill="#878787">RS485</text>
+      <text text-anchor="middle" font-family="Saira,Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="23" y="49" font-size="8">${masterLabel.split(' ')[0]}</tspan><tspan x="23" dy="11" font-size="8">${masterLabel.split(' ')[1] || ''}</tspan></text>
+      <text x="23" y="71" text-anchor="middle" font-size="6.5" font-family="Saira,Poppins,sans-serif" fill="#878787">RS485</text>
       <line x1="45" y1="58" x2="65" y2="58" stroke="#afd2db" stroke-width="1.2" stroke-dasharray="4,2"/>
       <rect x="65" y="40" width="54" height="36" fill="#afd2db" stroke="#7abfcc" stroke-width="1"/>
-      <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#0d3d4a">
-        <tspan x="92" y="${mainY}" font-size="${mainSize}" font-weight="600">${label}</tspan>${modeSpan}
+      <text text-anchor="middle" font-family="Saira,Poppins,sans-serif" fill="#0d3d4a">
+        <tspan x="92" y="${mainY}" font-size="${mainSize}" font-weight="600">${ctrlLbl}</tspan>${modeSpan}
       </text>
       <line x1="119" y1="58" x2="139" y2="58" stroke="#afd2db" stroke-width="1.2" stroke-dasharray="4,2"/>
-      <text x="145" y="47" text-anchor="middle" font-size="6.5" font-family="Poppins,sans-serif" fill="#878787">RS485</text>
+      <text x="145" y="47" text-anchor="middle" font-size="6.5" font-family="Saira,Poppins,sans-serif" fill="#878787">RS485</text>
       <rect x="139" y="49" width="55" height="18" fill="#f2f2f2" stroke="#bbb" stroke-width="1"/>
-      <text x="166" y="58" text-anchor="middle" dominant-baseline="middle" font-size="7.5" font-family="Poppins,sans-serif" fill="#333">Urządz. 1</text>
+      <text x="166" y="58" text-anchor="middle" dominant-baseline="middle" font-size="7.5" font-family="Saira,Poppins,sans-serif" fill="#333">${device1}</text>
       <line x1="166" y1="67" x2="166" y2="75" stroke="#ccc" stroke-width="1" stroke-dasharray="3,2"/>
       <rect x="139" y="75" width="55" height="18" fill="#f2f2f2" stroke="#bbb" stroke-width="1"/>
-      <text x="166" y="84" text-anchor="middle" dominant-baseline="middle" font-size="7.5" font-family="Poppins,sans-serif" fill="#333">Urządz. 2</text>
+      <text x="166" y="84" text-anchor="middle" dominant-baseline="middle" font-size="7.5" font-family="Saira,Poppins,sans-serif" fill="#333">${device2}</text>
       <line x1="166" y1="93" x2="166" y2="100" stroke="#ccc" stroke-width="1.2" stroke-dasharray="2,2"/>
-      <text x="166" y="111" text-anchor="middle" font-size="10" font-family="Poppins,sans-serif" fill="#aaa">···</text>
+      <text x="166" y="111" text-anchor="middle" font-size="10" font-family="Saira,Poppins,sans-serif" fill="#aaa">···</text>
     </svg>`;
   }
 
   if (type === 'mbox') {
     return `<svg viewBox="0 0 200 120" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
       <rect x="1" y="38" width="44" height="42" fill="#f7fbfc" stroke="#afd2db" stroke-width="1"/>
-      <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="23" y="51" font-size="8">BMS</tspan><tspan x="23" dy="11" font-size="8">MASTER</tspan></text>
-      <text x="23" y="72" text-anchor="middle" font-size="6.5" font-family="Poppins,sans-serif" fill="#878787">Modbus TCP</text>
+      <text text-anchor="middle" font-family="Saira,Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="23" y="51" font-size="8">${masterLabel.split(' ')[0]}</tspan><tspan x="23" dy="11" font-size="8">${masterLabel.split(' ')[1] || ''}</tspan></text>
+      <text x="23" y="72" text-anchor="middle" font-size="6.5" font-family="Saira,Poppins,sans-serif" fill="#878787">Modbus TCP</text>
       <line x1="45" y1="59" x2="65" y2="59" stroke="#a3c1a3" stroke-width="1.2" stroke-dasharray="4,2"/>
       <rect x="65" y="40" width="50" height="36" fill="#afd2db" stroke="#7abfcc" stroke-width="1"/>
-      <text x="90" y="58" text-anchor="middle" dominant-baseline="middle" font-size="9" font-family="Poppins,sans-serif" fill="#0d3d4a" font-weight="600">M-box</text>
+      <text x="90" y="58" text-anchor="middle" dominant-baseline="middle" font-size="9" font-family="Saira,Poppins,sans-serif" fill="#0d3d4a" font-weight="600">M-box</text>
       <line x1="115" y1="58" x2="135" y2="58" stroke="#afd2db" stroke-width="1.2" stroke-dasharray="4,2"/>
-      <text x="141" y="47" text-anchor="middle" font-size="6.5" font-family="Poppins,sans-serif" fill="#878787">RS485</text>
+      <text x="141" y="47" text-anchor="middle" font-size="6.5" font-family="Saira,Poppins,sans-serif" fill="#878787">RS485</text>
       <rect x="135" y="49" width="55" height="18" fill="#f2f2f2" stroke="#bbb" stroke-width="1"/>
-      <text x="162" y="58" text-anchor="middle" dominant-baseline="middle" font-size="7.5" font-family="Poppins,sans-serif" fill="#333">Urządz. 1</text>
+      <text x="162" y="58" text-anchor="middle" dominant-baseline="middle" font-size="7.5" font-family="Saira,Poppins,sans-serif" fill="#333">${device1}</text>
       <line x1="162" y1="67" x2="162" y2="75" stroke="#ccc" stroke-width="1" stroke-dasharray="3,2"/>
       <rect x="135" y="75" width="55" height="18" fill="#f2f2f2" stroke="#bbb" stroke-width="1"/>
-      <text x="162" y="84" text-anchor="middle" dominant-baseline="middle" font-size="7.5" font-family="Poppins,sans-serif" fill="#333">Urządz. 2</text>
+      <text x="162" y="84" text-anchor="middle" dominant-baseline="middle" font-size="7.5" font-family="Saira,Poppins,sans-serif" fill="#333">${device2}</text>
       <line x1="162" y1="93" x2="162" y2="100" stroke="#ccc" stroke-width="1.2" stroke-dasharray="2,2"/>
-      <text x="162" y="111" text-anchor="middle" font-size="10" font-family="Poppins,sans-serif" fill="#aaa">···</text>
+      <text x="162" y="111" text-anchor="middle" font-size="10" font-family="Saira,Poppins,sans-serif" fill="#aaa">···</text>
     </svg>`;
   }
 
   if (type === 'cube_direct') {
     return `<svg viewBox="0 0 200 120" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
       <rect x="1" y="38" width="44" height="44" fill="#f7fbfc" stroke="#afd2db" stroke-width="1"/>
-      <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="23" y="47" font-size="8">BMS</tspan><tspan x="23" dy="10" font-size="8">MASTER</tspan></text>
-      <text x="23" y="69" text-anchor="middle" font-size="6" font-family="Poppins,sans-serif" fill="#878787">RTU/TCP/</text>
-      <text x="23" y="77" text-anchor="middle" font-size="6" font-family="Poppins,sans-serif" fill="#878787">BACnet</text>
+      <text text-anchor="middle" font-family="Saira,Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="23" y="47" font-size="8">${masterLabel.split(' ')[0]}</tspan><tspan x="23" dy="10" font-size="8">${masterLabel.split(' ')[1] || ''}</tspan></text>
+      <text x="23" y="69" text-anchor="middle" font-size="6" font-family="Saira,Poppins,sans-serif" fill="#878787">RTU/TCP/</text>
+      <text x="23" y="77" text-anchor="middle" font-size="6" font-family="Saira,Poppins,sans-serif" fill="#878787">BACnet</text>
       <line x1="45" y1="60" x2="80" y2="60" stroke="#afd2db" stroke-width="1.2" stroke-dasharray="4,2"/>
       <rect x="80" y="38" width="110" height="44" fill="#afd2db" stroke="#7abfcc" stroke-width="1"/>
-      <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#0d3d4a">
+      <text text-anchor="middle" font-family="Saira,Poppins,sans-serif" fill="#0d3d4a">
         <tspan x="135" y="57" font-size="9" font-weight="600">Cube</tspan>
-        <tspan x="135" dy="12" font-size="7">połączenie bezpośrednie</tspan>
+        <tspan x="135" dy="12" font-size="7">${directConn}</tspan>
       </text>
     </svg>`;
   }
@@ -409,18 +459,18 @@ function buildTutorialDiagram(type) {
   if (type === 'drv') {
     return `<svg viewBox="0 0 200 100" width="200" height="100" xmlns="http://www.w3.org/2000/svg">
       <rect x="5" y="33" width="50" height="34" fill="#f7fbfc" stroke="#afd2db" stroke-width="1"/>
-      <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="30" y="42" font-size="8">BMS</tspan><tspan x="30" dy="11" font-size="8">MASTER</tspan></text>
-      <text x="30" y="63" text-anchor="middle" font-size="6.5" font-family="Poppins,sans-serif" fill="#878787">RS485</text>
+      <text text-anchor="middle" font-family="Saira,Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="30" y="42" font-size="8">${masterLabel.split(' ')[0]}</tspan><tspan x="30" dy="11" font-size="8">${masterLabel.split(' ')[1] || ''}</tspan></text>
+      <text x="30" y="63" text-anchor="middle" font-size="6.5" font-family="Saira,Poppins,sans-serif" fill="#878787">RS485</text>
       <line x1="55" y1="50" x2="80" y2="50" stroke="#afd2db" stroke-width="1.2" stroke-dasharray="4,2"/>
       <rect x="80" y="28" width="110" height="44" fill="#afd2db" stroke="#7abfcc" stroke-width="1"/>
-      <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#0d3d4a">
-        <tspan x="135" y="46" font-size="9" font-weight="600">DRV</tspan>
-        <tspan x="135" dy="12" font-size="7">połączenie bezpośrednie</tspan>
+      <text text-anchor="middle" font-family="Saira,Poppins,sans-serif" fill="#0d3d4a">
+        <tspan x="135" y="46" font-size="9" font-weight="600">${drvLbl}</tspan>
+        <tspan x="135" dy="12" font-size="7">${directConn}</tspan>
       </text>
     </svg>`;
   }
 
-  /* HMI Wi-Fi AC / EC */
+  /* HMI Wi-Fi AC / EC — bez zmian (nieużywane przez LUVAQ) */
   const tp = type === 'hmi_wifi_ac' ? 'AC' : 'EC';
   return `<svg viewBox="0 0 200 100" width="200" height="100" xmlns="http://www.w3.org/2000/svg">
     <rect x="5" y="33" width="50" height="34" fill="#f7fbfc" stroke="#afd2db" stroke-width="1"/>
@@ -1520,7 +1570,7 @@ function renderTbox(resultsEl, selectedDevices, mode) {
     const header = document.createElement('div');
     header.className = 'result-block-header';
     header.innerHTML = `
-      <h3>${name}</h3>
+      <h3>${deviceDisplayName(name)}</h3>
       <span class="badge">${mode === 'group'
         ? t('block.addr_modbus_grp', addr, groupNum)
         : t('block.addr_modbus', addr)}</span>
@@ -1562,7 +1612,7 @@ function renderTbox(resultsEl, selectedDevices, mode) {
 
       const header = document.createElement('div');
       header.className = 'result-block-header group-hr-header';
-      header.innerHTML = `<h3>${name}</h3><span class="badge">${t('block.group_badge', groupNum)}</span>`;
+      header.innerHTML = `<h3>${deviceDisplayName(name)}</h3><span class="badge">${t('block.group_badge', groupNum)}</span>`;
       block.appendChild(header);
       block.appendChild(buildRegSection(t('section.hr'), hrGroup, 'group'));
       resultsEl.appendChild(block);
@@ -1652,7 +1702,7 @@ function renderTboxZone(resultsEl, selectedDevices) {
     const header = document.createElement('div');
     header.className = 'result-block-header';
     header.innerHTML = `
-      <h3>${name}</h3>
+      <h3>${deviceDisplayName(name)}</h3>
       <span class="badge">${t('block.addr_zone', addr, zone)}</span>
     `;
     block.appendChild(header);
