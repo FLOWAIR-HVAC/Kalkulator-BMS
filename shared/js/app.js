@@ -407,7 +407,16 @@ function buildTutorialDiagram(type) {
       <line x1="45" y1="58" x2="65" y2="58" stroke="#afd2db" stroke-width="1.2" stroke-dasharray="4,2"/>
       <rect x="65" y="40" width="54" height="36" fill="#afd2db" stroke="#7abfcc" stroke-width="1"/>
       <text text-anchor="middle" font-family="Saira,Poppins,sans-serif" fill="#0d3d4a">
-        <tspan x="92" y="${mainY}" font-size="${mainSize}" font-weight="600">${ctrlLbl}</tspan>${modeSpan}
+        ${(() => {
+          const parts = ctrlLbl.split(' ');
+          if (parts.length >= 2 && ctrlLbl.length > 10) {
+            const l1 = parts[0];
+            const l2 = parts.slice(1).join(' ');
+            return `<tspan x="92" y="${mainY - 4}" font-size="${mainSize}" font-weight="600">${l1}</tspan>` +
+                   `<tspan x="92" dy="10" font-size="${mainSize}" font-weight="600">${l2}</tspan>`;
+          }
+          return `<tspan x="92" y="${mainY}" font-size="${mainSize}" font-weight="600">${ctrlLbl}</tspan>${modeSpan}`;
+        })()}
       </text>
       <line x1="119" y1="58" x2="139" y2="58" stroke="#afd2db" stroke-width="1.2" stroke-dasharray="4,2"/>
       <text x="145" y="47" text-anchor="middle" font-size="6.5" font-family="Saira,Poppins,sans-serif" fill="#878787">RS485</text>
@@ -1744,7 +1753,12 @@ function buildControllerSection(controllerType, mode) {
 
   const blockHeader = document.createElement('div');
   blockHeader.className = 'result-block-header controller-block-header';
-  blockHeader.innerHTML = `<h3>${t('block.ctrl')}</h3><span class="badge">${controllerType === 'tbox_zone' ? 'T-box Zone' : 'T-box'}</span>`;
+  const _tboxBadge = (() => {
+    if (controllerType !== 'tbox_zone') return 'T-box';
+    const lbl = (getBrand().controllerLabels || {})['tbox_zone'];
+    return lbl ? (typeof lbl === 'string' ? lbl : (lbl[currentLang] || lbl['en'] || 'T-box Zone')) : 'T-box Zone';
+  })();
+  blockHeader.innerHTML = `<h3>${t('block.ctrl')}</h3><span class="badge">${_tboxBadge}</span>`;
   body.appendChild(blockHeader);
 
   const irRows = ctrl.ir.map(r => ({

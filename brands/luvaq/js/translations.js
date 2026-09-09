@@ -15,6 +15,7 @@ const TRANSLATIONS = {
     'page.title':    'LUVAQ GLT — Modbus-Registerrechner',
     'page.h1':       'LUVAQ GLT Registerrechner',
     'page.subtitle': 'Berechnung von Modbus-Registeradressen für Geräte an LUVAQ-GLT-Steuerungen',
+    'page.header_title': 'GLT Registerrechner',
 
     /* Formular */
     'form.controller':      'Steuerung',
@@ -106,6 +107,7 @@ const TRANSLATIONS = {
     'page.title':    'LUVAQ GLT — Modbus Register Calculator',
     'page.h1':       'LUVAQ GLT Register Calculator',
     'page.subtitle': 'Modbus register address calculator for devices connected to LUVAQ GLT controllers',
+    'page.header_title': 'GLT Register Calculator',
 
     /* Form */
     'form.controller':      'Controller',

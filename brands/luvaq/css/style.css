@@ -35,6 +35,20 @@ header {
   width: auto;
 }
 
+.header-title {
+  border-left: 1px solid rgba(255,255,255,0.25);
+  padding-left: 16px;
+  margin-left: 16px;
+}
+
+.header-title h1 {
+  font-size: 14px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* ---- Przełącznik języka ---- */
 .lang-switcher {
   position: absolute;

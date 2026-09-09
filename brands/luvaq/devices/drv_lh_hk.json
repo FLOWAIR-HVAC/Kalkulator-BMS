@@ -9,116 +9,116 @@
       "offset": 4, "name": "T3",
       "description": "Temperatura powietrza za wymiennikiem (czujnik T3) [°C×0,1].",
       "description_en": "Supply air temperature after heat exchanger (T3 sensor) [°C×0.1].",
-      "description_de": "Supply air temperature after heat exchanger (T3 sensor) [°C×0.1].",
+      "description_de": "Zulufttemperatur nach dem Wärmetauscher (T3-Sensor) [°C×0,1].",
       "min": -1500, "max": 2000, "unit": "x0.1 °C",
       "values": {"28672": "SHORT_CIRCUIT — zwarcie czujnika", "32767": "PT1000_NC — czujnik niepodłączony"},
       "values_en": {"28672": "SHORT_CIRCUIT", "32767": "PT1000_NC — not connected"},
-      "values_de": {"28672": "SHORT_CIRCUIT", "32767": "PT1000_NC — not connected"}
+      "values_de": {"28672": "KURZSCHLUSS", "32767": "PT1000_NC — nicht angeschlossen"}
     },
     {
       "offset": 5, "name": "T4",
       "description": "Temperatura w pomieszczeniu (czujnik T4) [°C×0,1].",
       "description_en": "Room temperature (T4 sensor) [°C×0.1].",
-      "description_de": "Room temperature (T4 sensor) [°C×0.1].",
+      "description_de": "Raumtemperatur (T4-Sensor) [°C×0,1].",
       "min": -1500, "max": 2000, "unit": "x0.1 °C",
       "values": {"28672": "SHORT_CIRCUIT — zwarcie czujnika", "32767": "PT1000_NC — czujnik niepodłączony"},
       "values_en": {"28672": "SHORT_CIRCUIT", "32767": "PT1000_NC — not connected"},
-      "values_de": {"28672": "SHORT_CIRCUIT", "32767": "PT1000_NC — not connected"}
+      "values_de": {"28672": "KURZSCHLUSS", "32767": "PT1000_NC — nicht angeschlossen"}
     },
     {
       "offset": 6, "name": "FanEff",
       "description": "Aktualna wydajność wentylatora EC [rpm].",
       "description_en": "Current EC fan efficiency [rpm].",
-      "description_de": "Current EC fan efficiency [rpm].",
+      "description_de": "Aktuelle EC-Lüftereffizienz [U/min].",
       "min": 0, "max": 65535, "unit": "RPM"
     },
     {
       "offset": 7, "name": "AntifreezeWarehouseState",
       "description": "Stan ochrony przeciwzamrożeniowej.",
       "description_en": "Antifreeze warehouse status.",
-      "description_de": "Antifreeze warehouse status.",
+      "description_de": "Frostschutz-Lagerstatus.",
       "values": {"0": "NOT_SET — nie ustawiono", "1": "OFF_1 — wyłączona", "2": "ON_2 — włączona"},
       "values_en": {"0": "NOT_SET", "1": "OFF_1 — disabled", "2": "ON_2 — enabled"},
-      "values_de": {"0": "NOT_SET", "1": "OFF_1 — disabled", "2": "ON_2 — enabled"}
+      "values_de": {"0": "NOT_SET", "1": "OFF_1 — deaktiviert", "2": "ON_2 — aktiviert"}
     },
     {
       "offset": 8, "name": "DestStatus",
       "description": "Stan destratyfikacji.",
       "description_en": "Destratification status.",
-      "description_de": "Destratification status.",
+      "description_de": "Status der Destratifikation.",
       "values": {"0": "NOT_SET — nie ustawiono", "1": "OFF_1 — wyłączona", "2": "ON_2 — włączona"},
       "values_en": {"0": "NOT_SET", "1": "OFF_1 — disabled", "2": "ON_2 — enabled"},
-      "values_de": {"0": "NOT_SET", "1": "OFF_1 — disabled", "2": "ON_2 — enabled"}
+      "values_de": {"0": "NOT_SET", "1": "OFF_1 — deaktiviert", "2": "ON_2 — aktiviert"}
     },
     {
       "offset": 9, "name": "FanEcConnect",
       "description": "Status połączenia wentylatora EC.",
       "description_en": "EC fan connection status.",
-      "description_de": "EC fan connection status.",
+      "description_de": "Verbindungsstatus des EC-Lüfters.",
       "values": {"1": "NOT_CONNECTED_1 — niepodłączony", "2": "CONNECTED_2 — podłączony"},
       "values_en": {"1": "NOT_CONNECTED_1 — not connected", "2": "CONNECTED_2 — connected"},
-      "values_de": {"1": "NOT_CONNECTED_1 — not connected", "2": "CONNECTED_2 — connected"}
+      "values_de": {"1": "NOT_CONNECTED_1 — nicht verbunden", "2": "CONNECTED_2 — verbunden"}
     },
     {
       "offset": 10, "name": "FuseStateEC",
       "description": "Stan bezpiecznika wentylatora EC (bity 4–7 = stan bezpiecznika).",
       "description_en": "Fuse state for EC fan (bits 4–7 = fuse condition).",
-      "description_de": "Fuse state for EC fan (bits 4–7 = fuse condition).",
+      "description_de": "Sicherungsstatus für EC-Lüfter (Bits 4–7 = Sicherungszustand).",
       "values": {"0": "NOT_SET", "1": "FUSE_OK — bezpiecznik sprawny", "2": "FUSE_BLOWN — bezpiecznik przepalony"},
       "values_en": {"0": "NOT_SET", "1": "FUSE_OK — fuse OK", "2": "FUSE_BLOWN — fuse blown"},
-      "values_de": {"0": "NOT_SET", "1": "FUSE_OK — fuse OK", "2": "FUSE_BLOWN — fuse blown"}
+      "values_de": {"0": "NOT_SET", "1": "FUSE_OK — Sicherung OK", "2": "FUSE_BLOWN — Sicherung durchgebrannt"}
     },
     {
       "offset": 11, "name": "ValveState",
       "description": "Stan zaworu.",
       "description_en": "Valve state.",
-      "description_de": "Valve state.",
+      "description_de": "Ventilzustand.",
       "values": {"0": "IDLE — stan spoczynku", "1": "ON_1 — otwarty", "2": "OFF_2 — zamknięty"},
       "values_en": {"0": "IDLE", "1": "ON_1 — open", "2": "OFF_2 — closed"},
-      "values_de": {"0": "IDLE", "1": "ON_1 — open", "2": "OFF_2 — closed"}
+      "values_de": {"0": "IDLE", "1": "ON_1 — offen", "2": "OFF_2 — geschlossen"}
     },
     {
       "offset": 12, "name": "PumpcAlarmState",
       "description": "Stan alarmu pompy kondensatu.",
       "description_en": "Drain pump alarm state.",
-      "description_de": "Drain pump alarm state.",
+      "description_de": "Alarmstatus der Kondensatpumpe.",
       "values": {"0": "IDLE — spoczynek", "1": "OFF_1 — wyłączona", "2": "WARNING — ostrzeżenie", "3": "DANGER — alarm"},
       "values_en": {"0": "IDLE", "1": "OFF_1 — disabled", "2": "WARNING", "3": "DANGER"},
-      "values_de": {"0": "IDLE", "1": "OFF_1 — disabled", "2": "WARNING", "3": "DANGER"}
+      "values_de": {"0": "IDLE", "1": "OFF_1 — deaktiviert", "2": "WARNUNG", "3": "GEFAHR"}
     },
     {
       "offset": 13, "name": "PumpcDetect",
       "description": "Detekcja pompy kondensatu.",
       "description_en": "Drain pump detect.",
-      "description_de": "Drain pump detect.",
+      "description_de": "Erkennung der Kondensatpumpe.",
       "values": {"0": "OFF_0 — niewykryta", "1": "ON_1 — wykryta"},
       "values_en": {"0": "OFF_0 — not detected", "1": "ON_1 — detected"},
-      "values_de": {"0": "OFF_0 — not detected", "1": "ON_1 — detected"}
+      "values_de": {"0": "OFF_0 — nicht erkannt", "1": "ON_1 — erkannt"}
     },
     {
       "offset": 14, "name": "PumpcAlarmDuration",
       "description": "Czas trwania alarmu pompy kondensatu [s]. 65535 = nieskończony.",
       "description_en": "Pump drain alarm duration [s]. 65535 = infinite.",
-      "description_de": "Pump drain alarm duration [s]. 65535 = infinite.",
+      "description_de": "Alarmdauer der Kondensatpumpe [s]. 65535 = unendlich.",
       "min": 0, "max": 65534, "unit": "s",
       "values": {"65535": "DELAY_INFINITE — nieskończony"},
       "values_en": {"65535": "DELAY_INFINITE — infinite"},
-      "values_de": {"65535": "DELAY_INFINITE — infinite"}
+      "values_de": {"65535": "DELAY_INFINITE — unendlich"}
     },
     {
       "offset": 15, "name": "PumpcInputState",
       "description": "Stan wejścia VNTLCD_NO pompy kondensatu.",
       "description_en": "Drain pump VNTLCD_NO input state.",
-      "description_de": "Drain pump VNTLCD_NO input state.",
+      "description_de": "Eingangsstatus VNTLCD_NO der Kondensatpumpe.",
       "values": {"0": "NOT_SET", "1": "CLOSE_1 — zamknięty", "2": "OPEN_2 — otwarty"},
       "values_en": {"0": "NOT_SET", "1": "CLOSE_1 — closed", "2": "OPEN_2 — open"},
-      "values_de": {"0": "NOT_SET", "1": "CLOSE_1 — closed", "2": "OPEN_2 — open"}
+      "values_de": {"0": "NOT_SET", "1": "CLOSE_1 — geschlossen", "2": "OPEN_2 — offen"}
     },
     {
       "offset": 16, "name": "PumpcAI_value",
       "description": "Napięcie wejścia analogowego pompy kondensatu [V×0,1].",
       "description_en": "Drain pump VNTLCD_AI voltage [V×0.1]. Range 0–10V.",
-      "description_de": "Drain pump VNTLCD_AI voltage [V×0.1]. Range 0–10V.",
+      "description_de": "Spannung am VNTLCD_AI-Eingang der Kondensatpumpe [V×0,1]. Bereich 0–10 V.",
       "min": 0, "max": 100, "unit": "x0.1 V"
     }
   ],
@@ -128,7 +128,7 @@
       "offset": 4, "name": "WorkMode",
       "description": "Tryb pracy urządzenia — sterowany przez BMS.",
       "description_en": "Device work mode — controlled by BMS.",
-      "description_de": "Device work mode — controlled by BMS.",
+      "description_de": "Betriebsmodus des Geräts — vom BMS gesteuert.",
       "default": 2,
       "values": {
         "0": "NOT_SET — nie ustawiono",
@@ -150,78 +150,78 @@
       },
       "values_de": {
         "0": "NOT_SET",
-        "1": "WM_OFF — device off",
-        "2": "WM_HEAT_AUTO — automatic heating",
-        "3": "WM_HEAT_MANUAL — manual heating",
-        "4": "WM_COOL_AUTO — automatic cooling",
-        "5": "WM_COOL_MANUAL — manual cooling",
-        "6": "WM_VENTILATION — ventilation"
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_HEAT_AUTO — automatisches Heizen",
+        "3": "WM_HEAT_MANUAL — manuelles Heizen",
+        "4": "WM_COOL_AUTO — automatisches Kühlen",
+        "5": "WM_COOL_MANUAL — manuelles Kühlen",
+        "6": "WM_VENTILATION — Lüftung"
       }
     },
     {
       "offset": 5, "name": "FanEffRef",
       "description": "Nastawa wydajności wentylatora EC [%].",
       "description_en": "Fan efficiency setpoint [%].",
-      "description_de": "Fan efficiency setpoint [%].",
+      "description_de": "Lüfterleistungs-Sollwert [%].",
       "min": 0, "max": 100, "unit": "%"
     },
     {
       "offset": 6, "name": "DestEnable",
       "description": "Wymuszenie trybu destratyfikacji.",
       "description_en": "Forcing destratification mode.",
-      "description_de": "Forcing destratification mode.",
+      "description_de": "Erzwingung des Destratifikationsmodus.",
       "default": 1,
       "values": {"0": "NOT_SET — nie ustawiono", "1": "OFF_1 — wyłączone", "2": "ON_2 — włączone"},
       "values_en": {"0": "NOT_SET", "1": "OFF_1 — disabled", "2": "ON_2 — enabled"},
-      "values_de": {"0": "NOT_SET", "1": "OFF_1 — disabled", "2": "ON_2 — enabled"}
+      "values_de": {"0": "NOT_SET", "1": "OFF_1 — deaktiviert", "2": "ON_2 — aktiviert"}
     },
     {
       "offset": 7, "name": "DestTempRef",
       "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1].",
       "description_en": "Target value for destratification mode [K×0.1].",
-      "description_de": "Target value for destratification mode [K×0.1].",
+      "description_de": "Sollwert für den Destratifikationsmodus [K×0,1].",
       "min": 0, "max": 100, "default": 50, "unit": "K×0.1"
     },
     {
       "offset": 9, "name": "ModeAutoFanEffRefMin",
       "description": "Minimalna wydajność wentylatora po osiągnięciu temp. zadanej w trybie AUTO [%].",
       "description_en": "Minimal fan efficiency in AUTO mode [%].",
-      "description_de": "Minimal fan efficiency in AUTO mode [%].",
+      "description_de": "Minimale Lüftereffizienz im AUTO-Modus [%].",
       "min": 0, "max": 100, "default": 30, "unit": "%"
     },
     {
       "offset": 10, "name": "ModeAutoFanEffRefMax",
       "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].",
       "description_en": "Maximal fan efficiency in AUTO mode [%].",
-      "description_de": "Maximal fan efficiency in AUTO mode [%].",
+      "description_de": "Maximale Lüftereffizienz im AUTO-Modus [%].",
       "min": 0, "max": 100, "default": 100, "unit": "%"
     },
     {
       "offset": 11, "name": "ModeManualFanEffRef",
       "description": "Wydajność wentylatora po osiągnięciu temp. zadanej w trybie MANUAL [%].",
       "description_en": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
-      "description_de": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
+      "description_de": "Lüftereffizienz nach Erreichen der Solltemperatur im MANUELL-Modus [%].",
       "min": 0, "max": 100, "unit": "%"
     },
     {
       "offset": 12, "name": "PumpcFanEffRef",
       "description": "Wydajność wentylatora po alarmie pompy kondensatu [%].",
       "description_en": "Fan efficiency after pump condensate alarm [%].",
-      "description_de": "Fan efficiency after pump condensate alarm [%].",
+      "description_de": "Lüftereffizienz nach Kondensatpumpen-Alarm [%].",
       "min": 5, "max": 100, "default": 20, "unit": "%"
     },
     {
       "offset": 13, "name": "PumpcAlarmTimeX",
       "description": "Czas X alarmu pompy kondensatu [s]. Krok 5.",
       "description_en": "Condensate pump alarm time X [s]. Step 5.",
-      "description_de": "Condensate pump alarm time X [s]. Step 5.",
+      "description_de": "Alarmdauer X der Kondensatpumpe [s]. Schritt 5.",
       "min": 15, "max": 300, "default": 15, "unit": "s"
     },
     {
       "offset": 14, "name": "PumpcAlarmTimeY",
       "description": "Czas Y alarmu pompy kondensatu [s]. Krok 15.",
       "description_en": "Condensate pump alarm time Y [s]. Step 15.",
-      "description_de": "Condensate pump alarm time Y [s]. Step 15.",
+      "description_de": "Alarmdauer Y der Kondensatpumpe [s]. Schritt 15.",
       "min": 15, "max": 2100, "default": 480, "unit": "s"
     }
   ],
@@ -231,7 +231,7 @@
       "offset": 4, "name": "WorkMode",
       "description": "Tryb pracy urządzenia — sterowany przez BMS.",
       "description_en": "Device work mode — controlled by BMS.",
-      "description_de": "Device work mode — controlled by BMS.",
+      "description_de": "Betriebsmodus des Geräts — vom BMS gesteuert.",
       "default": 1,
       "values": {
         "0": "NOT_SET — nie ustawiono",
@@ -253,57 +253,57 @@
       },
       "values_de": {
         "0": "NOT_SET",
-        "1": "WM_OFF — device off",
-        "2": "WM_HEAT_AUTO — automatic heating",
-        "3": "WM_HEAT_MANUAL — manual heating",
-        "4": "WM_COOL_AUTO — automatic cooling",
-        "5": "WM_COOL_MANUAL — manual cooling",
-        "6": "WM_VENTILATION — ventilation"
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_HEAT_AUTO — automatisches Heizen",
+        "3": "WM_HEAT_MANUAL — manuelles Heizen",
+        "4": "WM_COOL_AUTO — automatisches Kühlen",
+        "5": "WM_COOL_MANUAL — manuelles Kühlen",
+        "6": "WM_VENTILATION — Lüftung"
       }
     },
     {
       "offset": 5, "name": "AntifreezeWarehouseON",
       "description": "Włączenie/wyłączenie ochrony przeciwzamrożeniowej.",
       "description_en": "Antifreeze work mode enable/disable.",
-      "description_de": "Antifreeze work mode enable/disable.",
+      "description_de": "Frostschutz-Betriebsmodus aktivieren/deaktivieren.",
       "default": 2,
       "values": {"0": "NOT_SET — nie ustawiono", "1": "ON_1 — włączona", "2": "OFF_2 — wyłączona"},
       "values_en": {"0": "NOT_SET", "1": "ON_1 — enabled", "2": "OFF_2 — disabled"},
-      "values_de": {"0": "NOT_SET", "1": "ON_1 — enabled", "2": "OFF_2 — disabled"}
+      "values_de": {"0": "NOT_SET", "1": "ON_1 — aktiviert", "2": "OFF_2 — deaktiviert"}
     },
     {
       "offset": 6, "name": "AntifreezeWarehouseTempRef",
       "description": "Temperatura progowa aktywacji ochrony przeciwzamrożeniowej [°C×0,1].",
       "description_en": "Target temperature to enable antifreeze [°C×0.1].",
-      "description_de": "Target temperature to enable antifreeze [°C×0.1].",
+      "description_de": "Solltemperatur zum Aktivieren des Frostschutzes [°C×0,1].",
       "min": 50, "max": 150, "default": 100, "unit": "°C×0.1"
     },
     {
       "offset": 7, "name": "FanEffRef",
       "description": "Nastawa wydajności wentylatora EC [%].",
       "description_en": "Fan efficiency setpoint [%].",
-      "description_de": "Fan efficiency setpoint [%].",
+      "description_de": "Lüfterleistungs-Sollwert [%].",
       "min": 0, "max": 100, "unit": "%"
     },
     {
       "offset": 8, "name": "TRef",
       "description": "Temperatura zadana [°C×0,1].",
       "description_en": "Target temperature [°C×0.1].",
-      "description_de": "Target temperature [°C×0.1].",
+      "description_de": "Solltemperatur [°C×0,1].",
       "min": 50, "max": 450, "default": 250, "unit": "°C×0.1"
     },
     {
       "offset": 9, "name": "TLeadVal",
       "description": "Wartość wiodącego czujnika temperatury przesyłana przez Modbus [°C×0,1].",
       "description_en": "Lead temperature sensor value transmitted via Modbus [°C×0.1].",
-      "description_de": "Lead temperature sensor value transmitted via Modbus [°C×0.1].",
+      "description_de": "Leittemperatur-Sensorwert über Modbus übermittelt [°C×0,1].",
       "min": -600, "max": 600, "default": 251, "unit": "°C×0.1"
     },
     {
       "offset": 10, "name": "TLeadSensorSelect",
       "description": "Wybór wiodącego czujnika temperatury.",
       "description_en": "Lead sensor selection.",
-      "description_de": "Lead sensor selection.",
+      "description_de": "Auswahl des Leitsensors.",
       "default": 3,
       "values": {
         "0": "NOT_SET — nie ustawiono",
@@ -319,26 +319,26 @@
       },
       "values_de": {
         "0": "NOT_SET",
-        "1": "TLST_LEAD — value via Modbus (TLeadVal)",
-        "2": "TLST_T3 — read only",
-        "3": "TLST_T4 — T4 sensor (room temperature)"
+        "1": "TLST_LEAD — Wert über Modbus (TLeadVal)",
+        "2": "TLST_T3 — nur Lesen",
+        "3": "TLST_T4 — T4-Sensor (Raumtemperatur)"
       }
     },
     {
       "offset": 11, "name": "DestModeForce",
       "description": "Wymuszenie trybu destratyfikacji.",
       "description_en": "Forcing destratification mode.",
-      "description_de": "Forcing destratification mode.",
+      "description_de": "Erzwingung des Destratifikationsmodus.",
       "default": 1,
       "values": {"0": "NOT_SET — nie ustawiono", "1": "OFF_1 — wymuś wyłączenie", "2": "ON_2 — wymuś włączenie"},
       "values_en": {"0": "NOT_SET", "1": "OFF_1 — force off", "2": "ON_2 — force on"},
-      "values_de": {"0": "NOT_SET", "1": "OFF_1 — force off", "2": "ON_2 — force on"}
+      "values_de": {"0": "NOT_SET", "1": "OFF_1 — Erzwingung aus", "2": "ON_2 — Erzwingung ein"}
     },
     {
       "offset": 12, "name": "DestMode",
       "description": "Tryb pracy destratyfikacji.",
       "description_en": "Destratification work mode.",
-      "description_de": "Destratification work mode.",
+      "description_de": "Betriebsmodus der Destratifikation.",
       "default": 1,
       "values": {
         "0": "NOT_SET — nie ustawiono",
@@ -356,69 +356,69 @@
       },
       "values_de": {
         "0": "NOT_SET",
-        "1": "OFF_1 — disabled",
-        "2": "DEST_MD_AUTO_DEPEND — AUTO dependent mode",
-        "3": "DEST_MD_AUTO_INDEPEND — AUTO independent mode",
-        "4": "DEST_MD_THERMO — thermostatic mode"
+        "1": "OFF_1 — deaktiviert",
+        "2": "DEST_MD_AUTO_DEPEND — AUTO abhängiger Modus",
+        "3": "DEST_MD_AUTO_INDEPEND — AUTO unabhängiger Modus",
+        "4": "DEST_MD_THERMO — thermostatischer Modus"
       }
     },
     {
       "offset": 13, "name": "DestTempRef",
       "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1].",
       "description_en": "Target value for destratification mode [K×0.1].",
-      "description_de": "Target value for destratification mode [K×0.1].",
+      "description_de": "Sollwert für den Destratifikationsmodus [K×0,1].",
       "min": 0, "max": 100, "default": 50, "unit": "K×0.1"
     },
     {
       "offset": 15, "name": "ModeAutoFanEffRefMin",
       "description": "Minimalna wydajność wentylatora w trybie AUTO [%].",
       "description_en": "Minimal fan efficiency in AUTO mode [%].",
-      "description_de": "Minimal fan efficiency in AUTO mode [%].",
+      "description_de": "Minimale Lüftereffizienz im AUTO-Modus [%].",
       "min": 0, "max": 100, "unit": "%"
     },
     {
       "offset": 16, "name": "ModeAutoFanEffRefMax",
       "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].",
       "description_en": "Maximal fan efficiency in AUTO mode [%].",
-      "description_de": "Maximal fan efficiency in AUTO mode [%].",
+      "description_de": "Maximale Lüftereffizienz im AUTO-Modus [%].",
       "min": 0, "max": 100, "default": 100, "unit": "%"
     },
     {
       "offset": 17, "name": "ModeManualFanEffRef",
       "description": "Wydajność wentylatora po osiągnięciu temp. zadanej w trybie MANUAL [%].",
       "description_en": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
-      "description_de": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
+      "description_de": "Lüftereffizienz nach Erreichen der Solltemperatur im MANUELL-Modus [%].",
       "min": 0, "max": 100, "unit": "%"
     },
     {
       "offset": 18, "name": "PumpcFanEffRef",
       "description": "Wydajność wentylatora po alarmie pompy kondensatu [%].",
       "description_en": "Fan efficiency after pump condensate alarm [%].",
-      "description_de": "Fan efficiency after pump condensate alarm [%].",
+      "description_de": "Lüftereffizienz nach Kondensatpumpen-Alarm [%].",
       "min": 5, "max": 100, "default": 20, "unit": "%"
     },
     {
       "offset": 19, "name": "PumpcAlarmTimeX",
       "description": "Czas X alarmu pompy kondensatu [s]. Krok 5.",
       "description_en": "Condensate pump alarm time X [s]. Step 5.",
-      "description_de": "Condensate pump alarm time X [s]. Step 5.",
+      "description_de": "Alarmdauer X der Kondensatpumpe [s]. Schritt 5.",
       "min": 15, "max": 300, "default": 15, "unit": "s"
     },
     {
       "offset": 20, "name": "PumpcAlarmTimeY",
       "description": "Czas Y alarmu pompy kondensatu [s]. Krok 15.",
       "description_en": "Condensate pump alarm time Y [s]. Step 15.",
-      "description_de": "Condensate pump alarm time Y [s]. Step 15.",
+      "description_de": "Alarmdauer Y der Kondensatpumpe [s]. Schritt 15.",
       "min": 15, "max": 2100, "default": 480, "unit": "s"
     },
     {
       "offset": 21, "name": "PumpcAlarmRst",
       "description": "Reset alarmu pompy kondensatu.",
       "description_en": "Condensate pump alarm reset.",
-      "description_de": "Condensate pump alarm reset.",
+      "description_de": "Alarm-Reset der Kondensatpumpe.",
       "values": {"0": "OFF_0 — wyłączony", "1": "ON_1 — reset aktywny"},
       "values_en": {"0": "OFF_0 — disabled", "1": "ON_1 — reset active"},
-      "values_de": {"0": "OFF_0 — disabled", "1": "ON_1 — reset active"}
+      "values_de": {"0": "OFF_0 — deaktiviert", "1": "ON_1 — Reset aktiv"}
     }
   ],
 
@@ -427,7 +427,7 @@
       "offset": 4, "name": "WorkMode",
       "description": "Tryb pracy urządzenia w trybie Zone.",
       "description_en": "Device work mode in Zone mode.",
-      "description_de": "Device work mode in Zone mode.",
+      "description_de": "Betriebsmodus des Geräts im Zonenbetrieb.",
       "default": 2,
       "values": {
         "0": "NOT_SET — nie ustawiono",
@@ -449,78 +449,78 @@
       },
       "values_de": {
         "0": "NOT_SET",
-        "1": "WM_OFF — device off",
-        "2": "WM_HEAT_AUTO — automatic heating",
-        "3": "WM_HEAT_MANUAL — manual heating",
-        "4": "WM_COOL_AUTO — automatic cooling",
-        "5": "WM_COOL_MANUAL — manual cooling",
-        "6": "WM_VENTILATION — ventilation"
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_HEAT_AUTO — automatisches Heizen",
+        "3": "WM_HEAT_MANUAL — manuelles Heizen",
+        "4": "WM_COOL_AUTO — automatisches Kühlen",
+        "5": "WM_COOL_MANUAL — manuelles Kühlen",
+        "6": "WM_VENTILATION — Lüftung"
       }
     },
     {
       "offset": 5, "name": "FanEffRef",
       "description": "Nastawa wydajności wentylatora EC [%].",
       "description_en": "Fan efficiency setpoint [%].",
-      "description_de": "Fan efficiency setpoint [%].",
+      "description_de": "Lüfterleistungs-Sollwert [%].",
       "min": 0, "max": 100, "unit": "%"
     },
     {
       "offset": 6, "name": "DestEnable",
       "description": "Wymuszenie trybu destratyfikacji.",
       "description_en": "Forcing destratification mode.",
-      "description_de": "Forcing destratification mode.",
+      "description_de": "Erzwingung des Destratifikationsmodus.",
       "default": 1,
       "values": {"0": "NOT_SET — nie ustawiono", "1": "OFF_1 — wyłączone", "2": "ON_2 — włączone"},
       "values_en": {"0": "NOT_SET", "1": "OFF_1 — disabled", "2": "ON_2 — enabled"},
-      "values_de": {"0": "NOT_SET", "1": "OFF_1 — disabled", "2": "ON_2 — enabled"}
+      "values_de": {"0": "NOT_SET", "1": "OFF_1 — deaktiviert", "2": "ON_2 — aktiviert"}
     },
     {
       "offset": 7, "name": "DestTempRef",
       "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1].",
       "description_en": "Target value for destratification mode [K×0.1].",
-      "description_de": "Target value for destratification mode [K×0.1].",
+      "description_de": "Sollwert für den Destratifikationsmodus [K×0,1].",
       "min": 0, "max": 100, "default": 50, "unit": "K×0.1"
     },
     {
       "offset": 9, "name": "ModeAutoFanEffRefMin",
       "description": "Minimalna wydajność wentylatora w trybie AUTO [%].",
       "description_en": "Minimal fan efficiency in AUTO mode [%].",
-      "description_de": "Minimal fan efficiency in AUTO mode [%].",
+      "description_de": "Minimale Lüftereffizienz im AUTO-Modus [%].",
       "min": 0, "max": 100, "default": 30, "unit": "%"
     },
     {
       "offset": 10, "name": "ModeAutoFanEffRefMax",
       "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].",
       "description_en": "Maximal fan efficiency in AUTO mode [%].",
-      "description_de": "Maximal fan efficiency in AUTO mode [%].",
+      "description_de": "Maximale Lüftereffizienz im AUTO-Modus [%].",
       "min": 0, "max": 100, "default": 100, "unit": "%"
     },
     {
       "offset": 11, "name": "ModeManualFanEffRef",
       "description": "Wydajność wentylatora po osiągnięciu temp. zadanej w trybie MANUAL [%].",
       "description_en": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
-      "description_de": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
+      "description_de": "Lüftereffizienz nach Erreichen der Solltemperatur im MANUELL-Modus [%].",
       "min": 0, "max": 100, "unit": "%"
     },
     {
       "offset": 12, "name": "PumpcFanEffRef",
       "description": "Wydajność wentylatora po alarmie pompy kondensatu [%].",
       "description_en": "Fan efficiency after pump condensate alarm [%].",
-      "description_de": "Fan efficiency after pump condensate alarm [%].",
+      "description_de": "Lüftereffizienz nach Kondensatpumpen-Alarm [%].",
       "min": 5, "max": 100, "default": 20, "unit": "%"
     },
     {
       "offset": 13, "name": "PumpcAlarmTimeX",
       "description": "Czas X alarmu pompy kondensatu [s]. Krok 5.",
       "description_en": "Condensate pump alarm time X [s]. Step 5.",
-      "description_de": "Condensate pump alarm time X [s]. Step 5.",
+      "description_de": "Alarmdauer X der Kondensatpumpe [s]. Schritt 5.",
       "min": 15, "max": 300, "default": 15, "unit": "s"
     },
     {
       "offset": 14, "name": "PumpcAlarmTimeY",
       "description": "Czas Y alarmu pompy kondensatu [s]. Krok 15.",
       "description_en": "Condensate pump alarm time Y [s]. Step 15.",
-      "description_de": "Condensate pump alarm time Y [s]. Step 15.",
+      "description_de": "Alarmdauer Y der Kondensatpumpe [s]. Schritt 15.",
       "min": 15, "max": 2100, "default": 480, "unit": "s"
     }
   ]

@@ -11,7 +11,7 @@
       "min": -500,
       "max": 1000,
       "unit": "x0.1 °C",
-      "description_de": "Ceiling temperature (T3 sensor)."
+      "description_de": "Deckentemperatur (T3-Sensor)."
     },
     {
       "offset": 5,
@@ -21,7 +21,7 @@
       "min": -500,
       "max": 1000,
       "unit": "x0.1 °C",
-      "description_de": "Room temperature (T4 sensor)."
+      "description_de": "Raumtemperatur (T4-Sensor)."
     },
     {
       "offset": 6,
@@ -40,12 +40,12 @@
         "34..66": "Speed 2 (FAN_SPEED2)",
         "67..100": "Speed 3 (FAN_SPEED3)"
       },
-      "description_de": "Fan speed (3-speed AC fan).",
+      "description_de": "Lüftergeschwindigkeit (3-stufiger AC-Lüfter).",
       "values_de": {
-        "0": "Off (FAN_SPEED0)",
-        "1..33": "Speed 1 (FAN_SPEED1)",
-        "34..66": "Speed 2 (FAN_SPEED2)",
-        "67..100": "Speed 3 (FAN_SPEED3)"
+        "0": "Aus (FAN_SPEED0)",
+        "1..33": "Stufe 1 (FAN_SPEED1)",
+        "34..66": "Stufe 2 (FAN_SPEED2)",
+        "67..100": "Stufe 3 (FAN_SPEED3)"
       }
     },
     {
@@ -61,10 +61,10 @@
         "1": "Normal mode",
         "2": "Antifreeze active — parameters overwritten (ALARM)"
       },
-      "description_de": "Antifreeze protection state.",
+      "description_de": "Status der Frostschutzfunktion.",
       "values_de": {
-        "1": "Normal mode",
-        "2": "Antifreeze active — parameters overwritten (ALARM)"
+        "1": "Normalbetrieb",
+        "2": "Frostschutz aktiv — Parameter überschrieben (ALARM)"
       }
     },
     {
@@ -80,10 +80,10 @@
         "1": "Condition not met — destratification inactive",
         "2": "Condition met — destratification active"
       },
-      "description_de": "Destratification state.",
+      "description_de": "Status der Destratifikation.",
       "values_de": {
-        "1": "Condition not met — destratification inactive",
-        "2": "Condition met — destratification active"
+        "1": "Bedingung nicht erfüllt — Destratifikation inaktiv",
+        "2": "Bedingung erfüllt — Destratifikation aktiv"
       }
     },
     {
@@ -99,10 +99,10 @@
         "1": "Overheat alarm — parameters overwritten (ALARM)",
         "2": "Normal work"
       },
-      "description_de": "Thermal contact state. When = 1: FanEffRef → 100, ElectricHeaterPTCPower → 0 (overheating protection).",
+      "description_de": "Status des Thermokontakts. Bei = 1: FanEffRef → 100, ElectricHeaterPTCPower → 0 (Überhitzungsschutz).",
       "values_de": {
-        "1": "Overheat alarm — parameters overwritten (ALARM)",
-        "2": "Normal work"
+        "1": "Überhitzungsalarm — Parameter überschrieben (ALARM)",
+        "2": "Normalbetrieb"
       }
     },
     {
@@ -120,11 +120,11 @@
         "1": "Working",
         "2": "Blown (ALARM)"
       },
-      "description_de": "Fan fuse state (EC/3V/roof fans, bits). Example: 0x100 = 3V fan OK.",
+      "description_de": "Status der Lüftersicherung (EC/3V/Dachventilatoren, Bits). Beispiel: 0x100 = 3V-Lüfter OK.",
       "values_de": {
-        "0": "(read only)",
-        "1": "Working",
-        "2": "Blown (ALARM)"
+        "0": "(nur Lesen)",
+        "1": "In Betrieb",
+        "2": "Durchgebrannt (ALARM)"
       }
     },
     {
@@ -144,12 +144,12 @@
         "3": "Stage 2",
         "4": "Stage 3"
       },
-      "description_de": "PTC electric heater power. LEO EL L (SW3.5=K1) or LEO EL S (SW3.5=K2).",
+      "description_de": "Leistung des elektrischen PTC-Heizelements. LEO EL L (SW3.5=K1) oder LEO EL S (SW3.5=K2).",
       "values_de": {
-        "1": "Off",
-        "2": "Stage 1",
-        "3": "Stage 2",
-        "4": "Stage 3"
+        "1": "Aus",
+        "2": "Stufe 1",
+        "3": "Stufe 2",
+        "4": "Stufe 3"
       }
     },
     {
@@ -165,10 +165,10 @@
         "1": "LEO EL S (2 heating stages)",
         "2": "LEO EL L (3 heating stages)"
       },
-      "description_de": "Electric heater type.",
+      "description_de": "Typ des Elektroheizgeräts.",
       "values_de": {
-        "1": "LEO EL S (2 heating stages)",
-        "2": "LEO EL L (3 heating stages)"
+        "1": "LEO EL S (2 Heizstufen)",
+        "2": "LEO EL L (3 Heizstufen)"
       }
     }
   ],
@@ -194,14 +194,14 @@
       },
       "description": "Tryb pracy urządzenia — sterowany przez BMS. Dostępne tryby zależą od typu urządzenia.",
       "description_en": "Device operating mode — controlled by BMS. Available modes depend on device type.",
-      "description_de": "Device operating mode — controlled by BMS. Available modes depend on device type.",
+      "description_de": "Betriebsmodus des Geräts — vom BMS gesteuert.",
       "values_de": {
-        "0": "WM_TS — read-only",
-        "1": "WM_OFF — device off",
-        "2": "WM_AUTO — automatic mode",
-        "3": "WM_HEAT — heating mode",
-        "4": "WM_VENT — ventilation",
-        "5": "WM_RAW — raw mode"
+        "0": "WM_TS — nur Lesen",
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_AUTO — automatischer Modus",
+        "3": "WM_HEAT — Heizbetrieb",
+        "4": "WM_VENT — Lüftung",
+        "5": "WM_RAW — Rohbetrieb"
       }
     },
     {
@@ -217,10 +217,10 @@
       },
       "description": "Włączenie/wyłączenie ochrony przeciwzamrożeniowej pomieszczenia. Gdy aktywna, urządzenie utrzymuje temperaturę powyżej progu AntifreezeWareHouseTempRef.",
       "description_en": "Enable/disable warehouse antifreeze protection. When active, the device maintains temperature above the AntifreezeWareHouseTempRef threshold.",
-      "description_de": "Enable/disable warehouse antifreeze protection. When active, the device maintains temperature above the AntifreezeWareHouseTempRef threshold.",
+      "description_de": "Lager-Frostschutz aktivieren/deaktivieren. Bei aktiver Funktion hält das Gerät die Temperatur über dem AntifreezeWareHouseTempRef-Schwellwert.",
       "values_de": {
-        "1": "WM_ON — enabled",
-        "2": "WM_OFF — disabled"
+        "1": "WM_ON — aktiviert",
+        "2": "WM_OFF — deaktiviert"
       }
     },
     {
@@ -231,7 +231,7 @@
       "unit": "°C×0.1",
       "description": "Temperatura progowa ochrony przeciwzamrożeniowej pomieszczenia (x0,1 degC). Poniżej tej wartości aktywuje się grzanie zabezpieczające.",
       "description_en": "Warehouse antifreeze temperature threshold (x0.1 degC). Below this value, the protective heating is activated.",
-      "description_de": "Warehouse antifreeze temperature threshold (x0.1 degC). Below this value, the protective heating is activated."
+      "description_de": "Temperatur-Schwellwert für den Lager-Frostschutz (×0,1 °C). Unterhalb dieses Wertes wird die Schutzheizung aktiviert."
     },
     {
       "offset": 7,
@@ -241,7 +241,7 @@
       "unit": "%",
       "description": "Wentylator AC 3-biegowy: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3)",
       "description_en": "3-speed AC fan: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)",
-      "description_de": "3-speed AC fan: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)"
+      "description_de": "3-stufiger AC-Lüfter: 0=aus (FAN_SPEED0), 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3"
     },
     {
       "offset": 8,
@@ -251,7 +251,7 @@
       "unit": "°C×0.1",
       "description": "Temperatura zadana urządzenia (x0,1 degC). Sterownik dąży do utrzymania tej temperatury w trybach automatycznych.",
       "description_en": "Device temperature setpoint (x0.1 degC). The controller tries to maintain this temperature in automatic modes.",
-      "description_de": "Device temperature setpoint (x0.1 degC). The controller tries to maintain this temperature in automatic modes."
+      "description_de": "Temperatursollwert des Geräts (×0,1 °C). Im automatischen Modus versucht der Regler, diese Temperatur zu halten."
     },
     {
       "offset": 9,
@@ -261,7 +261,7 @@
       "unit": "°C×0.1",
       "description": "Wartość temperatury wiodącej podawana przez BMS przez Modbus (x0,1 degC). Aktywna gdy TLeadSensorSelect = TSL_TLEAD.",
       "description_en": "Lead temperature value provided by BMS via Modbus (x0.1 degC). Active when TLeadSensorSelect = TSL_TLEAD.",
-      "description_de": "Lead temperature value provided by BMS via Modbus (x0.1 degC). Active when TLeadSensorSelect = TSL_TLEAD."
+      "description_de": "Leittemperaturwert vom BMS über Modbus übermittelt (×0,1 °C). Aktiv wenn TLeadSensorSelect = TSL_TLEAD."
     },
     {
       "offset": 10,
@@ -278,11 +278,11 @@
       },
       "description": "Wybór źródła temperatury wiodącej używanej przez algorytm sterowania.",
       "description_en": "Selection of the lead temperature source used by the control algorithm.",
-      "description_de": "Selection of the lead temperature source used by the control algorithm.",
+      "description_de": "Auswahl der Leittemperaturquelle für den Regelungsalgorithmus.",
       "values_de": {
-        "0": "TSL_TNS — read-only",
-        "1": "TSL_TLEAD — value via Modbus (TLeadVal)",
-        "3": "TSL_T4 — T4 sensor (DRV connector)"
+        "0": "TSL_TNS — nur Lesen",
+        "1": "TSL_TLEAD — Wert über Modbus (TLeadVal)",
+        "3": "TSL_T4 — T4-Sensor (DRV-Anschluss)"
       }
     },
     {
@@ -298,10 +298,10 @@
       },
       "description": "Wymuszenie trybu destratyfikacji (nadpisuje ustawienie DestMode). Pozwala BMS-owi natychmiast włączyć lub wyłączyć destratyfikację.",
       "description_en": "Destratification mode override (overrides the DestMode setting). Allows BMS to immediately enable or disable destratification.",
-      "description_de": "Destratification mode override (overrides the DestMode setting). Allows BMS to immediately enable or disable destratification.",
+      "description_de": "Erzwingung des Destratifikationsmodus (überschreibt DestMode). Ermöglicht dem BMS die sofortige Aktivierung oder Deaktivierung der Destratifikation.",
       "values_de": {
-        "1": "DEST_MDF_OFF — destratification forcing disabled",
-        "2": "DEST_MDF_ON — destratification forcing enabled"
+        "1": "DEST_MDF_OFF — Destratifikationserzwingung deaktiviert",
+        "2": "DEST_MDF_ON — Destratifikationserzwingung aktiviert"
       }
     },
     {
@@ -319,11 +319,11 @@
       },
       "description": "Tryb pracy destratyfikacji. Definiuje czy destratyfikacja działa automatycznie (zależnie lub niezależnie od trybu pracy) czy jest wyłączona.",
       "description_en": "Destratification operating mode. Defines whether destratification operates automatically (dependent on or independent of operating mode) or is disabled.",
-      "description_de": "Destratification operating mode. Defines whether destratification operates automatically (dependent on or independent of operating mode) or is disabled.",
+      "description_de": "Betriebsmodus der Destratifikation. Definiert ob automatisch (abhängig/unabhängig vom Betriebsmodus) oder deaktiviert.",
       "values_de": {
-        "1": "DEST_MD_OFF — destratification disabled",
-        "2": "DEST_MD_AUTO_DEPEND — AUTO dependent on operating mode",
-        "3": "DEST_MD_AUTO_INDEPEND — AUTO independent"
+        "1": "DEST_MD_OFF — deaktiviert",
+        "2": "DEST_MD_AUTO_DEPEND — AUTO abhängig vom Betriebsmodus",
+        "3": "DEST_MD_AUTO_INDEPEND — AUTO unabhängig"
       }
     },
     {
@@ -334,7 +334,7 @@
       "unit": "K×0.1",
       "description": "Próg destratyfikacji: warunek DestTempRef > Td − Tm (Td=T3 sufit, Tm=czujnik prowadzący)",
       "description_en": "Destratification threshold: condition DestTempRef > Td − Tm (Td=T3 ceiling, Tm=lead sensor)",
-      "description_de": "Destratification threshold: condition DestTempRef > Td − Tm (Td=T3 ceiling, Tm=lead sensor)"
+      "description_de": "Destratifikationsschwelle: Bedingung DestTempRef > Td − Tm (Td=T3 Decke, Tm=Leitsensor)"
     },
     {
       "offset": 15,
@@ -353,12 +353,12 @@
         "4": "3 — heating stage 3 (only SW3.5=K1)"
       },
       "description_en": "SW3.5=K1 (3 stages): 1=Off, 2=1heat, 3=2heat, 4=3heat. SW3.5=K2 (2 stages): 1=Off, 2=1heat, 3=2heat, 4=2heat",
-      "description_de": "SW3.5=K1 (3 stages): 1=Off, 2=1heat, 3=2heat, 4=3heat. SW3.5=K2 (2 stages): 1=Off, 2=1heat, 3=2heat, 4=2heat",
+      "description_de": "SW3.5=K1 (3 Stufen): 1=Aus, 2=Heizen 1, 3=Heizen 2, 4=Heizen 3. SW3.5=K2 (2 Stufen): 1=Aus, 2=Heizen 1, 3=Heizen 2.",
       "values_de": {
-        "1": "Off — heating disabled",
-        "2": "1 — heating stage 1",
-        "3": "2 — heating stage 2",
-        "4": "3 — heating stage 3 (only SW3.5=K1)"
+        "1": "Aus — Heizung deaktiviert",
+        "2": "1 — Heizstufe 1",
+        "3": "2 — Heizstufe 2",
+        "4": "3 — Heizstufe 3 (nur SW3.5=K1)"
       }
     },
     {
@@ -369,7 +369,7 @@
       "unit": "%",
       "description": "Prędkość wentylatora w trybie AUTO. AC 3-biegowy: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1, 34–66=bieg 2, 67–100=bieg 3",
       "description_en": "Fan speed in AUTO mode. 3-speed AC fan: 0=off, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3",
-      "description_de": "Fan speed in AUTO mode. 3-speed AC fan: 0=off, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3"
+      "description_de": "Lüftergeschwindigkeit im AUTO-Modus. 3-stufiger AC-Lüfter: 0=aus, 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3"
     },
     {
       "offset": 17,
@@ -379,7 +379,7 @@
       "unit": "%",
       "description": "Prędkość wentylatora w trybie ręcznym. AC 3-biegowy: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1, 34–66=bieg 2, 67–100=bieg 3",
       "description_en": "Fan speed in manual mode. 3-speed AC fan: 0=off, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3",
-      "description_de": "Fan speed in manual mode. 3-speed AC fan: 0=off, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3"
+      "description_de": "Lüftergeschwindigkeit im manuellen Modus. 3-stufiger AC-Lüfter: 0=aus, 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3"
     }
   ],
   "holding_registers_group": [
@@ -404,14 +404,14 @@
       },
       "description": "Tryb pracy urządzenia — sterowany przez BMS. Dostępne tryby zależą od typu urządzenia.",
       "description_en": "Device operating mode — controlled by BMS. Available modes depend on device type.",
-      "description_de": "Device operating mode — controlled by BMS. Available modes depend on device type.",
+      "description_de": "Betriebsmodus des Geräts — vom BMS gesteuert.",
       "values_de": {
-        "0": "WM_TS — read-only",
-        "1": "WM_OFF — device off",
-        "2": "WM_AUTO — automatic mode",
-        "3": "WM_HEAT — heating mode",
-        "4": "WM_VENT — ventilation",
-        "5": "WM_RAW — raw mode"
+        "0": "WM_TS — nur Lesen",
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_AUTO — automatischer Modus",
+        "3": "WM_HEAT — Heizbetrieb",
+        "4": "WM_VENT — Lüftung",
+        "5": "WM_RAW — Rohbetrieb"
       }
     },
     {
@@ -422,7 +422,7 @@
       "unit": "%",
       "description": "Wentylator AC 3-biegowy: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3)",
       "description_en": "3-speed AC fan: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)",
-      "description_de": "3-speed AC fan: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)"
+      "description_de": "3-stufiger AC-Lüfter: 0=aus (FAN_SPEED0), 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3"
     },
     {
       "offset": 6,
@@ -432,7 +432,7 @@
       "unit": "°C×0.1",
       "description": "Temperatura zadana urządzenia (x0,1 degC). Sterownik dąży do utrzymania tej temperatury w trybach automatycznych.",
       "description_en": "Device temperature setpoint (x0.1 degC). The controller tries to maintain this temperature in automatic modes.",
-      "description_de": "Device temperature setpoint (x0.1 degC). The controller tries to maintain this temperature in automatic modes."
+      "description_de": "Temperatursollwert des Geräts (×0,1 °C). Im automatischen Modus versucht der Regler, diese Temperatur zu halten."
     },
     {
       "offset": 7,
@@ -449,11 +449,11 @@
       },
       "description": "Tryb pracy destratyfikacji. Definiuje czy destratyfikacja działa automatycznie (zależnie lub niezależnie od trybu pracy) czy jest wyłączona.",
       "description_en": "Destratification operating mode. Defines whether destratification operates automatically (dependent on or independent of operating mode) or is disabled.",
-      "description_de": "Destratification operating mode. Defines whether destratification operates automatically (dependent on or independent of operating mode) or is disabled.",
+      "description_de": "Betriebsmodus der Destratifikation. Definiert ob automatisch (abhängig/unabhängig vom Betriebsmodus) oder deaktiviert.",
       "values_de": {
-        "1": "DEST_MD_OFF — destratification disabled",
-        "2": "DEST_MD_AUTO_DEPEND — AUTO dependent on operating mode",
-        "3": "DEST_MD_AUTO_INDEPEND — AUTO independent"
+        "1": "DEST_MD_OFF — deaktiviert",
+        "2": "DEST_MD_AUTO_DEPEND — AUTO abhängig vom Betriebsmodus",
+        "3": "DEST_MD_AUTO_INDEPEND — AUTO unabhängig"
       }
     },
     {
@@ -473,12 +473,12 @@
         "4": "3 — heating stage 3 (only SW3.5=K1)"
       },
       "description_en": "SW3.5=K1 (3 stages): 1=Off, 2=1heat, 3=2heat, 4=3heat. SW3.5=K2 (2 stages): 1=Off, 2=1heat, 3=2heat, 4=2heat",
-      "description_de": "SW3.5=K1 (3 stages): 1=Off, 2=1heat, 3=2heat, 4=3heat. SW3.5=K2 (2 stages): 1=Off, 2=1heat, 3=2heat, 4=2heat",
+      "description_de": "SW3.5=K1 (3 Stufen): 1=Aus, 2=Heizen 1, 3=Heizen 2, 4=Heizen 3. SW3.5=K2 (2 Stufen): 1=Aus, 2=Heizen 1, 3=Heizen 2.",
       "values_de": {
-        "1": "Off — heating disabled",
-        "2": "1 — heating stage 1",
-        "3": "2 — heating stage 2",
-        "4": "3 — heating stage 3 (only SW3.5=K1)"
+        "1": "Aus — Heizung deaktiviert",
+        "2": "1 — Heizstufe 1",
+        "3": "2 — Heizstufe 2",
+        "4": "3 — Heizstufe 3 (nur SW3.5=K1)"
       }
     }
   ],
@@ -503,13 +503,13 @@
         "3": "WM_HEAT — manual heating",
         "4": "WM_VENT — ventilation"
       },
-      "description_de": "Work mode.",
+      "description_de": "Betriebsmodus.",
       "values_de": {
-        "0": "WM_TS — local TS regulator",
-        "1": "WM_OFF — off",
-        "2": "WM_AUTO — automatic mode",
-        "3": "WM_HEAT — manual heating",
-        "4": "WM_VENT — ventilation"
+        "0": "WM_TS — lokaler TS-Regler",
+        "1": "WM_OFF — aus",
+        "2": "WM_AUTO — automatischer Modus",
+        "3": "WM_HEAT — manuelles Heizen",
+        "4": "WM_VENT — Lüftung"
       }
     },
     {
@@ -520,7 +520,7 @@
       "min": 0,
       "max": 100,
       "unit": "%",
-      "description_de": "Fan efficiency setting. AC Fan - 3 steps."
+      "description_de": "Lüftereffizienz-Einstellung. AC-Lüfter — 3 Stufen."
     },
     {
       "offset": 6,
@@ -531,7 +531,7 @@
       "max": 100,
       "default": 50,
       "unit": "K×0.1",
-      "description_de": "Target value for launching destratification [K×0.1]."
+      "description_de": "Sollwert zum Auslösen der Destratifikation [K×0,1]."
     },
     {
       "offset": 9,
@@ -550,12 +550,12 @@
         "3": "ON/OFF — 2 heat setting",
         "4": "ON/ON — 3 heat setting"
       },
-      "description_de": "Electric heater power for LEO EL L in manual heating mode (SW3.5=K1).",
+      "description_de": "Elektrische Heizleistung für LEO EL L im manuellen Heizbetrieb (SW3.5=K1).",
       "values_de": {
-        "1": "OFF/OFF — off",
-        "2": "OFF/ON — 1 heat setting",
-        "3": "ON/OFF — 2 heat setting",
-        "4": "ON/ON — 3 heat setting"
+        "1": "AUS/AUS — aus",
+        "2": "AUS/EIN — Heizstufe 1",
+        "3": "EIN/AUS — Heizstufe 2",
+        "4": "EIN/EIN — Heizstufe 3"
       }
     },
     {
@@ -575,12 +575,12 @@
         "3": "ON/ON — 2 heat setting",
         "4": "ON/ON — 2 heat setting"
       },
-      "description_de": "Electric heater power for LEO EL S in manual heating mode (SW3.5=K2).",
+      "description_de": "Elektrische Heizleistung für LEO EL S im manuellen Heizbetrieb (SW3.5=K2).",
       "values_de": {
-        "1": "OFF/OFF — off",
-        "2": "OFF/ON — 1 heat setting",
-        "3": "ON/ON — 2 heat setting",
-        "4": "ON/ON — 2 heat setting"
+        "1": "AUS/AUS — aus",
+        "2": "AUS/EIN — Heizstufe 1",
+        "3": "EIN/EIN — Heizstufe 2",
+        "4": "EIN/EIN — Heizstufe 2"
       }
     },
     {
@@ -591,7 +591,7 @@
       "min": 0,
       "max": 100,
       "unit": "%",
-      "description_de": "Minimal fan efficiency after attaining target temperature in AUTO mode [%]."
+      "description_de": "Minimale Lüftereffizienz nach Erreichen der Solltemperatur im AUTO-Modus [%]."
     },
     {
       "offset": 12,
@@ -601,7 +601,7 @@
       "min": 0,
       "max": 100,
       "unit": "%",
-      "description_de": "Fan efficiency after attaining target temperature in MANUAL mode [%]."
+      "description_de": "Lüftereffizienz nach Erreichen der Solltemperatur im MANUELL-Modus [%]."
     }
   ]
 }
