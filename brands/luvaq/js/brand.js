@@ -19,17 +19,21 @@ window.BRAND_CONFIG = {
   // Whitelist urządzeń — tylko te klucze z DEVICES_DATA są widoczne
   devices: [
     'LEO EC (DRV M)',
+    'LH Premium Style',
     'SLIM (DRV SLIM)',
+    'Factory',
     'LEO EL (DRV EL)',
-    'LH Design (DRV LH HK)', // dodane w TASK_073
+    'LH Design (DRV LH HK)',
   ],
 
   // Aliasy — wyświetlana nazwa w UI
   deviceAliases: {
-    'LEO EC (DRV M)':    'LH Style',
-    'SLIM (DRV SLIM)':   'Elypse',
-    'LEO EL (DRV EL)':  'LH Electra',
-    'LH Design (DRV LH HK)': 'LH Design',
+    'LEO EC (DRV M)':        'LH Style',
+    'LH Premium Style':      'LH Premium Style',
+    'SLIM (DRV SLIM)':       'Elypse',
+    'Factory':               'Factory',
+    'LEO EL (DRV EL)':       'LH Electro',
+    'LH Design (DRV LH HK)':'LH Design',
   },
 
   languages: ['de', 'en'],

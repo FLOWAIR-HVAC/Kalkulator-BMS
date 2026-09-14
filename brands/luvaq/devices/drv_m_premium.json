@@ -1,0 +1,554 @@
+{
+  "name": "LH Premium Style",
+  "description": "Nagrzewnica wodna z wentylatorem EC (płynna regulacja)",
+  "group_priority": 7,
+  "input_registers": [
+    {
+      "offset": 4,
+      "name": "T3",
+      "description": "Temperatura powietrza za wymiennikiem wodnym (czujnik T3).",
+      "description_en": "Supply air temperature after water heat exchanger (T3 sensor).",
+      "min": -500,
+      "max": 1000,
+      "unit": "x0.1 °C",
+      "description_de": "Zulufttemperatur nach dem Wasserwärmetauscher (T3-Sensor)."
+    },
+    {
+      "offset": 5,
+      "name": "T4",
+      "description": "Temperatura w pomieszczeniu (czujnik T4).",
+      "description_en": "Room temperature (T4 sensor).",
+      "min": -500,
+      "max": 1000,
+      "unit": "x0.1 °C",
+      "description_de": "Raumtemperatur (T4-Sensor)."
+    },
+    {
+      "offset": 6,
+      "name": "FanEff",
+      "description": "Wydajność wentylatora EC — prędkość obrotowa [rpm].",
+      "description_en": "EC fan efficiency — rotational speed [rpm].",
+      "min": 0,
+      "max": 3000,
+      "unit": "RPM",
+      "description_de": "EC-Lüftereffizienz — Drehzahl [U/min]."
+    },
+    {
+      "offset": 7,
+      "name": "AntifreezeeState",
+      "description": "Stan ochrony przeciwzamrożeniowej — 8 bitów.",
+      "description_en": "Antifreeze protection state — 8 bits.",
+      "description_de": "Status der Frostschutzfunktion — 8 Bits."
+    },
+    {
+      "offset": 8,
+      "name": "DestStatus",
+      "description": "Stan destratyfikacji: aktywna gdy (DestTempRef > Td–Tm) oraz (Tz > Tm).",
+      "description_en": "Destratification state: active when (DestTempRef > Td–Tm) and (Tz > Tm).",
+      "values": {
+        "1": "Warunek niespełniony — destratyfikacja nieaktywna",
+        "2": "Warunek spełniony — destratyfikacja aktywna"
+      },
+      "values_en": {
+        "1": "Condition not met — destratification inactive",
+        "2": "Condition met — destratification active"
+      },
+      "description_de": "Status der Destratifikation: aktiv wenn (DestTempRef > Td–Tm) und (Tz > Tm).",
+      "values_de": {
+        "1": "Bedingung nicht erfüllt — Destratifikation inaktiv",
+        "2": "Bedingung erfüllt — Destratifikation aktiv"
+      }
+    },
+    {
+      "offset": 9,
+      "name": "FanEcConnect",
+      "description": "Status połączenia wentylatora EC z urządzeniem DRV M.",
+      "description_en": "EC fan connection status with DRV M device.",
+      "values": {
+        "1": "Niepodłączony (ALARM)",
+        "2": "Podłączony"
+      },
+      "values_en": {
+        "1": "Not connected (ALARM)",
+        "2": "Connected"
+      },
+      "description_de": "Verbindungsstatus des EC-Lüfters mit dem DRV M-Gerät.",
+      "values_de": {
+        "1": "Nicht verbunden (ALARM)",
+        "2": "Verbunden"
+      }
+    },
+    {
+      "offset": 10,
+      "name": "FuseState",
+      "description": "Stan bezpiecznika wentylatorów EC/3V/dachowych (bity). Przykład: 0x100 = wentylator 3V OK.",
+      "description_en": "Fan fuse state (EC/3V/roof fans, bits). Example: 0x100 = 3V fan OK.",
+      "values": {
+        "0": "(tylko odczyt)",
+        "1": "Sprawny",
+        "2": "Uszkodzony (ALARM)"
+      },
+      "values_en": {
+        "0": "(read only)",
+        "1": "Working",
+        "2": "Blown (ALARM)"
+      },
+      "description_de": "Status der Lüftersicherung (EC/3V/Dachventilatoren, Bits). Beispiel: 0x100 = 3V-Lüfter OK.",
+      "values_de": {
+        "0": "(nur Lesen)",
+        "1": "In Betrieb",
+        "2": "Durchgebrannt (ALARM)"
+      }
+    },
+    {
+      "offset": 11,
+      "name": "ValveState",
+      "description": "Stan zaworu wodnego.",
+      "description_en": "Water valve state.",
+      "values": {
+        "0": "IDLE — stand-by",
+        "1": "OPEN — otwieranie",
+        "2": "CLOSE — zamykanie"
+      },
+      "values_en": {
+        "0": "IDLE — stand-by",
+        "1": "OPEN — opening",
+        "2": "CLOSE — closing"
+      },
+      "description_de": "Status des Wasserventils.",
+      "values_de": {
+        "0": "IDLE — Bereitschaft",
+        "1": "OPEN — öffnet",
+        "2": "CLOSE — schließt"
+      }
+    }
+  ],
+  "holding_registers_single": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "default": 0,
+      "values": {
+        "0": "WM_DEF — domyślny po resecie",
+        "1": "WM_OFF — urządzenie wyłączone",
+        "2": "WM_HT_AUTO — grzanie automatyczne",
+        "3": "WM_HT_MANUAL — grzanie ręczne",
+        "4": "WM_COOL_AUTO — chłodzenie automatyczne",
+        "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+        "6": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_DEF — default after reset",
+        "1": "WM_OFF — device off",
+        "2": "WM_HT_AUTO — automatic heating",
+        "3": "WM_HT_MANUAL — grzanie ręczne",
+        "4": "WM_COOL_AUTO — chłodzenie automatyczne",
+        "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+        "6": "WM_VENT — ventilation"
+      },
+      "description": "Tryb pracy urządzenia — sterowany przez BMS. Dostępne tryby zależą od typu urządzenia.",
+      "description_en": "Device operating mode — controlled by BMS. Available modes depend on device type.",
+      "description_de": "Betriebsmodus des Geräts — vom BMS gesteuert. Verfügbare Modi hängen vom Gerätetyp ab.",
+      "values_de": {
+        "0": "WM_DEF — Standard nach Reset",
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_HT_AUTO — automatisches Heizen",
+        "3": "WM_HT_MANUAL — manuelles Heizen",
+        "4": "WM_COOL_AUTO — automatisches Kühlen",
+        "5": "WM_COOL_MANUAL — manuelles Kühlen",
+        "6": "WM_VENT — Lüftung"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "AntifreezeWareHouseOn",
+      "values": {
+        "1": "WM_ON — włączony",
+        "2": "WM_OFF — wyłączony"
+      },
+      "values_en": {
+        "1": "WM_ON — enabled",
+        "2": "WM_OFF — disabled"
+      },
+      "description": "Włączenie/wyłączenie ochrony przeciwzamrożeniowej pomieszczenia. Gdy aktywna, urządzenie utrzymuje temperaturę powyżej progu AntifreezeWareHouseTempRef.",
+      "description_en": "Enable/disable warehouse antifreeze protection. When active, the device maintains temperature above the AntifreezeWareHouseTempRef threshold.",
+      "description_de": "Lager-Frostschutz aktivieren/deaktivieren. Bei aktiver Funktion hält das Gerät die Temperatur über dem AntifreezeWareHouseTempRef-Schwellwert.",
+      "values_de": {
+        "1": "WM_ON — aktiviert",
+        "2": "WM_OFF — deaktiviert"
+      }
+    },
+    {
+      "offset": 6,
+      "name": "AntifreezeWareHouseTempRef",
+      "min": 50,
+      "max": 150,
+      "unit": "°C×0.1",
+      "description": "Temperatura progowa ochrony przeciwzamrożeniowej pomieszczenia (x0,1 degC). Poniżej tej wartości aktywuje się grzanie zabezpieczające.",
+      "description_en": "Warehouse antifreeze temperature threshold (x0.1 degC). Below this value, the protective heating is activated.",
+      "description_de": "Temperatur-Schwellwert für den Lager-Frostschutz (×0,1 °C). Unterhalb dieses Wertes wird die Schutzheizung aktiviert."
+    },
+    {
+      "offset": 7,
+      "name": "FanEffRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Nastawa wydajności wentylatora zadawana przez BMS (%). Aktywna w trybie ręcznym lub jako ograniczenie w trybie automatycznym.",
+      "description_en": "Fan efficiency setpoint commanded by BMS (%). Active in manual mode or as a limit in automatic mode.",
+      "description_de": "Lüfterleistungs-Sollwert vom BMS vorgegeben (%). Aktiv im manuellen Modus oder als Begrenzung im AUTO-Modus."
+    },
+    {
+      "offset": 8,
+      "name": "Tref",
+      "min": 50,
+      "max": 450,
+      "unit": "°C×0.1",
+      "description": "Temperatura zadana urządzenia (x0,1 degC). Sterownik dąży do utrzymania tej temperatury w trybach automatycznych.",
+      "description_en": "Device temperature setpoint (x0.1 degC). The controller tries to maintain this temperature in automatic modes.",
+      "description_de": "Temperatursollwert des Geräts (×0,1 °C). Im automatischen Modus versucht der Regler, diese Temperatur zu halten."
+    },
+    {
+      "offset": 9,
+      "name": "TLeadVal",
+      "min": -600,
+      "max": 600,
+      "unit": "°C×0.1",
+      "description": "Wartość temperatury wiodącej podawana przez BMS przez Modbus (x0,1 degC). Aktywna gdy TLeadSensorSelect = TSL_TLEAD.",
+      "description_en": "Lead temperature value provided by BMS via Modbus (x0.1 degC). Active when TLeadSensorSelect = TSL_TLEAD.",
+      "description_de": "Leittemperaturwert vom BMS über Modbus übermittelt (×0,1 °C). Aktiv wenn TLeadSensorSelect = TSL_TLEAD."
+    },
+    {
+      "offset": 10,
+      "name": "TleadSensorSelect",
+      "values": {
+        "0": "TSL_TNS — tylko odczyt",
+        "1": "TSL_TLEAD — wartość przez Modbus",
+        "3": "TSL_T4 — czujnik T4 (powietrze przed wymiennikiem)"
+      },
+      "values_en": {
+        "0": "TSL_TNS — read-only",
+        "1": "TSL_TLEAD — value via Modbus",
+        "3": "TSL_T4 — T4 sensor (air before heat exchanger)"
+      },
+      "description": "Wybór źródła temperatury wiodącej używanej przez algorytm sterowania.",
+      "description_en": "Selection of the lead temperature source used by the control algorithm.",
+      "description_de": "Auswahl der Leittemperaturquelle für den Regelungsalgorithmus.",
+      "values_de": {
+        "0": "TSL_TNS — nur Lesen",
+        "1": "TSL_TLEAD — Wert über Modbus",
+        "3": "TSL_T4 — T4-Sensor (Luft vor dem Wärmetauscher)"
+      }
+    },
+    {
+      "offset": 11,
+      "name": "DestModeForce",
+      "values": {
+        "1": "DEST_MDF_OFF — wymuś wyłączenie",
+        "2": "DEST_MDF_ON — wymuś włączenie"
+      },
+      "values_en": {
+        "1": "DEST_MDF_OFF — force off",
+        "2": "DEST_MDF_ON — force on"
+      },
+      "description": "Wymuszenie trybu destratyfikacji (nadpisuje ustawienie DestMode). Pozwala BMS-owi natychmiast włączyć lub wyłączyć destratyfikację.",
+      "description_en": "Destratification mode override (overrides the DestMode setting). Allows BMS to immediately enable or disable destratification.",
+      "description_de": "Erzwingung des Destratifikationsmodus (überschreibt DestMode). Ermöglicht dem BMS die sofortige Aktivierung oder Deaktivierung der Destratifikation.",
+      "values_de": {
+        "1": "DEST_MDF_OFF — Erzwingung aus",
+        "2": "DEST_MDF_ON — Erzwingung ein"
+      }
+    },
+    {
+      "offset": 12,
+      "name": "DestMode",
+      "values": {
+        "1": "DEST_MD_OFF — wyłączony",
+        "2": "DEST_MD_AUTO_DEPEND — AUTO zależny od trybu pracy",
+        "3": "DEST_MD_AUTO_INDEPEND — AUTO niezależny"
+      },
+      "values_en": {
+        "1": "DEST_MD_OFF — disabled",
+        "2": "DEST_MD_AUTO_DEPEND — AUTO dependent on operating mode",
+        "3": "DEST_MD_AUTO_INDEPEND — AUTO independent"
+      },
+      "description": "Tryb pracy destratyfikacji. Definiuje czy destratyfikacja działa automatycznie (zależnie lub niezależnie od trybu pracy) czy jest wyłączona.",
+      "description_en": "Destratification operating mode. Defines whether destratification operates automatically (dependent on or independent of operating mode) or is disabled.",
+      "description_de": "Betriebsmodus der Destratifikation. Definiert ob automatisch (abhängig/unabhängig vom Betriebsmodus) oder deaktiviert.",
+      "values_de": {
+        "1": "DEST_MD_OFF — deaktiviert",
+        "2": "DEST_MD_AUTO_DEPEND — AUTO abhängig vom Betriebsmodus",
+        "3": "DEST_MD_AUTO_INDEPEND — AUTO unabhängig"
+      }
+    },
+    {
+      "offset": 13,
+      "name": "DestTempRef",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "unit": "K×0.1",
+      "description": "Różnica temperatur (K x0,1) między strefą górną a dolną, powyżej której uruchamia się destratyfikacja.",
+      "description_en": "Temperature difference (K x0.1) between the upper and lower zone above which destratification activates.",
+      "description_de": "Temperaturdifferenz (K×0,1) zwischen oberem und unterem Bereich, ab der die Destratifikation aktiviert wird."
+    },
+    {
+      "offset": 14,
+      "name": "DestStratTimeDelay",
+      "description": "Opóźnienie czasowe (min) przed uruchomieniem destratyfikacji po osiągnięciu progu temperatury.",
+      "description_en": "Time delay (min) before destratification starts after the temperature threshold is reached.",
+      "description_de": "Zeitverzögerung (min) bevor die Destratifikation nach Erreichen des Temperaturschwellwerts startet."
+    },
+    {
+      "offset": 15,
+      "name": "ModeAuto_FanEffRefMin",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Minimalna wydajność wentylatora w trybie AUTO (%). Wentylator nie zejdzie poniżej tej wartości podczas automatycznej regulacji.",
+      "description_en": "Minimum fan efficiency in AUTO mode (%). The fan will not go below this value during automatic control.",
+      "description_de": "Minimale Lüftereffizienz im AUTO-Modus (%)."
+    },
+    {
+      "offset": 16,
+      "name": "ModeAuto_FanEffRefMax",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Maksymalna wydajność wentylatora w trybie AUTO (%). Wentylator nie przekroczy tej wartości podczas automatycznej regulacji.",
+      "description_en": "Maximum fan efficiency in AUTO mode (%). The fan will not exceed this value during automatic control.",
+      "description_de": "Maximale Lüftereffizienz im AUTO-Modus (%)."
+    },
+    {
+      "offset": 17,
+      "name": "ModeManual_FanEffRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Wydajność wentylatora w trybie MANUAL (%). Stała wartość obrotów stosowana gdy sterownik pracuje w trybie ręcznym.",
+      "description_en": "Fan efficiency in MANUAL mode (%). Fixed speed value applied when the controller operates in manual mode.",
+      "description_de": "Lüftereffizienz im MANUELL-Modus (%). Fester Geschwindigkeitswert bei manuellem Betrieb."
+    }
+  ],
+  "holding_registers_group": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "default": 0,
+      "values": {
+        "0": "WM_DEF — domyślny po resecie",
+        "1": "WM_OFF — urządzenie wyłączone",
+        "2": "WM_HT_AUTO — grzanie automatyczne",
+        "3": "WM_HT_MANUAL — grzanie ręczne",
+        "4": "WM_COOL_AUTO — chłodzenie automatyczne",
+        "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+        "6": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_DEF — default after reset",
+        "1": "WM_OFF — device off",
+        "2": "WM_HT_AUTO — automatic heating",
+        "3": "WM_HT_MANUAL — grzanie ręczne",
+        "4": "WM_COOL_AUTO — chłodzenie automatyczne",
+        "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+        "6": "WM_VENT — ventilation"
+      },
+      "description": "Tryb pracy urządzenia — sterowany przez BMS. Dostępne tryby zależą od typu urządzenia.",
+      "description_en": "Device operating mode — controlled by BMS. Available modes depend on device type.",
+      "description_de": "Betriebsmodus des Geräts — vom BMS gesteuert.",
+      "values_de": {
+        "0": "WM_DEF — Standard nach Reset",
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_HT_AUTO — automatisches Heizen",
+        "3": "WM_HT_MANUAL — manuelles Heizen",
+        "4": "WM_COOL_AUTO — automatisches Kühlen",
+        "5": "WM_COOL_MANUAL — manuelles Kühlen",
+        "6": "WM_VENT — Lüftung"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "FanEffRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Nastawa wydajności wentylatora zadawana przez BMS (%). Aktywna w trybie ręcznym lub jako ograniczenie w trybie automatycznym.",
+      "description_en": "Fan efficiency setpoint commanded by BMS (%). Active in manual mode or as a limit in automatic mode.",
+      "description_de": "Lüfterleistungs-Sollwert vom BMS vorgegeben (%). Aktiv im manuellen Modus oder als Begrenzung im AUTO-Modus."
+    },
+    {
+      "offset": 6,
+      "name": "DestModeForce",
+      "values": {
+        "1": "DEST_MDF_OFF — wymuś wyłączenie",
+        "2": "DEST_MDF_ON — wymuś włączenie"
+      },
+      "values_en": {
+        "1": "DEST_MDF_OFF — force off",
+        "2": "DEST_MDF_ON — force on"
+      },
+      "description": "Wymuszenie trybu destratyfikacji (nadpisuje ustawienie DestMode). Pozwala BMS-owi natychmiast włączyć lub wyłączyć destratyfikację.",
+      "description_en": "Destratification mode override (overrides the DestMode setting). Allows BMS to immediately enable or disable destratification.",
+      "description_de": "Erzwingung des Destratifikationsmodus (überschreibt DestMode). Ermöglicht dem BMS die sofortige Aktivierung oder Deaktivierung der Destratifikation.",
+      "values_de": {
+        "1": "DEST_MDF_OFF — Erzwingung aus",
+        "2": "DEST_MDF_ON — Erzwingung ein"
+      }
+    },
+    {
+      "offset": 7,
+      "name": "DestTempRef",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "unit": "K×0.1",
+      "description": "Różnica temperatur (K x0,1) między strefą górną a dolną, powyżej której uruchamia się destratyfikacja.",
+      "description_en": "Temperature difference (K x0.1) between the upper and lower zone above which destratification activates.",
+      "description_de": "Temperaturdifferenz (K×0,1) zwischen oberem und unterem Bereich, ab der die Destratifikation aktiviert wird."
+    },
+    {
+      "offset": 8,
+      "name": "DestStratTimeDelay",
+      "description": "Opóźnienie czasowe (min) przed uruchomieniem destratyfikacji po osiągnięciu progu temperatury.",
+      "description_en": "Time delay (min) before destratification starts after the temperature threshold is reached.",
+      "description_de": "Zeitverzögerung (min) bevor die Destratifikation nach Erreichen des Temperaturschwellwerts startet."
+    },
+    {
+      "offset": 9,
+      "name": "ModeAuto_FanEffRefMin",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Minimalna wydajność wentylatora w trybie AUTO (%). Wentylator nie zejdzie poniżej tej wartości podczas automatycznej regulacji.",
+      "description_en": "Minimum fan efficiency in AUTO mode (%). The fan will not go below this value during automatic control.",
+      "description_de": "Minimale Lüftereffizienz im AUTO-Modus (%)."
+    },
+    {
+      "offset": 10,
+      "name": "ModeAuto_FanEffRefMax",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Maksymalna wydajność wentylatora w trybie AUTO (%). Wentylator nie przekroczy tej wartości podczas automatycznej regulacji.",
+      "description_en": "Maximum fan efficiency in AUTO mode (%). The fan will not exceed this value during automatic control.",
+      "description_de": "Maximale Lüftereffizienz im AUTO-Modus (%)."
+    },
+    {
+      "offset": 11,
+      "name": "ModeManual_FanEffRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Wydajność wentylatora w trybie MANUAL (%). Stała wartość obrotów stosowana gdy sterownik pracuje w trybie ręcznym.",
+      "description_en": "Fan efficiency in MANUAL mode (%). Fixed speed value applied when the controller operates in manual mode.",
+      "description_de": "Lüftereffizienz im MANUELL-Modus (%). Fester Geschwindigkeitswert bei manuellem Betrieb."
+    }
+  ],
+  "description_en": "Water heater with EC fan (continuous regulation)",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy nagrzewnicy EC.",
+      "description_en": "Work mode.",
+      "values": {
+        "0": "WM_DEF — domyślny po resecie",
+        "1": "WM_OFF — wyłączone",
+        "2": "WM_HT_AUTO — grzanie auto",
+        "3": "WM_HT_MANUAL — grzanie ręczne",
+        "4": "WM_COOL_AUTO — chłodzenie auto",
+        "5": "WM_COOL_MANUAL — chłodzenie ręczne",
+        "6": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_DEF — default after reset",
+        "1": "WM_OFF — off",
+        "2": "WM_HT_AUTO — automatic heating",
+        "3": "WM_HT_MANUAL — manual heating",
+        "4": "WM_COOL_AUTO — automatic cooling",
+        "5": "WM_COOL_MANUAL — manual cooling",
+        "6": "WM_VENT — ventilation"
+      },
+      "description_de": "Betriebsmodus.",
+      "values_de": {
+        "0": "WM_DEF — Standard nach Reset",
+        "1": "WM_OFF — aus",
+        "2": "WM_HT_AUTO — automatisches Heizen",
+        "3": "WM_HT_MANUAL — manuelles Heizen",
+        "4": "WM_COOL_AUTO — automatisches Kühlen",
+        "5": "WM_COOL_MANUAL — manuelles Kühlen",
+        "6": "WM_VENT — Lüftung"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "FanEffRef",
+      "description": "Wydajność wentylatora EC [%].",
+      "description_en": "Fan efficiency setting [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description_de": "Lüfterleistungs-Einstellung [%]."
+    },
+    {
+      "offset": 6,
+      "name": "DestEnable",
+      "description": "Wymuszenie trybu destratyfikacji.",
+      "description_en": "Forcing destratification mode.",
+      "values": {
+        "1": "Disabled — wyłączone",
+        "2": "Enabled — włączone"
+      },
+      "values_en": {
+        "1": "Disabled",
+        "2": "Enabled"
+      },
+      "description_de": "Erzwingung des Destratifikationsmodus.",
+      "values_de": {
+        "1": "Deaktiviert",
+        "2": "Aktiviert"
+      }
+    },
+    {
+      "offset": 7,
+      "name": "DestTempRef",
+      "description": "Próg różnicy temperatury aktywujący destratyfikację [K×0,1].",
+      "description_en": "Target value for launching destratification [K×0.1].",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "K×0.1",
+      "description_de": "Sollwert zum Auslösen der Destratifikation [K×0,1]."
+    },
+    {
+      "offset": 9,
+      "name": "ModeAuto_FanEffRefMin",
+      "description": "Minimalna wydajność wentylatora w trybie AUTO [%].",
+      "description_en": "Minimal fan efficiency in AUTO mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description_de": "Minimale Lüftereffizienz im AUTO-Modus [%]."
+    },
+    {
+      "offset": 10,
+      "name": "ModeAuto_FanEffRefMax",
+      "description": "Maksymalna wydajność wentylatora w trybie AUTO [%].",
+      "description_en": "Maximal fan efficiency in AUTO mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description_de": "Maximale Lüftereffizienz im AUTO-Modus [%]."
+    },
+    {
+      "offset": 11,
+      "name": "ModeManual_FanEffRef",
+      "description": "Wydajność wentylatora po osiągnięciu temp. zadanej w trybie MANUAL [%].",
+      "description_en": "Fan efficiency after attaining target temperature in MANUAL mode [%].",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description_de": "Lüftereffizienz nach Erreichen der Solltemperatur im MANUELL-Modus [%]."
+    }
+  ]
+}

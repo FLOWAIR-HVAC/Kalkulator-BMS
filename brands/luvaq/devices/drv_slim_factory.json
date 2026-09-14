@@ -1,0 +1,658 @@
+{
+  "name": "Factory",
+  "description": "Kurtyna powietrzna SLIM",
+  "group_priority": 16,
+  "input_registers": [
+    {
+      "offset": 4,
+      "name": "T3",
+      "description": "Temperatura powietrza za wymiennikiem wodnym (czujnik T3).",
+      "description_en": "Supply air temperature after water heat exchanger (T3 sensor).",
+      "min": -350,
+      "max": 350,
+      "unit": "x0.1 °C",
+      "description_de": "Zulufttemperatur nach dem Wasserwärmetauscher (T3-Sensor)."
+    },
+    {
+      "offset": 5,
+      "name": "T4",
+      "description": "Temperatura powietrza przed wymiennikiem wodnym (czujnik T4).",
+      "description_en": "Air temperature before water heat exchanger (T4 sensor).",
+      "min": -350,
+      "max": 350,
+      "unit": "x0.1 °C",
+      "description_de": "Lufttemperatur vor dem Wasserwärmetauscher (T4-Sensor)."
+    },
+    {
+      "offset": 6,
+      "name": "CurtainFanSpeed",
+      "description": "Prędkość wentylatora kurtyny (AC 3-biegowy: 0=stop, 1–33=bieg1, 34–66=bieg2, 67–100=bieg3).",
+      "description_en": "Curtain fan speed (3-speed AC fan: 0=stop, 1–33=speed 1, 34–66=speed 2, 67–100=speed 3).",
+      "values": {
+        "0": "Wył (FAN_SPEED0)",
+        "1..33": "Bieg 1 (FAN_SPEED1)",
+        "34..66": "Bieg 2 (FAN_SPEED2)",
+        "67..100": "Bieg 3 (FAN_SPEED3)"
+      },
+      "values_en": {
+        "0": "Off (FAN_SPEED0)",
+        "1..33": "Speed 1 (FAN_SPEED1)",
+        "34..66": "Speed 2 (FAN_SPEED2)",
+        "67..100": "Speed 3 (FAN_SPEED3)"
+      },
+      "description_de": "Vorhang-Lüftergeschwindigkeit (3-stufiger AC-Lüfter: 0=Stop, 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3).",
+      "values_de": {
+        "0": "Aus (FAN_SPEED0)",
+        "1..33": "Stufe 1 (FAN_SPEED1)",
+        "34..66": "Stufe 2 (FAN_SPEED2)",
+        "67..100": "Stufe 3 (FAN_SPEED3)"
+      }
+    },
+    {
+      "offset": 7,
+      "name": "ValveState",
+      "description": "Stan zaworu wodnego.",
+      "description_en": "Water valve state.",
+      "values": {
+        "0": "IDLE — stand-by",
+        "1": "OPEN — otwieranie",
+        "2": "CLOSE — zamykanie"
+      },
+      "values_en": {
+        "0": "IDLE — stand-by",
+        "1": "OPEN — opening",
+        "2": "CLOSE — closing"
+      },
+      "description_de": "Status des Wasserventils.",
+      "values_de": {
+        "0": "IDLE — Bereitschaft",
+        "1": "OPEN — öffnet",
+        "2": "CLOSE — schließt"
+      }
+    },
+    {
+      "offset": 8,
+      "name": "HeaterFanSpeed",
+      "description": "Prędkość wentylatora nagrzewnicy (AC 3-biegowy).",
+      "description_en": "Heater fan speed (3-speed AC fan).",
+      "values": {
+        "0": "IDLE — stand-by",
+        "1": "OPEN — otwieranie",
+        "2": "CLOSE — zamykanie"
+      },
+      "values_en": {
+        "0": "IDLE — stand-by",
+        "1": "OPEN — opening",
+        "2": "CLOSE — closing"
+      },
+      "description_de": "Heizgerät-Lüftergeschwindigkeit (3-stufiger AC-Lüfter).",
+      "values_de": {
+        "0": "IDLE — Bereitschaft",
+        "1": "OPEN — öffnet",
+        "2": "CLOSE — schließt"
+      }
+    },
+    {
+      "offset": 9,
+      "name": "ContactDoor",
+      "description": "Stan styku drzwiowego.",
+      "description_en": "Door contact state.",
+      "values": {
+        "1": "DOOR_OPEN — otwarte",
+        "2": "DOOR_CLOSE — zamknięte"
+      },
+      "values_en": {
+        "1": "DOOR_OPEN — open",
+        "2": "DOOR_CLOSE — closed"
+      },
+      "description_de": "Status des Türkontakts.",
+      "values_de": {
+        "1": "DOOR_OPEN — offen",
+        "2": "DOOR_CLOSE — geschlossen"
+      }
+    },
+    {
+      "offset": 10,
+      "name": "HeaterDetect",
+      "description": "Procedura wykrywania nagrzewnicy (ELIS-DUO).",
+      "description_en": "Heater detection procedure (ELIS-DUO).",
+      "values": {
+        "0": "Procedura nie uruchomiona",
+        "1": "Nagrzewnica nieznaleziona",
+        "2": "Nagrzewnica wykryta"
+      },
+      "values_en": {
+        "0": "Detection not started",
+        "1": "Heater not detected",
+        "2": "Heater detected"
+      },
+      "description_de": "Heizgerät-Erkennungsverfahren (ELIS-DUO).",
+      "values_de": {
+        "0": "Erkennung nicht gestartet",
+        "1": "Heizgerät nicht erkannt",
+        "2": "Heizgerät erkannt"
+      }
+    },
+    {
+      "offset": 11,
+      "name": "AntifreezeState",
+      "description": "Stan ochrony przeciwzamrożeniowej — 8 bitów dla poszczególnych trybów.",
+      "description_en": "Antifreeze protection state — 8 bits for individual modes.",
+      "description_de": "Status der Frostschutzfunktion — 8 Bits für einzelne Modi."
+    },
+    {
+      "offset": 12,
+      "name": "FuseState",
+      "description": "Stan bezpiecznika wentylatora 3V (bity 8–11). Przykład: 0x100 = OK, 0x200 = przepalony.",
+      "description_en": "Fan fuse state (bits 8–11). Example: 0x100 = OK, 0x200 = blown.",
+      "values": {
+        "0": "(tylko odczyt)",
+        "1": "Sprawny",
+        "2": "Uszkodzony (ALARM)"
+      },
+      "values_en": {
+        "0": "(read only)",
+        "1": "Working",
+        "2": "Blown (ALARM)"
+      },
+      "description_de": "Status der Lüftersicherung (Bits 8–11). Beispiel: 0x100 = OK, 0x200 = durchgebrannt.",
+      "values_de": {
+        "0": "(nur Lesen)",
+        "1": "In Betrieb",
+        "2": "Durchgebrannt (ALARM)"
+      }
+    },
+    {
+      "offset": 13,
+      "name": "CurtainElectricpower",
+      "description": "Moc elektrycznej nagrzewnicy kurtyny (wyjścia L1/L2 na złączu VALVE).",
+      "description_en": "Curtain electric heater power (L1/L2 outputs on VALVE connector).",
+      "values": {
+        "0": "Wył (L1=OFF, L2=OFF)",
+        "1": "Wł (L1=ON)"
+      },
+      "values_en": {
+        "0": "Off (L1=OFF, L2=OFF)",
+        "1": "On (L1=ON)"
+      },
+      "description_de": "Elektrische Heizleistung des Vorhangs (L1/L2-Ausgänge am VALVE-Anschluss).",
+      "values_de": {
+        "0": "Aus (L1=AUS, L2=AUS)",
+        "1": "Ein (L1=EIN)"
+      }
+    }
+  ],
+  "holding_registers_single": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "values": {
+        "0": "WM_NS — tylko odczyt",
+        "1": "WM_OFF — urządzenie wyłączone",
+        "2": "WM_HEAT — tryb grzania",
+        "3": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_NS — read-only",
+        "1": "WM_OFF — device off",
+        "2": "WM_HEAT — heating mode",
+        "3": "WM_VENT — wentylacja"
+      },
+      "description": "Tryb pracy urządzenia — sterowany przez BMS. Dostępne tryby zależą od typu urządzenia.",
+      "description_en": "Device operating mode — controlled by BMS. Available modes depend on device type.",
+      "description_de": "Betriebsmodus des Geräts — vom BMS gesteuert.",
+      "values_de": {
+        "0": "WM_NS — nur Lesen",
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_HEAT — Heizbetrieb",
+        "3": "WM_VENT — Lüftung"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "CurtainFanSpeedRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Wentylator kurtyny AC 3-biegowy: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3)",
+      "description_en": "Curtain fan AC 3-speed: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)",
+      "description_de": "Vorhang-Lüfter AC 3-stufig: 0=aus (FAN_SPEED0), 1–33=Stufe 1 (FAN_SPEED1), 34–66=Stufe 2 (FAN_SPEED2), 67–100=Stufe 3 (FAN_SPEED3)"
+    },
+    {
+      "offset": 6,
+      "name": "CurtainHeatRef",
+      "values": {
+        "0": "HEAT_NS — tylko odczyt",
+        "1": "HEAT_ON — grzanie włączone",
+        "2": "HEAT_OFF — grzanie wyłączone"
+      },
+      "values_en": {
+        "0": "HEAT_NS — read-only",
+        "1": "HEAT_ON — heating on",
+        "2": "HEAT_OFF — heating off"
+      },
+      "description": "Sterowanie grzaniem kurtyny powietrznej — włącz/wyłącz/tylko odczyt. Definiuje stan nagrzewnicy kurtyny.",
+      "description_en": "Air curtain heating control — on/off/read-only. Defines the curtain heater state.",
+      "description_de": "Heizungssteuerung des Luftvorhangs — ein/aus/nur Lesen.",
+      "values_de": {
+        "0": "HEAT_NS — nur Lesen",
+        "1": "HEAT_ON — Heizung ein",
+        "2": "HEAT_OFF — Heizung aus"
+      }
+    },
+    {
+      "offset": 7,
+      "name": "HeaterFanSpeedRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Wentylator nagrzewnicy AC 3-biegowy: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3)",
+      "description_en": "Heater fan AC 3-speed: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)",
+      "description_de": "Heizgerät-Lüfter AC 3-stufig: 0=aus (FAN_SPEED0), 1–33=Stufe 1 (FAN_SPEED1), 34–66=Stufe 2 (FAN_SPEED2), 67–100=Stufe 3 (FAN_SPEED3)"
+    },
+    {
+      "offset": 8,
+      "name": "HeaterHeatRef",
+      "values": {
+        "0": "HEAT_NS — tylko odczyt",
+        "1": "HEAT_ON — grzanie włączone",
+        "2": "HEAT_OFF — grzanie wyłączone"
+      },
+      "values_en": {
+        "0": "HEAT_NS — read-only",
+        "1": "HEAT_ON — heating on",
+        "2": "HEAT_OFF — heating off"
+      },
+      "description": "Sterowanie grzaniem nagrzewnicy jednostki — włącz/wyłącz/tylko odczyt. Definiuje stan nagrzewnicy głównej.",
+      "description_en": "Unit heater heating control — on/off/read-only. Defines the main heater state.",
+      "description_de": "Heizungssteuerung des Heizgeräts — ein/aus/nur Lesen.",
+      "values_de": {
+        "0": "HEAT_NS — nur Lesen",
+        "1": "HEAT_ON — Heizung ein",
+        "2": "HEAT_OFF — Heizung aus"
+      }
+    },
+    {
+      "offset": 10,
+      "name": "Tref",
+      "min": 50,
+      "max": 450,
+      "unit": "°C×0.1",
+      "description": "Temperatura zadana urządzenia (x0,1 degC). Sterownik dąży do utrzymania tej temperatury w trybach automatycznych.",
+      "description_en": "Device temperature setpoint (x0.1 degC). The controller tries to maintain this temperature in automatic modes.",
+      "description_de": "Temperatursollwert des Geräts (×0,1 °C). Im automatischen Modus versucht der Regler, diese Temperatur zu halten."
+    },
+    {
+      "offset": 11,
+      "name": "TLeadVal",
+      "min": -600,
+      "max": 600,
+      "unit": "°C×0.1",
+      "description": "Wartość temperatury wiodącej podawana przez BMS przez Modbus (x0,1 degC). Aktywna gdy TLeadSensorSelect = TSL_TLEAD.",
+      "description_en": "Lead temperature value provided by BMS via Modbus (x0.1 degC). Active when TLeadSensorSelect = TSL_TLEAD.",
+      "description_de": "Leittemperaturwert vom BMS über Modbus übermittelt (×0,1 °C). Aktiv wenn TLeadSensorSelect = TSL_TLEAD."
+    },
+    {
+      "offset": 12,
+      "name": "TLeadSensorSelect",
+      "values": {
+        "1": "TSL_TLEAD — wartość przez Modbus (TLeadVal)",
+        "3": "TSL_T4 — czujnik T4 (złącze DRV)"
+      },
+      "values_en": {
+        "1": "TSL_TLEAD — value via Modbus (TLeadVal)",
+        "3": "TSL_T4 — T4 sensor (DRV connector)"
+      },
+      "description": "Wybór źródła temperatury wiodącej używanej przez algorytm sterowania.",
+      "description_en": "Selection of the lead temperature source used by the control algorithm.",
+      "description_de": "Auswahl der Leittemperaturquelle für den Regelungsalgorithmus.",
+      "values_de": {
+        "1": "TSL_TLEAD — Wert über Modbus (TLeadVal)",
+        "3": "TSL_T4 — T4-Sensor (DRV-Anschluss)"
+      }
+    },
+    {
+      "offset": 13,
+      "name": "CurtainProgram",
+      "values": {
+        "0": "CURT_PRG_NS — brak wymuszenia",
+        "1": "CURT_PRG_K1 — wymuszenie SW3 na K1",
+        "2": "CURT_PRG_K2 — wymuszenie SW3 na K2"
+      },
+      "values_en": {
+        "0": "CURT_PRG_NS — no override",
+        "1": "CURT_PRG_K1 — force SW3 to K1",
+        "2": "CURT_PRG_K2 — force SW3 to K2"
+      },
+      "description": "Program pracy kurtyny — wybór wymuszonego stanu przełącznika SW3 (K1 / K2 / brak wymuszenia).",
+      "description_en": "Curtain operating program — selects the forced state of switch SW3 (K1 / K2 / no override).",
+      "description_de": "Betriebsprogramm des Vorhangs — wählt den erzwungenen Zustand des Schalters SW3.",
+      "values_de": {
+        "0": "CURT_PRG_NS — keine Überschreibung",
+        "1": "CURT_PRG_K1 — SW3 auf K1 erzwingen",
+        "2": "CURT_PRG_K2 — SW3 auf K2 erzwingen"
+      }
+    },
+    {
+      "offset": 14,
+      "name": "CurtainFanIdleRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Wentylator kurtyny AC 3-biegowy (stand-by): 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3)",
+      "description_en": "Curtain fan AC 3-speed (stand-by): 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)",
+      "description_de": "Vorhang-Lüfter AC 3-stufig (Bereitschaft): 0=aus (FAN_SPEED0), 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3"
+    },
+    {
+      "offset": 15,
+      "name": "HeaterFanIdleRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Wentylator nagrzewnicy AC 3-biegowy (stand-by): 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3)",
+      "description_en": "Heater fan AC 3-speed (stand-by): 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)",
+      "description_de": "Heizgerät-Lüfter AC 3-stufig (Bereitschaft): 0=aus (FAN_SPEED0), 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3"
+    },
+    {
+      "offset": 16,
+      "name": "FanIdleDelay",
+      "min": 0,
+      "max": 65535,
+      "unit": "s",
+      "description": "Opóźnienie stand-by wentylatora w sekundach; 65535 = nieskończone",
+      "description_en": "Fan stand-by delay in seconds; 65535 = infinite",
+      "description_de": "Lüfter-Bereitschaftsverzögerung in Sekunden; 65535 = unendlich."
+    },
+    {
+      "offset": 17,
+      "name": "ValveIdleDelay",
+      "min": 0,
+      "max": 65535,
+      "unit": "s",
+      "description": "Opóźnienie zaworu w trybie stand-by w sekundach; 65535 = nieskończone. Warunek: ValveIdleDelay < FanIdleDelay",
+      "description_en": "Valve stand-by delay in seconds; 65535 = infinite. Constraint: ValveIdleDelay < FanIdleDelay",
+      "description_de": "Ventil-Bereitschaftsverzögerung in Sekunden; 65535 = unendlich. Bedingung: ValveIdleDelay < FanIdleDelay."
+    },
+    {
+      "offset": 18,
+      "name": "AntifreezeWareHouseOn",
+      "values": {
+        "1": "WM_ON — włączony",
+        "2": "WM_OFF — wyłączony"
+      },
+      "values_en": {
+        "1": "WM_ON — enabled",
+        "2": "WM_OFF — disabled"
+      },
+      "description": "Włączenie/wyłączenie ochrony przeciwzamrożeniowej pomieszczenia. Gdy aktywna, urządzenie utrzymuje temperaturę powyżej progu AntifreezeWareHouseTempRef.",
+      "description_en": "Enable/disable warehouse antifreeze protection. When active, the device maintains temperature above the AntifreezeWareHouseTempRef threshold.",
+      "description_de": "Lager-Frostschutz aktivieren/deaktivieren. Bei aktiver Funktion hält das Gerät die Temperatur über dem AntifreezeWareHouseTempRef-Schwellwert.",
+      "values_de": {
+        "1": "WM_ON — aktiviert",
+        "2": "WM_OFF — deaktiviert"
+      }
+    },
+    {
+      "offset": 19,
+      "name": "AntifreezeWareHouseTempRef",
+      "min": 50,
+      "max": 150,
+      "unit": "°C×0.1",
+      "description": "Temperatura progowa ochrony przeciwzamrożeniowej pomieszczenia (x0,1 degC). Poniżej tej wartości aktywuje się grzanie zabezpieczające.",
+      "description_en": "Warehouse antifreeze temperature threshold (x0.1 degC). Below this value, the protective heating is activated.",
+      "description_de": "Temperatur-Schwellwert für den Lager-Frostschutz (×0,1 °C). Unterhalb dieses Wertes wird die Schutzheizung aktiviert."
+    }
+  ],
+  "holding_registers_group": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "values": {
+        "0": "WM_NS — tylko odczyt",
+        "1": "WM_OFF — urządzenie wyłączone",
+        "2": "WM_HEAT — tryb grzania",
+        "3": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_NS — read-only",
+        "1": "WM_OFF — device off",
+        "2": "WM_HEAT — heating mode",
+        "3": "WM_VENT — wentylacja"
+      },
+      "description": "Tryb pracy urządzenia — sterowany przez BMS. Dostępne tryby zależą od typu urządzenia.",
+      "description_en": "Device operating mode — controlled by BMS. Available modes depend on device type.",
+      "description_de": "Betriebsmodus des Geräts — vom BMS gesteuert.",
+      "values_de": {
+        "0": "WM_NS — nur Lesen",
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_HEAT — Heizbetrieb",
+        "3": "WM_VENT — Lüftung"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "CurtainFanSpeedRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Wentylator kurtyny AC 3-biegowy: 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3)",
+      "description_en": "Curtain fan AC 3-speed: 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)",
+      "description_de": "Vorhang-Lüfter AC 3-stufig: 0=aus (FAN_SPEED0), 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3"
+    },
+    {
+      "offset": 6,
+      "name": "CurtainHeatRef",
+      "values": {
+        "0": "HEAT_NS — tylko odczyt",
+        "1": "HEAT_ON — grzanie włączone",
+        "2": "HEAT_OFF — grzanie wyłączone"
+      },
+      "values_en": {
+        "0": "HEAT_NS — read-only",
+        "1": "HEAT_ON — heating on",
+        "2": "HEAT_OFF — heating off"
+      },
+      "description": "Sterowanie grzaniem kurtyny powietrznej — włącz/wyłącz/tylko odczyt. Definiuje stan nagrzewnicy kurtyny.",
+      "description_en": "Air curtain heating control — on/off/read-only. Defines the curtain heater state.",
+      "description_de": "Heizungssteuerung des Luftvorhangs — ein/aus/nur Lesen.",
+      "values_de": {
+        "0": "HEAT_NS — nur Lesen",
+        "1": "HEAT_ON — Heizung ein",
+        "2": "HEAT_OFF — Heizung aus"
+      }
+    },
+    {
+      "offset": 7,
+      "name": "ContactDoor",
+      "values": {
+        "1": "DOOR_OPEN — drzwi otwarte",
+        "2": "DOOR_CLOSE — drzwi zamknięte"
+      },
+      "values_en": {
+        "1": "DOOR_OPEN — door open",
+        "2": "DOOR_CLOSE — door closed"
+      },
+      "description": "Stan styku drzwiowego kurtyny powietrznej. Definiuje czy drzwi są otwarte czy zamknięte.",
+      "description_en": "Air curtain door contact state. Defines whether the door is open or closed.",
+      "description_de": "Status des Türkontakts des Luftvorhangs. Definiert ob die Tür offen oder geschlossen ist.",
+      "values_de": {
+        "1": "DOOR_OPEN — Tür offen",
+        "2": "DOOR_CLOSE — Tür geschlossen"
+      }
+    },
+    {
+      "offset": 8,
+      "name": "CurtainProgram",
+      "values": {
+        "0": "CURT_PRG_NS — brak wymuszenia",
+        "1": "CURT_PRG_K1 — wymuszenie SW3 na K1",
+        "2": "CURT_PRG_K2 — wymuszenie SW3 na K2"
+      },
+      "values_en": {
+        "0": "CURT_PRG_NS — no override",
+        "1": "CURT_PRG_K1 — force SW3 to K1",
+        "2": "CURT_PRG_K2 — force SW3 to K2"
+      },
+      "description": "Program pracy kurtyny — wybór wymuszonego stanu przełącznika SW3 (K1 / K2 / brak wymuszenia).",
+      "description_en": "Curtain operating program — selects the forced state of switch SW3 (K1 / K2 / no override).",
+      "description_de": "Betriebsprogramm des Vorhangs — wählt den erzwungenen Zustand des Schalters SW3.",
+      "values_de": {
+        "0": "CURT_PRG_NS — keine Überschreibung",
+        "1": "CURT_PRG_K1 — SW3 auf K1 erzwingen",
+        "2": "CURT_PRG_K2 — SW3 auf K2 erzwingen"
+      }
+    },
+    {
+      "offset": 9,
+      "name": "CurtainFanIdleRef",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description": "Wentylator kurtyny AC 3-biegowy (stand-by): 0=wyłączony (FAN_SPEED0), 1–33=bieg 1 (FAN_SPEED1), 34–66=bieg 2 (FAN_SPEED2), 67–100=bieg 3 (FAN_SPEED3)",
+      "description_en": "Curtain fan AC 3-speed (stand-by): 0=off (FAN_SPEED0), 1–33=speed 1 (FAN_SPEED1), 34–66=speed 2 (FAN_SPEED2), 67–100=speed 3 (FAN_SPEED3)",
+      "description_de": "Vorhang-Lüfter AC 3-stufig (Bereitschaft): 0=aus (FAN_SPEED0), 1–33=Stufe 1, 34–66=Stufe 2, 67–100=Stufe 3"
+    },
+    {
+      "offset": 10,
+      "name": "FanIdleDelay",
+      "min": 0,
+      "max": 65535,
+      "unit": "s",
+      "description": "Opóźnienie stand-by wentylatora w sekundach; 65535 = nieskończone",
+      "description_en": "Fan stand-by delay in seconds; 65535 = infinite",
+      "description_de": "Lüfter-Bereitschaftsverzögerung in Sekunden; 65535 = unendlich."
+    },
+    {
+      "offset": 11,
+      "name": "ValveIdleDelay",
+      "min": 0,
+      "max": 65535,
+      "unit": "s",
+      "description": "Opóźnienie zaworu w trybie stand-by w sekundach; 65535 = nieskończone. Warunek: ValveIdleDelay < FanIdleDelay",
+      "description_en": "Valve stand-by delay in seconds; 65535 = infinite. Constraint: ValveIdleDelay < FanIdleDelay",
+      "description_de": "Ventil-Bereitschaftsverzögerung in Sekunden; 65535 = unendlich. Bedingung: ValveIdleDelay < FanIdleDelay."
+    }
+  ],
+  "description_en": "SLIM air curtain",
+  "holding_registers_zone": [
+    {
+      "offset": 4,
+      "name": "WorkMode",
+      "description": "Tryb pracy kurtyny powietrznej.",
+      "description_en": "Work mode.",
+      "values": {
+        "0": "WM_TS — lokalny regulator TS",
+        "1": "WM_OFF — wyłączone",
+        "2": "WM_HEAT — ogrzewanie",
+        "3": "WM_VENT — wentylacja"
+      },
+      "values_en": {
+        "0": "WM_TS — local TS regulator",
+        "1": "WM_OFF — device off",
+        "2": "WM_HEAT — heat mode",
+        "3": "WM_VENT — ventilation mode"
+      },
+      "description_de": "Betriebsmodus.",
+      "values_de": {
+        "0": "WM_TS — lokaler TS-Regler",
+        "1": "WM_OFF — Gerät aus",
+        "2": "WM_HEAT — Heizbetrieb",
+        "3": "WM_VENT — Lüftungsbetrieb"
+      }
+    },
+    {
+      "offset": 5,
+      "name": "CurtainFanSpeedRef",
+      "description": "Wymuszenie prędkości wentylatora kurtyny (3 biegi AC).",
+      "description_en": "Forcing fan speed (S1, S2, S3). AC Fan - 3 steps.",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description_de": "Lüftergeschwindigkeit erzwingen (S1, S2, S3). AC-Lüfter — 3 Stufen."
+    },
+    {
+      "offset": 8,
+      "name": "CurtainProgram",
+      "description": "Program pracy kurtyny.",
+      "description_en": "Curtain program setting.",
+      "values": {
+        "0": "CURT_PRG_NS — brak wymuszenia",
+        "1": "CURT_PRG_K1 — SW3=K1 (temp. lub drzwi)",
+        "2": "CURT_PRG_K2 — SW3=K2 (drzwi, potem temp.)"
+      },
+      "values_en": {
+        "0": "CURT_PRG_NS — no forcing",
+        "1": "CURT_PRG_K1 — force SW3 to K1",
+        "2": "CURT_PRG_K2 — force SW3 to K2"
+      },
+      "description_de": "Einstellung des Vorhangprogramms.",
+      "values_de": {
+        "0": "CURT_PRG_NS — keine Erzwingung",
+        "1": "CURT_PRG_K1 — SW3 auf K1 erzwingen",
+        "2": "CURT_PRG_K2 — SW3 auf K2 erzwingen"
+      }
+    },
+    {
+      "offset": 9,
+      "name": "CurtainFanIdleRef",
+      "description": "Prędkość wentylatora kurtyny w trybie czuwania.",
+      "description_en": "Stand-by fan operation speed.",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "description_de": "Bereitschafts-Lüftergeschwindigkeit."
+    },
+    {
+      "offset": 10,
+      "name": "FanIdleDelay",
+      "description": "Opóźnienie włączenia wentylatora w trybie czuwania [s]. 65535 = bez końca.",
+      "description_en": "Time delay of stand-by fan operation [s]. 65535 = infinite.",
+      "min": 0,
+      "max": 65535,
+      "unit": "s",
+      "description_de": "Zeitverzögerung des Bereitschafts-Lüfterbetriebs [s]. 65535 = unendlich."
+    },
+    {
+      "offset": 11,
+      "name": "ValveIdleDelay",
+      "description": "Opóźnienie zamknięcia zaworu w trybie czuwania [s]. Warunek: ValveIdleDelay < FanIdleDelay.",
+      "description_en": "Time delay of valve in stand-by fan operation [s]. Condition: ValveIdleDelay < FanIdleDelay.",
+      "min": 0,
+      "max": 65535,
+      "unit": "s",
+      "description_de": "Zeitverzögerung des Ventils im Bereitschafts-Lüfterbetrieb [s]. Bedingung: ValveIdleDelay < FanIdleDelay."
+    },
+    {
+      "offset": 12,
+      "name": "AntifreezeWaterExchanger",
+      "description": "Ochrona przeciwzamrożeniowa wymiennika wody.",
+      "description_en": "Water exchanger antifreeze state.",
+      "values": {
+        "0": "NOT_SET — nie ustawiono",
+        "1": "ON_1 — włączone",
+        "2": "OFF_2 — wyłączone"
+      },
+      "values_en": {
+        "0": "NOT_SET",
+        "1": "ON_1 — enabled",
+        "2": "OFF_2 — disabled"
+      },
+      "description_de": "Frostschutzstatus des Wasserwärmetauschers.",
+      "values_de": {
+        "0": "NOT_SET",
+        "1": "ON_1 — aktiviert",
+        "2": "OFF_2 — deaktiviert"
+      }
+    },
+    {
+      "offset": 13,
+      "name": "AntifreezeWaterExchangerTempRef",
+      "description": "Temperatura docelowa aktywacji ochrony przeciwzamrożeniowej wymiennika [°C×0,1].",
+      "description_en": "Target temperature to enable water exchanger antifreeze [°C×0.1].",
+      "min": 50,
+      "max": 150,
+      "unit": "°C×0.1",
+      "description_de": "Solltemperatur zum Aktivieren des Wärmetauscher-Frostschutzes [°C×0,1]."
+    }
+  ]
+}
