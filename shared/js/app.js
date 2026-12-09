@@ -332,6 +332,37 @@ const TUTORIAL_DATA = {
     },
   },
 
+  hmi_2: {
+    pl: {
+      name: 'HMI 2.0',
+      desc: 'Ścienny termostat pokojowy BC108 Series do sterowania wentylokonwektorami (FCU). Podłączany bezpośrednio do BMS przez Modbus RTU (RS485). Brak urządzeń podrzędnych — węzeł końcowy magistrali.',
+      params: [
+        ['Standard',            'RS485'],
+        ['Protokół',            'Modbus RTU'],
+        ['Prędkość transmisji', '4800, 9600, 19200'],
+        ['Parzystość',          'Odd'],
+        ['Bity danych',         '8'],
+        ['Bity stopu',          '1'],
+        ['Funkcje Modbus',      '0x03 (Read HR), 0x06 (Write Single), 0x10 (Write Multiple)'],
+      ],
+      modes: [],
+    },
+    en: {
+      name: 'HMI 2.0',
+      desc: 'Wall-mounted room thermostat BC108 Series for fan coil unit (FCU) control. Connected directly to the BMS via Modbus RTU (RS485). No downstream devices — terminal node on the bus.',
+      params: [
+        ['Standard',         'RS485'],
+        ['Protocol',         'Modbus RTU'],
+        ['Baudrate',         '4800, 9600, 19200'],
+        ['Parity',           'Odd'],
+        ['Data bits',        '8'],
+        ['Stop bits',        '1'],
+        ['Modbus functions', '0x03 (Read HR), 0x06 (Write Single), 0x10 (Write Multiple)'],
+      ],
+      modes: [],
+    },
+  },
+
   hmi_wifi_ec: {
     pl: {
       name: 'HMI Wi-Fi EC',
@@ -589,7 +620,7 @@ function updateFormForControllerType() {
   const val = document.getElementById('controllerType').value;
   const isTboxZone = val === 'tbox_zone';
   const isMbox     = val === 'mbox';
-  const isHmiWifi  = val === 'hmi_wifi_ac' || val === 'hmi_wifi_ec';
+  const isHmiWifi  = val === 'hmi_wifi_ac' || val === 'hmi_wifi_ec' || val === 'hmi_2';
   const isDrv        = val === 'drv';
   const isCubeDirect = val === 'cube_direct';
 
@@ -850,6 +881,7 @@ function calculate() {
     return;
   }
   if (controllerType === 'hmi_wifi_ec') { showHmiWifiEcResults(); return; }
+  if (controllerType === 'hmi_2')       { showHmi2Results(); return; }
   if (controllerType === 'drv')         { showDrvResults(); return; }
 
   const err = validateForm();
@@ -950,6 +982,39 @@ function showHmiWifiEcResults() {
 
   document.getElementById('results').style.display = 'block';
   document.querySelector('.form-section').style.display = 'none';
+}
+
+// ============================================================
+// Render: HMI 2.0 (BC108 Series)
+// ============================================================
+function showHmi2Results() {
+  const resultsEl = document.getElementById('results-content');
+  resultsEl.innerHTML = '';
+
+  const block = document.createElement('div');
+  block.className = 'result-block controller-block';
+
+  const header = document.createElement('div');
+  header.className = 'result-block-header controller-block-header';
+  header.innerHTML = '<h3>HMI 2.0</h3><span class="badge">Modbus RTU — FC03 / FC06 / FC16</span>';
+  block.appendChild(header);
+
+  const roRows = Calculator.HMI_2.regs
+    .filter(r => r.rw === 'RO')
+    .map(r => ({ addrDec: r.addr, addrHex: Calculator.toHex(r.addr), name: r.name, reg: r }));
+
+  const rwRows = Calculator.HMI_2.regs
+    .filter(r => r.rw === 'R/W')
+    .map(r => ({ addrDec: r.addr, addrHex: Calculator.toHex(r.addr), name: r.name, reg: r }));
+
+  if (roRows.length > 0) block.appendChild(buildRegSection(t('section.ir'), roRows));
+  if (rwRows.length > 0) block.appendChild(buildRegSection(t('section.hr_rw'), rwRows));
+
+  resultsEl.appendChild(block);
+
+  document.getElementById('results').style.display = 'block';
+  document.querySelector('.form-section').style.display = 'none';
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
 }
 
 // ============================================================
