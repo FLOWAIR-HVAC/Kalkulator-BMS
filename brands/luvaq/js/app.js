@@ -335,11 +335,11 @@ const TUTORIAL_DATA = {
   hmi_2: {
     pl: {
       name: 'HMI 2.0',
-      desc: 'Ścienny termostat pokojowy BC108 Series do sterowania wentylokonwektorami (FCU). Podłączany bezpośrednio do BMS przez Modbus RTU (RS485). Brak urządzeń podrzędnych — węzeł końcowy magistrali.',
+      desc: 'Ścienny termostat pokojowy do sterowania urządzeniami AC i EC. Podłączany bezpośrednio do BMS przez Modbus RTU (RS485). Brak urządzeń podrzędnych — węzeł końcowy magistrali.',
       params: [
         ['Standard',            'RS485'],
         ['Protokół',            'Modbus RTU'],
-        ['Prędkość transmisji', '4800, 9600, 19200'],
+        ['Prędkość transmisji', '4800, 9600, 19200, 38400'],
         ['Parzystość',          'Odd'],
         ['Bity danych',         '8'],
         ['Bity stopu',          '1'],
@@ -349,11 +349,11 @@ const TUTORIAL_DATA = {
     },
     en: {
       name: 'HMI 2.0',
-      desc: 'Wall-mounted room thermostat BC108 Series for fan coil unit (FCU) control. Connected directly to the BMS via Modbus RTU (RS485). No downstream devices — terminal node on the bus.',
+      desc: 'Wall-mounted room thermostat for controlling AC and EC units. Connected directly to the BMS via Modbus RTU (RS485). No downstream devices — terminal node on the bus.',
       params: [
         ['Standard',         'RS485'],
         ['Protocol',         'Modbus RTU'],
-        ['Baudrate',         '4800, 9600, 19200'],
+        ['Baudrate',         '4800, 9600, 19200, 38400'],
         ['Parity',           'Odd'],
         ['Data bits',        '8'],
         ['Stop bits',        '1'],
@@ -511,7 +511,10 @@ function buildTutorialDiagram(type) {
   }
 
   /* HMI Wi-Fi AC / EC — bez zmian (nieużywane przez LUVAQ) */
-  const tp = type === 'hmi_wifi_ac' ? 'AC' : 'EC';
+  // Etykieta bloku termostatu na diagramie
+  const hmiLabel = type === 'hmi_2'       ? 'HMI 2.0'
+                 : type === 'hmi_wifi_ac' ? 'HMI Wi-Fi AC'
+                 : 'HMI Wi-Fi EC';
   return `<svg viewBox="0 0 200 100" width="200" height="100" xmlns="http://www.w3.org/2000/svg">
     <rect x="5" y="33" width="50" height="34" fill="#f7fbfc" stroke="#afd2db" stroke-width="1"/>
     <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#000" font-weight="600"><tspan x="30" y="42" font-size="8">BMS</tspan><tspan x="30" dy="11" font-size="8">MASTER</tspan></text>
@@ -519,7 +522,7 @@ function buildTutorialDiagram(type) {
     <line x1="55" y1="50" x2="80" y2="50" stroke="#afd2db" stroke-width="1.2" stroke-dasharray="4,2"/>
     <rect x="80" y="28" width="110" height="44" fill="#afd2db" stroke="#7abfcc" stroke-width="1"/>
     <text text-anchor="middle" font-family="Poppins,sans-serif" fill="#0d3d4a">
-      <tspan x="135" y="46" font-size="9" font-weight="600">HMI Wi-Fi ${tp}</tspan>
+      <tspan x="135" y="46" font-size="9" font-weight="600">${hmiLabel}</tspan>
       <tspan x="135" dy="12" font-size="7">termostat pokojowy</tspan>
     </text>
   </svg>`;
@@ -996,19 +999,23 @@ function showHmi2Results() {
 
   const header = document.createElement('div');
   header.className = 'result-block-header controller-block-header';
-  header.innerHTML = '<h3>HMI 2.0</h3><span class="badge">Modbus RTU — FC03 / FC06 / FC16</span>';
+  header.innerHTML = '<h3>HMI 2.0</h3><span class="badge">Modbus RTU</span>';
   block.appendChild(header);
 
-  const roRows = Calculator.HMI_2.regs
-    .filter(r => r.rw === 'RO')
-    .map(r => ({ addrDec: r.addr, addrHex: Calculator.toHex(r.addr), name: r.name, reg: r }));
+  // HMI 2.0 nie posiada Input Registers — wszystkie rejestry to Holding Registers.
+  // Jedna pula posortowana po adresie; rejestry tylko do odczytu oznaczone sufiksem (RO),
+  // bo tabela wyników nie ma kolumny R/W.
+  const hrRows = Calculator.HMI_2.regs
+    .slice()
+    .sort((a, b) => a.addr - b.addr)
+    .map(r => ({
+      addrDec: r.addr,
+      addrHex: Calculator.toHex(r.addr),
+      name:    r.rw === 'RO' ? `${r.name} (RO)` : r.name,
+      reg:     r,
+    }));
 
-  const rwRows = Calculator.HMI_2.regs
-    .filter(r => r.rw === 'R/W')
-    .map(r => ({ addrDec: r.addr, addrHex: Calculator.toHex(r.addr), name: r.name, reg: r }));
-
-  if (roRows.length > 0) block.appendChild(buildRegSection(t('section.ir'), roRows));
-  if (rwRows.length > 0) block.appendChild(buildRegSection(t('section.hr_rw'), rwRows));
+  block.appendChild(buildRegSection('Holding Registers (HR)', hrRows));
 
   resultsEl.appendChild(block);
 

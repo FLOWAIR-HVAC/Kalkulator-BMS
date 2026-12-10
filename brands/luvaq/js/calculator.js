@@ -1048,7 +1048,9 @@ const Calculator = {
 
   HMI_2: {
     regs: [
-      // ── R/W — Holding Registers (FC03 odczyt, FC06/FC16 zapis) ──
+      // Wszystkie rejestry to Holding Registers (FC03 odczyt, FC06/FC16 zapis).
+      // Sterownik NIE posiada Input Registers. rw: 'RO' = HR tylko do odczytu.
+      // Kolejność w tablicy nie ma znaczenia — showHmi2Results() sortuje po addr.
 
       { addr: 0, rw: 'R/W', name: 'FanMode',
         description:    'Tryb pracy wentylatora.',
@@ -1173,7 +1175,7 @@ const Calculator = {
         description_en: 'Auto heating temperature setpoint (×0.1 °C). E.g. 220 = 22.0 °C.',
         min: 210, max: 400, unit: '×0.1 °C' },
 
-      // ── RO — tylko do odczytu ──
+      // ── HR tylko do odczytu ──
 
       { addr: 8, rw: 'RO', name: 'CommunicationCheck',
         description:    'Sprawdzenie komunikacji Modbus (ping). Wartość przełącza między 0 i 1.',
