@@ -410,6 +410,10 @@ button:hover { background: #e8e8e8; }
 .val-item b { color: #000; margin-right: 3px; }
 .range-info { color: #556; }
 .val-desc { color: #888; font-style: italic; font-size: 11px; margin-top: 2px; }
+.bits-list { display: flex; flex-direction: column; gap: 1px; margin-top: 6px; }
+.bits-title { color: #556; font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+.bit-item { color: #445; }
+.bit-item b { color: #000; margin-right: 3px; }
 
 /* ---- Mode badges ---- */
 .mode-tag {

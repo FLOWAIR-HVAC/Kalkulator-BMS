@@ -7,8 +7,8 @@
     {
       "offset": 4,
       "name": "T1",
-      "description": "Temperatura powietrza zewnętrznego (czujnik T1).",
-      "description_en": "Outdoor air temperature (T1 sensor).",
+      "description": "Temperatura powietrza zewnętrznego (czujnik T1). Wartości specjalne: 0x7000 (28672) = zwarcie czujnika, 0x7FFF (32767) = czujnik niepodłączony.",
+      "description_en": "Outdoor air temperature (T1 sensor). Special values: 0x7000 (28672) = sensor short circuit, 0x7FFF (32767) = sensor not connected.",
       "min": -1500,
       "max": 2000,
       "unit": "x0.1 °C"
@@ -16,8 +16,8 @@
     {
       "offset": 5,
       "name": "T3",
-      "description": "Temperatura powietrza za wymiennikiem wodnym (czujnik T3).",
-      "description_en": "Supply air temperature after water heat exchanger (T3 sensor).",
+      "description": "Temperatura powietrza za wymiennikiem wodnym (czujnik T3). Wartości specjalne: 0x7000 (28672) = zwarcie czujnika, 0x7FFF (32767) = czujnik niepodłączony.",
+      "description_en": "Supply air temperature after water heat exchanger (T3 sensor). Special values: 0x7000 (28672) = sensor short circuit, 0x7FFF (32767) = sensor not connected.",
       "min": -1500,
       "max": 2000,
       "unit": "x0.1 °C"
@@ -25,8 +25,8 @@
     {
       "offset": 6,
       "name": "T4",
-      "description": "Temperatura w pomieszczeniu (czujnik T4).",
-      "description_en": "Room temperature (T4 sensor).",
+      "description": "Temperatura w pomieszczeniu (czujnik T4). Wartości specjalne: 0x7000 (28672) = zwarcie czujnika, 0x7FFF (32767) = czujnik niepodłączony.",
+      "description_en": "Room temperature (T4 sensor). Special values: 0x7000 (28672) = sensor short circuit, 0x7FFF (32767) = sensor not connected.",
       "min": -1500,
       "max": 2000,
       "unit": "x0.1 °C"
@@ -34,8 +34,8 @@
     {
       "offset": 7,
       "name": "T5",
-      "description": "Temperatura wymiennika wodnego — rura powrotna (czujnik T5).",
-      "description_en": "Water heat exchanger return pipe temperature (T5 sensor).",
+      "description": "Temperatura wymiennika wodnego — rura powrotna (czujnik T5). Wartości specjalne: 0x7000 (28672) = zwarcie czujnika, 0x7FFF (32767) = czujnik niepodłączony.",
+      "description_en": "Water heat exchanger return pipe temperature (T5 sensor). Special values: 0x7000 (28672) = sensor short circuit, 0x7FFF (32767) = sensor not connected.",
       "min": -1500,
       "max": 2000,
       "unit": "x0.1 °C"
@@ -44,19 +44,109 @@
       "offset": 8,
       "name": "CurtainState1",
       "description": "Rejestr statusu sterownika — bity reprezentują aktywne funkcje i tryby pracy.",
-      "description_en": "Controller status register — bits represent active functions and operating modes."
+      "description_en": "Controller status register — bits represent active functions and operating modes.",
+      "bits": {
+        "0": "WM_OFF — tryb OFF",
+        "1": "WM_VENT — tryb VENT",
+        "2": "WM_HEAT — tryb HEAT",
+        "3": "WM_SMART — tryb SMART",
+        "4": "PROGRAM_K1 — realizowany program K1",
+        "5": "PROGRAM_K2 — realizowany program K2",
+        "6": "PROGRAM_K3 — realizowany program K3",
+        "7": "ADD_HEAT — spełniony warunek dogrzewania",
+        "8": "STANDBY — spełniony warunek czuwania",
+        "9": "PREHEAT — spełniony warunek podgrzewania wstępnego",
+        "10": "AF_WAREHOUSE — ochrona przeciwzamrożeniowa hali",
+        "11": "AF_WATER_EXCHANGER — ochrona przeciwzamrożeniowa wymiennika wodnego",
+        "12": "DOOR_OPEN_FREQ — spełniony warunek detekcji częstotliwości otwierania drzwi",
+        "13": "CurtainState2 > 0",
+        "14": "CurtainState3 > 0",
+        "15": "nieużywany"
+      },
+      "bits_en": {
+        "0": "WM_OFF — OFF mode",
+        "1": "WM_VENT — VENT mode",
+        "2": "WM_HEAT — HEAT mode",
+        "3": "WM_SMART — SMART mode",
+        "4": "PROGRAM_K1 — program K1 running",
+        "5": "PROGRAM_K2 — program K2 running",
+        "6": "PROGRAM_K3 — program K3 running",
+        "7": "ADD_HEAT — additional heating condition met",
+        "8": "STANDBY — standby condition met",
+        "9": "PREHEAT — preheat condition met",
+        "10": "AF_WAREHOUSE — warehouse antifreeze protection",
+        "11": "AF_WATER_EXCHANGER — water heat exchanger antifreeze protection",
+        "12": "DOOR_OPEN_FREQ — door opening frequency detection condition met",
+        "13": "CurtainState2 > 0",
+        "14": "CurtainState3 > 0",
+        "15": "unused"
+      }
     },
     {
       "offset": 9,
       "name": "CurtainState2",
-      "description": "Rozszerzenie rejestru statusu sterownika.",
-      "description_en": "Controller status register extension."
+      "description": "Rozszerzenie rejestru statusu sterownika — alarmy wentylatorów, czujników i stany wejść. Uwaga: tabela bitów CurtainState2 w dokumentacji PDF V4.8 jest błędna (powtarza opis CurtainState1). Obowiązuje opis w kalkulatorze.",
+      "description_en": "Controller status register extension — fan and sensor alarms, input states. Note: the CurtainState2 bit table in the PDF documentation V4.8 is incorrect (it repeats the CurtainState1 description). The description in this calculator applies.",
+      "bits": {
+        "0": "FAN1_NOK — brak potwierdzenia obrotów wentylatora 1 (ALARM)",
+        "1": "FAN2_NOK — brak potwierdzenia obrotów wentylatora 2 (ALARM)",
+        "2": "FAN3_NOK — brak potwierdzenia obrotów wentylatora 3 (ALARM)",
+        "3": "FAN4_NOK — brak potwierdzenia obrotów wentylatora 4 (ALARM)",
+        "4": "FAN5_NOK — brak potwierdzenia obrotów wentylatora 5 (ALARM)",
+        "5": "FAN6_NOK — brak potwierdzenia obrotów wentylatora 6 (ALARM)",
+        "6": "FAN7_NOK — brak potwierdzenia obrotów wentylatora 7 (ALARM)",
+        "7": "T1_NOK — błąd podłączenia czujnika PT1000 T1",
+        "8": "T3_NOK — błąd podłączenia czujnika PT1000 T3",
+        "9": "T4_NOK — błąd podłączenia czujnika PT1000 T4",
+        "10": "T5_NOK — błąd podłączenia czujnika PT1000 T5",
+        "11": "INPUT1_WORK_START — brak sygnału na INPUT1 (wejście rozwarte)",
+        "12": "INPUT2_EMERGENCY — brak sygnału na INPUT2 (wejście rozwarte)",
+        "13": "INPUT3_TK — brak sygnału na INPUT3 (wejście rozwarte)",
+        "14": "INPUT_DC — 1 = drzwi zamknięte (wejście rozwarte), 0 = drzwi otwarte (wejście zwarte)",
+        "15": "nieużywany"
+      },
+      "bits_en": {
+        "0": "FAN1_NOK — no speed confirmation from fan 1 (ALARM)",
+        "1": "FAN2_NOK — no speed confirmation from fan 2 (ALARM)",
+        "2": "FAN3_NOK — no speed confirmation from fan 3 (ALARM)",
+        "3": "FAN4_NOK — no speed confirmation from fan 4 (ALARM)",
+        "4": "FAN5_NOK — no speed confirmation from fan 5 (ALARM)",
+        "5": "FAN6_NOK — no speed confirmation from fan 6 (ALARM)",
+        "6": "FAN7_NOK — no speed confirmation from fan 7 (ALARM)",
+        "7": "T1_NOK — PT1000 sensor T1 connection error",
+        "8": "T3_NOK — PT1000 sensor T3 connection error",
+        "9": "T4_NOK — PT1000 sensor T4 connection error",
+        "10": "T5_NOK — PT1000 sensor T5 connection error",
+        "11": "INPUT1_WORK_START — no signal on INPUT1 (input open)",
+        "12": "INPUT2_EMERGENCY — no signal on INPUT2 (input open)",
+        "13": "INPUT3_TK — no signal on INPUT3 (input open)",
+        "14": "INPUT_DC — 1 = door closed (input open), 0 = door open (input shorted)",
+        "15": "unused"
+      }
     },
     {
       "offset": 10,
       "name": "CurtainState3",
-      "description": "Rozszerzenie rejestru statusu sterownika.",
-      "description_en": "Controller status register extension."
+      "description": "Rozszerzenie rejestru statusu sterownika — bezpieczniki i stany wyjść.",
+      "description_en": "Controller status register extension — fuses and output states.",
+      "bits": {
+        "0": "FUSE_FAN1 — przepalony bezpiecznik FAN1 (ALARM)",
+        "1": "FUSE_FAN2 — przepalony bezpiecznik FAN2 (ALARM)",
+        "2": "FUSE_RELAY — przepalony bezpiecznik RELAY (ALARM)",
+        "3": "OUT1_WORK — stan wyjścia WORK (wyjście rozwarte)",
+        "4": "OUT2_EMERGENCY — stan wyjścia EMERGENCY (wyjście rozwarte)",
+        "5": "PREHEAT_T5_REF_FORCE — PreheatT5Ref wymuszone przez EWM_HeatT5Max",
+        "6–15": "nieużywane"
+      },
+      "bits_en": {
+        "0": "FUSE_FAN1 — FAN1 fuse blown (ALARM)",
+        "1": "FUSE_FAN2 — FAN2 fuse blown (ALARM)",
+        "2": "FUSE_RELAY — RELAY fuse blown (ALARM)",
+        "3": "OUT1_WORK — WORK output state (output open)",
+        "4": "OUT2_EMERGENCY — EMERGENCY output state (output open)",
+        "5": "PREHEAT_T5_REF_FORCE — PreheatT5Ref forced by EWM_HeatT5Max",
+        "6–15": "unused"
+      }
     },
     {
       "offset": 11,
@@ -133,8 +223,8 @@
     {
       "offset": 19,
       "name": "ValveRelaysState",
-      "description": "Aktualny status zaworu na stykach VALVE_RELAYS (L1, L2). 0=otwarty, 1=zamknięty.",
-      "description_en": "Current valve status on VALVE_RELAYS contacts (L1, L2). 0=open, 1=closed.",
+      "description": "Aktualny status zaworu na stykach VALVE_RELAYS (L1, L2).",
+      "description_en": "Current valve status on VALVE_RELAYS contacts (L1, L2).",
       "values": {
         "0": "IDLE — stand-by",
         "1": "OPEN — otwieranie",
@@ -161,35 +251,49 @@
       "offset": 4,
       "name": "WorkMode",
       "values": {
-        "0": "OFF — urządzenie wyłączone",
-        "1": "HEAT — tryb grzania",
-        "2": "VENT — wentylacja",
-        "3": "SMART — tryb automatyczny"
+        "1": "OFF — urządzenie wyłączone",
+        "2": "HEAT — tryb grzania",
+        "3": "VENT — wentylacja",
+        "4": "SMART — tryb automatyczny"
       },
       "values_en": {
-        "0": "OFF — device off",
-        "1": "HEAT — heating mode",
-        "2": "VENT — ventilation",
-        "3": "SMART — automatic mode"
+        "1": "OFF — device off",
+        "2": "HEAT — heating mode",
+        "3": "VENT — ventilation",
+        "4": "SMART — automatic mode"
       },
-      "description": "Tryb pracy urządzenia — sterowany przez BMS. Dostępne tryby zależą od typu urządzenia.",
-      "description_en": "Device operating mode — controlled by BMS. Available modes depend on device type."
+      "description": "Tryb pracy urządzenia — sterowany przez BMS. Zmiana trybu jest widoczna w CurtainState1 po kilku sekundach. Wartość 0 jest odrzucana przez urządzenie (wyjątek Modbus 03).",
+      "description_en": "Device operating mode — controlled by BMS. The mode change is visible in CurtainState1 after a few seconds. Value 0 is rejected by the device (Modbus exception 03)."
     },
     {
       "offset": 5,
       "name": "FanWorkMode",
       "values": {
-        "0": "AUTO",
-        "1": "MANUAL"
+        "1": "MANUAL — ręczny",
+        "2": "AUTO — automatyczny"
       },
-      "description": "Tryb pracy wentylatora. Domyślnie MANUAL.",
-      "description_en": "Fan operating mode. Default: MANUAL."
+      "description": "Tryb pracy wentylatora. Domyślnie MANUAL. Wartość 0 jest odrzucana przez urządzenie (wyjątek Modbus 03).",
+      "description_en": "Fan operating mode. Default: MANUAL. Value 0 is rejected by the device (Modbus exception 03).",
+      "values_en": {
+        "1": "MANUAL",
+        "2": "AUTO"
+      }
     },
     {
       "offset": 6,
       "name": "Program",
-      "description": "Program pracy kurtyny (K1, K2...). Domyślnie K1.",
-      "description_en": "Curtain operating program (K1, K2...). Default: K1."
+      "description": "Program pracy kurtyny. Domyślnie K1. Inne wartości są odrzucane przez urządzenie.",
+      "description_en": "Curtain operating program. Default: K1. Other values are rejected by the device.",
+      "values": {
+        "1": "K1 — spadek temperatury lub styk drzwiowy włącza urządzenie",
+        "2": "K2 — styk drzwiowy włącza urządzenie, potem spadek temperatury włącza grzanie",
+        "3": "K3 — spadek temperatury włącza urządzenie, bez reakcji na styk drzwiowy"
+      },
+      "values_en": {
+        "1": "K1 — temperature drop or door contact switches the unit on",
+        "2": "K2 — door contact switches the unit on, then temperature drop switches heating on",
+        "3": "K3 — temperature drop switches the unit on, no reaction to the door contact"
+      }
     },
     {
       "offset": 7,
@@ -197,8 +301,8 @@
       "min": 0,
       "max": 100,
       "unit": "%",
-      "description": "Wydajność wentylatora w trybie MANUAL (HEAT lub VENT). Domyślnie 50%.",
-      "description_en": "Fan capacity in MANUAL mode (HEAT or VENT). Default: 50%."
+      "description": "Wydajność wentylatora w trybie MANUAL. Działa przy FanWorkMode = 1 (MANUAL) i WorkMode = 2 (HEAT) lub 3 (VENT). Domyślnie 50%.",
+      "description_en": "Fan capacity in MANUAL mode. Active when FanWorkMode = 1 (MANUAL) and WorkMode = 2 (HEAT) or 3 (VENT). Default: 50%."
     },
     {
       "offset": 8,
@@ -230,8 +334,8 @@
     {
       "offset": 11,
       "name": "EWM_HeatT3Ref",
-      "min": 0,
-      "max": 999,
+      "min": 250,
+      "max": 450,
       "unit": "×0.1°C",
       "description": "Temperatura zadana nawiewu dla trybu grzania (HEAT). Domyślnie 320 = 32.0°C.",
       "description_en": "Supply air setpoint temperature for HEAT mode. Default: 320 = 32.0°C."
@@ -239,8 +343,8 @@
     {
       "offset": 12,
       "name": "EWM_HeatT5Max",
-      "min": 0,
-      "max": 999,
+      "min": 200,
+      "max": 500,
       "unit": "×0.1°C",
       "description": "Ograniczenie temperatury wody powrotnej dla trybu grzania. Domyślnie 320 = 32.0°C.",
       "description_en": "Return water temperature limit for HEAT mode. Default: 320 = 32.0°C."
@@ -262,8 +366,8 @@
     {
       "offset": 14,
       "name": "PreheatT5Ref",
-      "min": 0,
-      "max": 999,
+      "min": 200,
+      "max": 600,
       "unit": "×0.1°C",
       "description": "Temperatura wody powrotnej po której włącza się wentylator (PREHEAT). Domyślnie 300 = 30.0°C.",
       "description_en": "Return water temperature (T5) threshold to start fan (PREHEAT). Default: 300 = 30.0°C."
@@ -272,19 +376,19 @@
       "offset": 15,
       "name": "StandbyFanIdleDelay",
       "min": 0,
-      "max": 9999,
+      "max": 65535,
       "unit": "s",
-      "description": "Opóźnienie pracy wentylatora w trybie STANDBY [s]. Domyślnie 300s. Warunek: ≥ StandbyValveIdleDelay.",
-      "description_en": "Fan idle delay in STANDBY mode [s]. Default: 300s. Constraint: ≥ StandbyValveIdleDelay."
+      "description": "Opóźnienie pracy wentylatora w trybie STANDBY [s]. Domyślnie 300s. Warunek: ≥ StandbyValveIdleDelay. 0 = funkcja standby wyłączona, 65535 = praca ciągła.",
+      "description_en": "Fan idle delay in STANDBY mode [s]. Default: 300s. Constraint: ≥ StandbyValveIdleDelay. 0 = standby function disabled, 65535 = continuous operation."
     },
     {
       "offset": 16,
       "name": "StandbyValveIdleDelay",
       "min": 0,
-      "max": 9999,
+      "max": 65535,
       "unit": "s",
-      "description": "Opóźnienie pracy zaworu w trybie STANDBY [s]. Domyślnie 300s. Warunek: ≤ StandbyFanIdleDelay.",
-      "description_en": "Valve idle delay in STANDBY mode [s]. Default: 300s. Constraint: ≤ StandbyFanIdleDelay."
+      "description": "Opóźnienie pracy zaworu w trybie STANDBY [s]. Domyślnie 300s. Warunek: ≤ StandbyFanIdleDelay. 0 = funkcja standby wyłączona, 65535 = praca ciągła.",
+      "description_en": "Valve idle delay in STANDBY mode [s]. Default: 300s. Constraint: ≤ StandbyFanIdleDelay. 0 = standby function disabled, 65535 = continuous operation."
     },
     {
       "offset": 17,
@@ -303,8 +407,8 @@
     {
       "offset": 18,
       "name": "AntifreezeWareTempOn",
-      "min": 0,
-      "max": 999,
+      "min": 50,
+      "max": 150,
       "unit": "×0.1°C",
       "description": "Temperatura progowa aktywacji ochrony przeciwzamrożeniowej magazynu. Domyślnie 70 = 7.0°C.",
       "description_en": "Warehouse antifreeze activation temperature threshold. Default: 70 = 7.0°C."
@@ -326,8 +430,8 @@
     {
       "offset": 20,
       "name": "AntifreezeWaterExchangeT3",
-      "min": 0,
-      "max": 999,
+      "min": 50,
+      "max": 100,
       "unit": "×0.1°C",
       "description": "Progowa temperatura nawiewu T3 dla aktywacji ochrony wymiennika. Domyślnie 70 = 7.0°C.",
       "description_en": "Supply air temperature (T3) threshold for exchanger antifreeze activation. Default: 70 = 7.0°C."
@@ -335,8 +439,8 @@
     {
       "offset": 21,
       "name": "AntifreezeWaterExchangeT5",
-      "min": 0,
-      "max": 999,
+      "min": 50,
+      "max": 200,
       "unit": "×0.1°C",
       "description": "Progowa temperatura wody T5 dla aktywacji ochrony wymiennika. Domyślnie 70 = 7.0°C.",
       "description_en": "Water temperature (T5) threshold for exchanger antifreeze activation. Default: 70 = 7.0°C."
@@ -360,17 +464,20 @@
     {
       "offset": 24,
       "name": "DoorOpenFreqAlphaThreshold",
-      "min": 0,
-      "max": 100,
+      "min": 20,
+      "max": 99,
       "description": "Próg detekcji częstotliwości otwierania drzwi w trybie SMART. Domyślnie 60.",
-      "description_en": "Door opening frequency detection threshold in SMART mode. Default: 60."
+      "description_en": "Door opening frequency detection threshold in SMART mode. Default: 60.",
+      "unit": "×0.01"
     },
     {
       "offset": 25,
       "name": "DoorOpenFreqTimePeriod",
       "unit": "s",
       "description": "Okres detekcji częstotliwości otwierania drzwi w trybie SMART. Domyślnie 300s.",
-      "description_en": "Door opening frequency detection time period in SMART mode. Default: 300s."
+      "description_en": "Door opening frequency detection time period in SMART mode. Default: 300s.",
+      "min": 120,
+      "max": 900
     },
     {
       "offset": 26,
@@ -393,8 +500,8 @@
     {
       "offset": 28,
       "name": "EWMSmartT124h",
-      "min": 0,
-      "max": 999,
+      "min": 150,
+      "max": 240,
       "unit": "×0.1°C",
       "description": "Temperatura zadana przejścia VENT→HEAT w trybie SMART. Domyślnie 170 = 17.0°C. Warunek: ≤ EWMSmartT13h − 1K.",
       "description_en": "Setpoint for VENT→HEAT transition in SMART mode. Default: 170 = 17.0°C. Constraint: ≤ EWMSmartT13h − 1K."
@@ -402,8 +509,8 @@
     {
       "offset": 29,
       "name": "EWMSmartT13h",
-      "min": 0,
-      "max": 999,
+      "min": 160,
+      "max": 250,
       "unit": "×0.1°C",
       "description": "Temperatura zadana przejścia HEAT→VENT w trybie SMART. Domyślnie 210 = 21.0°C. Warunek: ≥ EWMSmartT124h + 1K.",
       "description_en": "Setpoint for HEAT→VENT transition in SMART mode. Default: 210 = 21.0°C. Constraint: ≥ EWMSmartT124h + 1K."
@@ -412,27 +519,35 @@
       "offset": 30,
       "name": "HeatT3_PI_KP",
       "description": "Wzmocnienie KP regulatora PI temperatury nawiewu T3. Domyślnie 3.",
-      "description_en": "Proportional gain KP of the T3 supply temperature PI controller. Default: 3."
+      "description_en": "Proportional gain KP of the T3 supply temperature PI controller. Default: 3.",
+      "min": 0,
+      "max": 100
     },
     {
       "offset": 31,
       "name": "HeatT3_PI_TI",
       "unit": "s",
       "description": "Czas podwajania TI regulatora PI temperatury nawiewu T3. Domyślnie 180s.",
-      "description_en": "Integral time TI of the T3 supply temperature PI controller. Default: 180s."
+      "description_en": "Integral time TI of the T3 supply temperature PI controller. Default: 180s.",
+      "min": 0,
+      "max": 600
     },
     {
       "offset": 32,
       "name": "HeatT5_PI_KP",
       "description": "Wzmocnienie KP regulatora PI temperatury wody powrotnej T5. Domyślnie 3.",
-      "description_en": "Proportional gain KP of the T5 return water temperature PI controller. Default: 3."
+      "description_en": "Proportional gain KP of the T5 return water temperature PI controller. Default: 3.",
+      "min": 0,
+      "max": 100
     },
     {
       "offset": 33,
       "name": "HeatT5_PI_TI",
       "unit": "s",
       "description": "Czas TI regulatora PI temperatury wody powrotnej T5. Domyślnie 180s.",
-      "description_en": "Integral time TI of the T5 return water temperature PI controller. Default: 180s."
+      "description_en": "Integral time TI of the T5 return water temperature PI controller. Default: 180s.",
+      "min": 0,
+      "max": 600
     }
   ],
   "holding_registers_group": [],

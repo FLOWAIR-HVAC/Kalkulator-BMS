@@ -88,6 +88,21 @@ const Calculator = {
     if (desc) {
       parts.push(`<div class="val-desc">${desc}</div>`);
     }
+
+    // Opis bitów rejestru statusowego (pole "bits": klucz = numer bitu lub zakres, wartość = znaczenie bitu = 1)
+    const regBits = currentLang === 'pl'  ? reg.bits
+      : currentLang === 'de' && reg.bits_de ? reg.bits_de
+      : reg.bits_en ?? reg.bits;
+    if (regBits && Object.keys(regBits).length > 0) {
+      const bitsTitle = currentLang === 'pl' ? 'Bity (znaczenie dla bitu = 1):'
+        : currentLang === 'de' ? 'Bits (Bedeutung bei Bit = 1):'
+        : 'Bits (meaning when bit = 1):';
+      const items = Object.entries(regBits)
+        .map(([k, v]) => `<span class="bit-item"><b>Bit ${k}</b> ${v}</span>`)
+        .join('');
+      parts.push(`<div class="bits-list"><div class="bits-title">${bitsTitle}</div>${items}</div>`);
+    }
+
     return parts.join('') || '<span style="color:#ccc">—</span>';
   },
 

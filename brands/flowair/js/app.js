@@ -1923,6 +1923,7 @@ function buildRegSection(title, rows, modeTag) {
   rows.forEach((row, idx) => {
     const hasValues = row.reg && (
       (row.reg.values && Object.keys(row.reg.values).length > 0) ||
+      (row.reg.bits && Object.keys(row.reg.bits).length > 0) ||
       row.reg.min !== undefined ||
       row.reg.max !== undefined ||
       row.reg.description
@@ -2286,18 +2287,26 @@ function exportToExcel() {
         if (nextTr && nextTr.classList.contains('reg-detail-row')) {
           const cell = nextTr.querySelector('td');
           if (cell) {
-            // Preferuj .val-desc, potem .values-list, potem cały tekst
+            // Składamy pełny opis: opis | wartości | zakres | bity (części oddzielone " | ")
+            const clean   = s => s.replace(/\s+/g, ' ').trim();
             const descEl  = cell.querySelector('.val-desc');
             const valList = cell.querySelector('.values-list');
-            if (descEl) {
-              description = descEl.textContent.trim();
-            } else if (valList) {
-              description = Array.from(valList.querySelectorAll('.val-item'))
-                .map(el => el.textContent.trim())
-                .join('; ');
-            } else {
-              description = cell.textContent.trim().replace(/\s+/g, ' ');
+            const rangeEl = cell.querySelector('.range-info');
+            const bitList = cell.querySelector('.bits-list');
+            const partsX  = [];
+            if (descEl)  partsX.push(clean(descEl.textContent));
+            if (valList) partsX.push(Array.from(valList.querySelectorAll('.val-item'))
+                           .map(el => clean(el.textContent)).join('; '));
+            if (rangeEl) partsX.push(clean(rangeEl.textContent));
+            if (bitList) {
+              const bt = bitList.querySelector('.bits-title');
+              partsX.push((bt ? clean(bt.textContent) + ' ' : '') +
+                Array.from(bitList.querySelectorAll('.bit-item'))
+                  .map(el => clean(el.textContent)).join('; '));
             }
+            description = partsX.length > 0
+              ? partsX.join(' | ')
+              : clean(cell.textContent);
           }
         }
 
